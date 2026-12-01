@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="IEEE Sri Lanka Section Industry–Academia–Government Roundtable 2025 — Bringing innovation, collaboration, and impact together.">
+    <meta name="description" content="Triple Helix Sri Lanka — the IEEE Sri Lanka Section Industry–Academia–Government Roundtable initiative bringing innovation, collaboration, and policy impact together.">
     <link rel="icon" type="image/x-icon" href="/res/images/IEEESLSection.png">
-    <title>IEEE Sri Lanka IAG Roundtable 2025</title>
+    <title>Triple Helix Sri Lanka | IEEE Industry-Academia-Government Roundtable</title>
     
     <!-- Tailwind CDN loading -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -25,13 +25,16 @@
 
     <header class="bg-brand-dark/90 backdrop-blur-md sticky top-0 z-50 shadow-lg border-b border-brand-light/50">
         <nav class="container mx-auto max-w-7xl px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-xl font-bold text-white tracking-tight">
-                IEEE SL <span class="text-brand-accent-blue">IAG Roundtable</span>
+            <a href="#home" class="text-xl font-bold text-white tracking-tight">
+                Triple Helix <span class="text-brand-accent-blue">Sri Lanka</span>
             </a>
-            
-            <div class="hidden md:flex space-x-6 items-center">
-                <a href="#home" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Home</a>
-                
+
+            <div class="hidden lg:flex space-x-5 xl:space-x-6 items-center whitespace-nowrap">
+                <a href="#home" class="hidden xl:inline text-gray-300 hover:text-brand-accent-blue transition duration-300">Home</a>
+                <a href="#about" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">About</a>
+                <!-- <a href="#journey" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">2026 Journey</a> -->
+                <!-- <a href="#roundtable-2025" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Roundtable 2025</a> -->
+
                 <div class="relative group">
                     <a href="#tracks" class="text-gray-300 hover:text-brand-accent-blue transition duration-300 inline-flex items-center space-x-1">
                         <span>Tracks</span>
@@ -58,11 +61,18 @@
                         </a>
                     </div>
                 </div>
-                <a href="#agenda" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Program</a>
                 <a href="#contact" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Contact</a>
+                <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-accent-blue text-brand-accent-blue text-sm font-semibold hover:bg-brand-accent-blue hover:text-white transition duration-300">
+                    <i data-lucide="message-square-text" class="w-4 h-4"></i> Feedback
+                </a>
+                <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener"
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-accent-blue bg-brand-accent-blue text-white text-sm font-semibold shadow-lg shadow-brand-accent-blue/30 hover:bg-brand-accent-teal hover:border-brand-accent-teal transition duration-300">
+                    <i data-lucide="file-text" class="w-4 h-4"></i> Final Report
+                </a>
             </div>
-            
-            <div class="md:hidden">
+
+            <div class="lg:hidden">
                 <button id="mobile-menu-button" class="text-white focus:outline-none">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
                 </button>
@@ -70,10 +80,21 @@
         </nav>
         
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 border-t border-brand-light/50 backdrop-blur-md shadow-lg">
+        <div id="mobile-menu" class="hidden lg:hidden bg-brand-dark/95 border-t border-brand-light/50 backdrop-blur-md shadow-lg">
             <div class="flex flex-col space-y-2 px-6 py-4">
+                <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener"
+                   class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-brand-accent-blue text-white font-semibold hover:bg-brand-accent-teal transition duration-300">
+                    <i data-lucide="file-text" class="w-4 h-4"></i> Read the Final Report
+                </a>
+                <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center gap-2 px-4 py-2 mb-2 rounded-lg border border-brand-accent-blue text-brand-accent-blue font-semibold hover:bg-brand-accent-blue hover:text-white transition duration-300">
+                    <i data-lucide="message-square-text" class="w-4 h-4"></i> Give Feedback on the Report
+                </a>
                 <a href="#home" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Home</a>
-                
+                <a href="#about" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">About</a>
+                <a href="#journey" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">2026 Journey</a>
+                <a href="#roundtable-2025" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Roundtable 2025</a>
+
                 <details class="group">
                     <summary class="flex justify-between items-center cursor-pointer text-gray-300 hover:text-brand-accent-blue transition duration-300">
                         <span>Tracks</span>
@@ -82,12 +103,13 @@
                     <div class="mt-2 pl-4 space-y-2 text-sm">
                         <a href="electronics.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Electronics & Smart Manufacturing</a>
                         <a href="computing.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Computing</a>
-                        <a href="#power-energy.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Power & Energy</a>
                         <a href="telecommunications.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Telecommunications</a>
+                        <a href="power-energy.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Power & Energy</a>
+                        <a href="biomed.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Biomedical Engineering</a>
                     </div>
                 </details>
 
-                <a href="#agenda" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Program</a>
+                <a href="#report" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Final Report</a>
                 <a href="#contact" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Contact</a>
             </div>
         </div>
@@ -97,24 +119,47 @@
         <section id="home" class="min-h-screen flex items-center justify-center text-center relative overflow-hidden">
             <div class="absolute inset-0 z-0">
                 <div class="absolute inset-0 bg-brand-dark"></div>
-                <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://placehold.co/1920x1080/0a101f/1f2937?text=Digital+Connections');"></div>
+                <div class="absolute inset-0 bg-cover bg-center opacity-25" style="background-image: url('res/images/2025/rt25-02.jpg');"></div>
                 <div class="absolute inset-0 bg-gradient-to-b from-brand-dark via-brand-dark/70 to-brand-dark"></div>
                 <div class="absolute top-0 left-0 w-1/2 h-1/2 bg-brand-accent-blue/10 rounded-full filter blur-[150px] opacity-30"></div>
                 <div class="absolute bottom-0 right-0 w-1/2 h-1/2 bg-brand-accent-teal/10 rounded-full filter blur-[150px] opacity-30"></div>
             </div>
-            
+
             <div class="container mx-auto px-6 py-24 z-10">
-                <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-4 leading-tight">
+                <a href="#report" class="inline-flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full border border-brand-accent-teal/50 bg-brand-accent-teal/10 text-sm text-gray-200 hover:border-brand-accent-teal transition duration-300">
+                    <span class="px-2 py-0.5 rounded-full bg-brand-accent-teal text-brand-dark text-xs font-bold uppercase">New</span>
+                    2026 Outcome Report released
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-brand-accent-teal"></i>
+                </a>
+                <p class="uppercase tracking-[0.25em] text-sm md:text-base text-brand-accent-teal font-semibold mb-6">
                     IEEE Sri Lanka Section
-                    <br class="hidden md:block">
-                    <span class="text-brand-accent-blue">Industry-Academia-Government</span>
-                    <br class="hidden md:block">
-                    Roundtable
+                </p>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-5 leading-tight">
+                    Triple Helix <span class="text-brand-accent-blue">Sri Lanka</span>
                 </h1>
-                <p class="text-xl md:text-2xl text-gray-200 mb-8 font-medium">
+                <p class="text-2xl md:text-3xl font-semibold text-gray-100 mb-6">
+                    Industry-Academia-Government Roundtable
+                </p>
+                <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-3xl mx-auto italic">
                     "Catalyzing the Triple Helix Model of Innovation for the Digital Age of Sri Lanka"
                 </p>
-                <div class="bg-brand-medium/50 backdrop-blur-sm border border-brand-light/50 rounded-lg p-6 max-w-2xl mx-auto inline-block shadow-xl">
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-brand-accent-blue text-white font-semibold shadow-lg shadow-brand-accent-blue/30 hover:bg-brand-accent-teal transition duration-300">
+                        <i data-lucide="file-text" class="w-5 h-5"></i> Read the Final Report
+                    </a>
+                    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg border border-brand-accent-blue text-brand-accent-blue font-semibold hover:bg-brand-accent-blue hover:text-white transition duration-300">
+                        <i data-lucide="message-square-text" class="w-5 h-5"></i> Share Your Feedback
+                    </a>
+                </div>
+                <div class="flex flex-wrap gap-x-6 gap-y-2 justify-center mt-6 text-sm">
+                    <a href="#journey" class="inline-flex items-center gap-1 text-gray-400 hover:text-brand-accent-blue transition duration-300">
+                        Explore the 2026 Journey <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#roundtable-2025" class="inline-flex items-center gap-1 text-gray-400 hover:text-brand-accent-blue transition duration-300">
+                        IAG Roundtable 2025 <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <!-- <div class="bg-brand-medium/50 backdrop-blur-sm border border-brand-light/50 rounded-lg p-6 max-w-2xl mx-auto inline-block shadow-xl">
                     <div class="text-lg text-gray-200 space-y-3">
                         <p class="flex items-center justify-center space-x-2">
                             <i data-lucide="calendar" class="w-5 h-5 text-brand-accent-teal"></i>
@@ -125,6 +170,75 @@
                             <span class="font-semibold text-white">Venue:</span> &nbsp;Waters Edge
                         </p>
                     </div>
+                </div> -->
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- OUTCOME REPORT & FEEDBACK                              -->
+        <!-- ===================================================== -->
+        <section id="report" class="py-20 bg-brand-medium scroll-mt-16">
+            <div class="container mx-auto max-w-7xl px-6">
+                <div class="text-center mb-12">
+                    <p class="uppercase tracking-widest text-sm text-brand-accent-teal font-semibold mb-3">Triple Helix Sri Lanka 2026</p>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Outcome Report &amp; Your Feedback</h2>
+                    <p class="text-lg text-gray-300 max-w-3xl mx-auto">
+                        The final report from this year's track roundtables is now available. Read it, then tell us whether its findings and recommendations reflect Sri Lanka's needs. Your input shapes the next steps.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Step 1: Report -->
+                    <div class="relative overflow-hidden bg-gradient-to-br from-brand-accent-blue/20 via-brand-dark to-brand-accent-teal/10 p-6 sm:p-8 rounded-lg border-2 border-brand-accent-blue shadow-2xl shadow-brand-accent-blue/20 flex flex-col">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="w-10 h-10 rounded-full bg-brand-accent-blue text-white font-bold flex items-center justify-center">1</span>
+                            <p class="text-brand-accent-blue font-bold">Read the report</p>
+                        </div>
+                        <div class="flex gap-4 items-start mb-6">
+                            <i data-lucide="file-text" class="w-12 h-12 text-brand-accent-teal flex-shrink-0"></i>
+                            <div>
+                                <h3 class="text-2xl font-semibold text-white mb-2">Final Report: IEEE Triple Helix Sri Lanka 2026</h3>
+                                <p class="text-gray-300">
+                                    Challenges, opportunities and recommendations from the Industry–Academia–Government roundtables across four sectors.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full border border-brand-light text-gray-300">Computing</span>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full border border-brand-light text-gray-300">Electronics</span>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full border border-brand-light text-gray-300">Biomedical Engineering</span>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full border border-brand-light text-gray-300">Power &amp; Energy</span>
+                        </div>
+                        <div class="mt-auto flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
+                            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3.5 sm:py-4 rounded-lg bg-brand-accent-blue text-white text-base sm:text-lg font-semibold whitespace-nowrap shadow-lg shadow-brand-accent-blue/30 hover:bg-brand-accent-teal transition duration-300">
+                                <i data-lucide="book-open" class="w-5 h-5"></i> Read the Report <span class="hidden sm:inline text-xs font-normal opacity-80">(PDF, 1.9 MB)</span>
+                            </a>
+                            <a href="https://drive.google.com/file/d/1ZCr9_LjnJEN6ODx-PsG8o884ja-OKd1E/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 text-gray-400 hover:text-brand-accent-blue text-sm whitespace-nowrap transition duration-300">
+                                View on Google Drive <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Feedback -->
+                    <div class="bg-brand-dark p-6 sm:p-8 rounded-lg border border-brand-light card-glow flex flex-col">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="w-10 h-10 rounded-full bg-brand-accent-blue/15 text-brand-accent-blue font-bold flex items-center justify-center">2</span>
+                            <p class="text-brand-accent-blue font-bold">Share your feedback</p>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-white mb-3">Help shape Sri Lanka's next steps</h3>
+                        <p class="text-gray-300 mb-5">
+                            Industry professionals, academics, government representatives and other stakeholders are invited to review the report and share their views.
+                        </p>
+                        <ul class="space-y-2 text-gray-300 mb-8">
+                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Rate how well the recommendations reflect national priorities</li>
+                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Suggest improvements to the findings</li>
+                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Propose priority topics for next year's roundtables</li>
+                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Join future Triple Helix discussions and working groups</li>
+                        </ul>
+                        <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="mt-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-brand-accent-blue text-brand-accent-blue font-semibold hover:bg-brand-accent-blue hover:text-white transition duration-300">
+                            <i data-lucide="message-square-text" class="w-5 h-5"></i> Share Your Feedback
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -132,9 +246,13 @@
         <section id="about" class="py-20 bg-brand-dark">
             <div class="container mx-auto max-w-7xl px-6">
                 <div class="text-center mb-16">
+                    <p class="uppercase tracking-widest text-sm text-brand-accent-teal font-semibold mb-3">About the Initiative</p>
                     <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Bridging Innovation: The Triple Helix Model in Action</h2>
+                    <p class="text-lg text-gray-300 max-w-3xl mx-auto mb-4">
+                        <b>Triple Helix Sri Lanka</b> is a national-level initiative led by the IEEE Sri Lanka Section to strengthen collaboration among <b>Industry, Academia, and Government</b>, addressing critical national challenges through innovation, knowledge-sharing, and policy-driven engagement.
+                    </p>
                     <p class="text-lg text-gray-300 max-w-3xl mx-auto">
-                        This Roundtable unites visionary leaders from Sri Lanka’s key sectors, creating a collaborative platform that bridges industry, academia, and government. Guided by the <b>Triple Helix Model of Innovation</b>, we aim to drive a unified innovation strategy that accelerates national development and sustainable progress.
+                        It connects professionals, researchers, policymakers, universities, and industry stakeholders through structured discussions and collaborative activities, creating sustainable national impact.
                     </p>
                 </div>
                 
@@ -161,13 +279,314 @@
                         </p>
                     </div>
                 </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12">
+                    <div class="bg-brand-medium/60 p-8 rounded-lg border border-brand-light">
+                        <h3 class="text-2xl font-semibold text-white mb-4 flex items-center gap-3">
+                            <i data-lucide="lightbulb" class="w-7 h-7 text-brand-accent-teal"></i> Why This Initiative Matters
+                        </h3>
+                        <p class="text-gray-300">
+                            Sri Lanka faces numerous technological, industrial, and policy-related challenges that need collaborative, multidisciplinary approaches. Triple Helix Sri Lanka creates a platform that bridges the gap between Industry, Academia, and Government while encouraging meaningful discussions and long-term partnerships.
+                        </p>
+                    </div>
+                    <div class="bg-brand-medium/60 p-8 rounded-lg border border-brand-light">
+                        <h3 class="text-2xl font-semibold text-white mb-4 flex items-center gap-3">
+                            <i data-lucide="target" class="w-7 h-7 text-brand-accent-blue"></i> Expected Outcomes
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Strengthened collaboration among key national sectors</li>
+                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Structured, domain-specific recommendations</li>
+                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>More industry–academia engagement opportunities</li>
+                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Contribution toward sustainable national development</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </section>
 
+        <!-- ===================================================== -->
+        <!-- TRIPLE HELIX 2026: THREE-STAGE JOURNEY                 -->
+        <!-- ===================================================== -->
+        <section id="journey" class="py-20 bg-brand-medium">
+            <div class="container mx-auto max-w-7xl px-6">
+                <div class="text-center mb-14">
+                    <p class="uppercase tracking-widest text-sm text-brand-accent-teal font-semibold mb-3">Triple Helix 2026</p>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">A Structured Three-Stage Journey</h2>
+                    <p class="text-lg text-gray-300 max-w-3xl mx-auto">
+                        From expert conversations to university roundtables to a national-level roundtable, each stage builds on the last to turn ideas into policy-ready recommendations.
+                    </p>
+                </div>
+
+                <!-- Stage overview -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+                    <a href="#stage-podcast" class="block bg-brand-dark p-6 rounded-lg border border-brand-light hover:border-brand-accent-blue transition duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-brand-accent-blue font-bold">Stage 01</span>
+                            <!-- <span class="text-xs font-semibold px-2 py-1 rounded-full bg-emerald-500/15 text-emerald-400">Completed</span> -->
+                        </div>
+                        <i data-lucide="mic" class="w-8 h-8 text-brand-accent-teal mb-3"></i>
+                        <h3 class="text-xl font-semibold text-white mb-2">Expert Podcast</h3>
+                        <p class="text-gray-400 text-sm">Expert insights on the challenges and opportunities for Industry–Academia–Government collaboration.</p>
+                        <span class="inline-flex items-center gap-1 text-brand-accent-blue text-sm font-semibold mt-3"><i data-lucide="play-circle" class="w-4 h-4"></i> Watch the podcast</span>
+                    </a>
+                    <a href="#stage-roundtables" class="block bg-brand-dark p-6 rounded-lg border border-brand-light hover:border-brand-accent-blue transition duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-brand-accent-blue font-bold">Stage 02</span>
+                            <!-- <span class="text-xs font-semibold px-2 py-1 rounded-full bg-emerald-500/15 text-emerald-400">Completed</span> -->
+                        </div>
+                        <i data-lucide="users" class="w-8 h-8 text-brand-accent-teal mb-3"></i>
+                        <h3 class="text-xl font-semibold text-white mb-2">Track Roundtables</h3>
+                        <p class="text-gray-400 text-sm">Track-specific discussions held at universities with IEEE Student Branches and stakeholders.</p>
+                    </a>
+                    <a href="#stage-iag" class="block bg-brand-dark p-6 rounded-lg border border-brand-light hover:border-brand-accent-blue transition duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-brand-accent-blue font-bold">Stage 03</span>
+                            <!-- <span class="text-xs font-semibold px-2 py-1 rounded-full bg-yellow-400/15 text-yellow-300">Upcoming</span> -->
+                        </div>
+                        <i data-lucide="landmark" class="w-8 h-8 text-brand-accent-teal mb-3"></i>
+                        <h3 class="text-xl font-semibold text-white mb-2">IAG Roundtable 2026</h3>
+                        <p class="text-gray-400 text-sm">Launching the final consolidated outcome report with policymakers.</p>
+                        <span class="inline-flex items-center gap-1 text-emerald-400 text-sm font-semibold mt-3"><i data-lucide="check-circle-2" class="w-4 h-4"></i> Final report completed</span>
+                    </a>
+                </div>
+
+                <!-- Stage 01: Podcast -->
+                <div id="stage-podcast" class="mb-24 scroll-mt-24">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-10">
+                    <img src="res/images/2026/podcast.jpeg" alt="Triple Helix Sri Lanka Podcast recording" loading="lazy" data-lightbox
+                         class="w-full aspect-[4/3] object-cover rounded-lg shadow-2xl border border-brand-light">
+                    <div>
+                        <p class="text-brand-accent-blue font-bold mb-2">Stage 01 · Expert Podcast</p>
+                        <h3 class="text-3xl font-bold text-white mb-4">Triple Helix Sri Lanka Podcast</h3>
+                        <p class="text-gray-300 mb-6">
+                            The journey began with an expert podcast exploring how IEEE can support Industry, Academia, and Government collaboration in Sri Lanka, setting the direction for the track discussions that followed.
+                        </p>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Share insights and professional experiences</li>
+                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Identify domain-specific challenges</li>
+                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Initiate discussion and idea generation</li>
+                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Support the development of track-wise reports</li>
+                        </ul>
+                    </div>
+                </div>
+
+                    <!-- Podcast video -->
+                    <div class="bg-brand-dark rounded-lg border border-brand-light p-3 md:p-4 shadow-2xl">
+                        <!-- Click-to-play: js/script.js swaps this link for the YouTube player on click.
+                             (Without JS, or when the page is opened from disk, it opens the video on YouTube.) -->
+                        <div class="relative w-full aspect-video rounded-md overflow-hidden bg-black">
+                            <a href="https://www.youtube.com/watch?v=hnaqacdmXo4" target="_blank" rel="noopener"
+                               data-youtube="hnaqacdmXo4" data-youtube-title="Triple Helix Sri Lanka Podcast"
+                               class="group absolute inset-0 block" aria-label="Play video: Triple Helix Sri Lanka Podcast">
+                                <img src="https://i.ytimg.com/vi/hnaqacdmXo4/maxresdefault.jpg" alt="" loading="lazy"
+                                     onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/hnaqacdmXo4/hqdefault.jpg';"
+                                     class="w-full h-full object-cover transition duration-300 group-hover:scale-[1.02] group-hover:brightness-110">
+                                <span class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition duration-300"></span>
+                                <span class="absolute inset-0 flex items-center justify-center">
+                                    <span class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-red-600 group-hover:bg-red-500 shadow-2xl flex items-center justify-center transition duration-300 group-hover:scale-110">
+                                        <i data-lucide="play" class="w-8 h-8 md:w-10 md:h-10 text-white fill-white ml-1"></i>
+                                    </span>
+                                </span>
+                            </a>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mt-3 px-1">
+                            <p class="text-sm text-gray-400 flex items-center gap-2"><i data-lucide="mic" class="w-4 h-4 text-brand-accent-teal"></i> Watch the full Triple Helix Sri Lanka Podcast</p>
+                            <a href="https://www.youtube.com/watch?v=hnaqacdmXo4" target="_blank" rel="noopener noreferrer" class="text-brand-accent-blue hover:text-brand-accent-teal text-sm inline-flex items-center gap-1">
+                                Watch on YouTube <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 02: Track roundtables -->
+                <div id="stage-roundtables" class="mb-24 scroll-mt-24" data-tabs>
+                    <div class="text-center mb-10">
+                        <p class="text-brand-accent-blue font-bold mb-2">Stage 02 · Collaborative Track Discussions</p>
+                        <h3 class="text-3xl font-bold text-white mb-4">University Track Roundtables</h3>
+                        <p class="text-gray-300 max-w-3xl mx-auto">
+                            Track-specific roundtables held at universities together with IEEE Student Branches and Chapters, to validate findings, strengthen industry–academia collaboration, and identify practical, impactful solutions.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3 mb-8" role="tablist">
+                        <button type="button" role="tab" data-tab="computing" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-light text-gray-300 hover:border-brand-accent-blue transition">
+                            <i data-lucide="code-2" class="w-4 h-4"></i> Computing
+                        </button>
+                        <button type="button" role="tab" data-tab="electronics" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-light text-gray-300 hover:border-brand-accent-blue transition">
+                            <i data-lucide="circuit-board" class="w-4 h-4"></i> Electronics &amp; Smart Manufacturing
+                        </button>
+                        <button type="button" role="tab" data-tab="biomedical" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-light text-gray-300 hover:border-brand-accent-blue transition">
+                            <i data-lucide="heart-pulse" class="w-4 h-4"></i> Biomedical Engineering
+                        </button>
+                        <button type="button" role="tab" data-tab="power-energy" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-light text-gray-300 hover:border-brand-accent-blue transition">
+                            <i data-lucide="wind" class="w-4 h-4"></i> Power &amp; Energy
+                        </button>
+                    </div>
+
+                    <!-- Computing -->
+                    <div data-panel="computing" role="tabpanel">
+                        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-5">
+                            <h4 class="text-2xl font-semibold text-white">Computing Track Roundtable</h4>
+                            <a href="computing.html" class="text-brand-accent-blue hover:text-brand-accent-teal text-sm inline-flex items-center gap-1">View track <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <img src="res/images/2026/computing/computing-01.jpg" alt="Computing track roundtable participants group photo" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/computing/computing-02.jpg" alt="Computing track roundtable organizing team" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/computing/computing-03.jpg" alt="Computing track roundtable opening" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/computing/computing-04.jpg" alt="Computing track roundtable discussion" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/computing/computing-05.jpg" alt="Computing track roundtable discussion" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/computing/computing-06.jpg" alt="Computing track roundtable participant sharing insights" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                        </div>
+                    </div>
+
+                    <!-- Electronics & Smart Manufacturing -->
+                    <div data-panel="electronics" role="tabpanel" class="hidden">
+                        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-5">
+                            <h4 class="text-2xl font-semibold text-white">Electronics &amp; Smart Manufacturing Track Roundtable</h4>
+                            <a href="electronics.html" class="text-brand-accent-blue hover:text-brand-accent-teal text-sm inline-flex items-center gap-1">View track <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <img src="res/images/2026/electronics/electronics-01.jpg" alt="Electronics track roundtable participants group photo" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/electronics/electronics-02.jpg" alt="Electronics track roundtable opening presentation" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/electronics/electronics-03.jpg" alt="Electronics track roundtable session" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/electronics/electronics-04.jpg" alt="Electronics track roundtable discussion" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/electronics/electronics-05.jpg" alt="Electronics track roundtable discussion" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/electronics/electronics-06.jpg" alt="Electronics track roundtable participants" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                        </div>
+                    </div>
+
+                    <!-- Biomedical Engineering (portrait photos) -->
+                    <div data-panel="biomedical" role="tabpanel" class="hidden">
+                        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-5">
+                            <h4 class="text-2xl font-semibold text-white">Biomedical Engineering Track Roundtable</h4>
+                            <a href="biomed.html" class="text-brand-accent-blue hover:text-brand-accent-teal text-sm inline-flex items-center gap-1">View track <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+                            <img src="res/images/2026/biomedical/biomedical-01.jpg" alt="Biomedical Engineering track roundtable discussion" loading="lazy" data-lightbox class="w-full aspect-[3/4] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/biomedical/biomedical-02.jpg" alt="Biomedical Engineering track roundtable discussion" loading="lazy" data-lightbox class="w-full aspect-[3/4] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/biomedical/biomedical-03.jpg" alt="Biomedical Engineering track roundtable participants" loading="lazy" data-lightbox class="w-full aspect-[3/4] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/biomedical/biomedical-04.jpg" alt="Biomedical Engineering track roundtable discussion" loading="lazy" data-lightbox class="w-full aspect-[3/4] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/biomedical/biomedical-05.jpg" alt="Biomedical Engineering track roundtable participant" loading="lazy" data-lightbox class="w-full aspect-[3/4] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/biomedical/biomedical-06.jpg" alt="Biomedical Engineering track roundtable session" loading="lazy" data-lightbox class="w-full aspect-[3/4] object-cover rounded-lg border border-brand-light">
+                        </div>
+                    </div>
+
+                    <!-- Power & Energy -->
+                    <div data-panel="power-energy" role="tabpanel" class="hidden">
+                        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-5">
+                            <h4 class="text-2xl font-semibold text-white">Power &amp; Energy Track Roundtable</h4>
+                            <a href="power-energy.html" class="text-brand-accent-blue hover:text-brand-accent-teal text-sm inline-flex items-center gap-1">View track <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <img src="res/images/2026/power-energy/power-energy-01.jpg" alt="Power & Energy track roundtable discussion" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/power-energy/power-energy-02.jpg" alt="Power & Energy track roundtable discussion" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/power-energy/power-energy-03.jpg" alt="Power & Energy track roundtable participants" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/power-energy/power-energy-04.jpg" alt="Power & Energy track roundtable discussion" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/power-energy/power-energy-05.jpg" alt="Power & Energy track roundtable session" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                            <img src="res/images/2026/power-energy/power-energy-06.jpg" alt="Power & Energy track roundtable participants" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg border border-brand-light">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 03: IAG Roundtable 2026 -->
+                <div id="stage-iag" class="scroll-mt-24 bg-brand-dark/70 rounded-lg border border-brand-light/50 p-8 md:p-12">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 items-center">
+                        <div class="lg:col-span-2">
+                            <div class="flex items-center gap-3 mb-2">
+                                <p class="text-brand-accent-blue font-bold">Stage 03 · IAG RT 2026</p>
+                                <!-- <span class="text-xs font-semibold px-2 py-1 rounded-full bg-yellow-400/15 text-yellow-300">Upcoming</span> -->
+                            </div>
+                            <h3 class="text-3xl font-bold text-white mb-4">Industry–Academia–Government Roundtable 2026</h3>
+                            <p class="text-gray-300">
+                                The IEEE Industry–Academia–Government Roundtable 2026 will present and launch the final consolidated report with high-level national stakeholders, driving policy-level discussion and strategic impact.
+                            </p>
+                            <div class="mt-6 p-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10">
+                                <p class="flex items-center gap-2 text-emerald-400 font-semibold mb-3">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5"></i> Final report completed
+                                </p>
+                                <div class="flex flex-col sm:flex-row gap-3">
+                                    <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-brand-accent-blue text-white text-sm font-semibold hover:bg-brand-accent-teal transition duration-300">
+                                        <i data-lucide="file-text" class="w-4 h-4"></i> Read the Report
+                                    </a>
+                                    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-brand-accent-blue text-brand-accent-blue text-sm font-semibold hover:bg-brand-accent-blue hover:text-white transition duration-300">
+                                        <i data-lucide="message-square-text" class="w-4 h-4"></i> Share Your Feedback
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex gap-2"><i data-lucide="file-text" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Present consolidated outcomes and reports</li>
+                            <li class="flex gap-2"><i data-lucide="messages-square" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Facilitate strategic discussions</li>
+                            <li class="flex gap-2"><i data-lucide="scale" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Encourage policy-level engagement</li>
+                            <li class="flex gap-2"><i data-lucide="handshake" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Promote long-term national collaboration</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- IAG ROUNDTABLE 2025                                    -->
+        <!-- ===================================================== -->
+        <section id="roundtable-2025" class="py-20 bg-brand-dark">
+            <div class="container mx-auto max-w-7xl px-6">
+                <div class="text-center mb-12">
+                    <p class="uppercase tracking-widest text-sm text-brand-accent-teal font-semibold mb-3">24 November 2025 · Waters Edge, Colombo</p>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">IAG Roundtable 2025</h2>
+                    <p class="text-lg text-gray-300 max-w-3xl mx-auto">
+                        Leaders from industry, academia, and government came together for keynotes, track breakout sessions, and a general conference that synthesized the outcomes of each track.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-12">
+                    <div class="bg-brand-medium p-8 rounded-lg border border-brand-light shadow-xl text-center">
+                        <span class="text-5xl font-extrabold text-brand-accent-teal">175+</span>
+                        <p class="text-xl text-gray-200 mt-2">Cross-Sector Participants</p>
+                    </div>
+                    <div class="bg-brand-medium p-8 rounded-lg border border-brand-light shadow-xl text-center">
+                        <span class="text-5xl font-extrabold text-brand-accent-teal">90+</span>
+                        <p class="text-xl text-gray-200 mt-2">Leading Organizations</p>
+                    </div>
+                    <div class="bg-brand-medium p-8 rounded-lg border border-brand-light shadow-xl text-center">
+                        <span class="text-5xl font-extrabold text-brand-accent-teal">5</span>
+                        <p class="text-xl text-gray-200 mt-2">Specialized Tracks</p>
+                    </div>
+                </div>
+
+                <div data-carousel class="relative w-full overflow-hidden">
+                    <button type="button" data-carousel-prev aria-label="Previous photos"
+                            class="absolute top-1/2 left-0 z-10 p-3 bg-brand-dark/70 rounded-r-lg transform -translate-y-1/2 text-white hover:bg-brand-accent-teal transition duration-200">
+                        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                    </button>
+                    <button type="button" data-carousel-next aria-label="Next photos"
+                            class="absolute top-1/2 right-0 z-10 p-3 bg-brand-dark/70 rounded-l-lg transform -translate-y-1/2 text-white hover:bg-brand-accent-teal transition duration-200">
+                        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                    </button>
+                    <div data-carousel-track class="flex transition-transform duration-500 ease-in-out">
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/2025/rt25-01.jpg" alt="Opening address at the IAG Roundtable 2025" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/2025/rt25-02.jpg" alt="Delegates at the IAG Roundtable 2025" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/2025/rt25-03.jpg" alt="Address at the IAG Roundtable 2025" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/2025/rt25-04.jpg" alt="Token of appreciation at the IAG Roundtable 2025" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/2025/rt25-05.jpg" alt="Session presentation at the IAG Roundtable 2025" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/2025/rt25-06.jpg" alt="Delegates in discussion at the IAG Roundtable 2025" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/2025/rt25-07.jpg" alt="Track breakout session at the IAG Roundtable 2025" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/2025/rt25-08.jpg" alt="Roundtable discussion at the IAG Roundtable 2025" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/2025/rt25-09.jpg" alt="Breakout session presentation at the IAG Roundtable 2025" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/2025/rt25-10.jpg" alt="A participant shares insights at the IAG Roundtable 2025" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/2025/rt25-11.jpg" alt="Delegates group photo at the IAG Roundtable 2025" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/2025/rt25-12.jpg" alt="Organizing team of the IAG Roundtable 2025" loading="lazy" data-lightbox class="w-full aspect-[3/2] object-cover rounded-lg"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- ROUNDTABLE 2024                                        -->
+        <!-- ===================================================== -->
         <section id="past-success" class="py-20 bg-brand-medium">
             <div class="container mx-auto max-w-7xl px-6">
                 <div class="text-center mb-12">
-                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Past Success: Roundtable 2024</h2>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Where It Started: Roundtable 2024</h2>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -191,46 +610,33 @@
                     </p>
                 </div>
                 
-                <div id="carousel-container" class="relative w-full overflow-hidden mt-12">
+                <div data-carousel class="relative w-full overflow-hidden mt-12">
                     
-                    <button onclick="prevSlide()" 
+                    <button type="button" data-carousel-prev aria-label="Previous photos"
                             class="absolute top-1/2 left-0 z-10 p-3 bg-brand-dark/70 rounded-r-lg transform -translate-y-1/2 text-white hover:bg-brand-accent-teal transition duration-200">
                         <i data-lucide="chevron-left" class="w-6 h-6"></i>
                     </button>
-                    <button onclick="nextSlide()" 
+                    <button type="button" data-carousel-next aria-label="Next photos"
                             class="absolute top-1/2 right-0 z-10 p-3 bg-brand-dark/70 rounded-l-lg transform -translate-y-1/2 text-white hover:bg-brand-accent-teal transition duration-200">
                         <i data-lucide="chevron-right" class="w-6 h-6"></i>
                     </button>
                     
-                    <div id="carousel-slide" class="flex transition-transform duration-500 ease-in-out">
+                    <div data-carousel-track class="flex transition-transform duration-500 ease-in-out">
                         
-                        <img src="res/images/IAG1.jpg" alt="Past event photo 1" class="w-1/3 flex-shrink-0 aspect-video object-cover rounded-lg p-1" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1f2937/4b5563?text=Image+1';">
-                        <img src="res/images/IAG2.jpg" alt="Past event photo 2" class="w-1/3 flex-shrink-0 aspect-video object-cover rounded-lg p-1" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1f2937/4b5563?text=Image+2';">
-                        <img src="res/images/IAG3.jpg" alt="Past event photo 3" class="w-1/3 flex-shrink-0 aspect-video object-cover rounded-lg p-1" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1f2937/4b5563?text=Image+3';">
-                        <img src="res/images/IAG4.jpg" alt="Past event photo 4" class="w-1/3 flex-shrink-0 aspect-video object-cover rounded-lg p-1" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1f2937/4b5563?text=Image+4';">
-                        <img src="res/images/IAG5.jpg" alt="Past event photo 5" class="w-1/3 flex-shrink-0 aspect-video object-cover rounded-lg p-1" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1f2937/4b5563?text=Image+5';">
-                        <img src="res/images/IAG6.png" alt="Past event photo 6" class="w-1/3 flex-shrink-0 aspect-video object-cover rounded-lg p-1" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1f2937/4b5563?text=Image+6';">
-                        <img src="res/images/IAG7.png" alt="Past event photo 7" class="w-1/3 flex-shrink-0 aspect-video object-cover rounded-lg p-1" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1f2937/4b5563?text=Image+7';">
-                        <img src="res/images/IAG8.png" alt="Past event photo 8" class="w-1/3 flex-shrink-0 aspect-video object-cover rounded-lg p-1" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1f2937/4b5563?text=Image+8';">
-                        <img src="res/images/IAG9.png" alt="Past event photo 9" class="w-1/3 flex-shrink-0 aspect-video object-cover rounded-lg p-1" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1f2937/4b5563?text=Image+9';">
-                        <img src="res/images/IAG10.png" alt="Past event photo 10" class="w-1/3 flex-shrink-0 aspect-video object-cover rounded-lg p-1" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1f2937/4b5563?text=Image+10';">
-                        <img src="res/images/IAG11.png" alt="Past event photo 11" class="w-1/3 flex-shrink-0 aspect-video object-cover rounded-lg p-1" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1f2937/4b5563?text=Image+11';">
-                        <img src="res/images/IAG12.png" alt="Past event photo 12" class="w-1/3 flex-shrink-0 aspect-video object-cover rounded-lg p-1" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1f2937/4b5563?text=Image+12';">
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/IAG1.jpg" alt="IAG Roundtable 2024 photo 1" loading="lazy" data-lightbox class="w-full aspect-video object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/IAG2.jpg" alt="IAG Roundtable 2024 photo 2" loading="lazy" data-lightbox class="w-full aspect-video object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/IAG3.jpg" alt="IAG Roundtable 2024 photo 3" loading="lazy" data-lightbox class="w-full aspect-video object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/IAG4.jpg" alt="IAG Roundtable 2024 photo 4" loading="lazy" data-lightbox class="w-full aspect-video object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/IAG5.jpg" alt="IAG Roundtable 2024 photo 5" loading="lazy" data-lightbox class="w-full aspect-video object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/IAG6.png" alt="IAG Roundtable 2024 photo 6" loading="lazy" data-lightbox class="w-full aspect-video object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/IAG7.png" alt="IAG Roundtable 2024 photo 7" loading="lazy" data-lightbox class="w-full aspect-video object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/IAG8.png" alt="IAG Roundtable 2024 photo 8" loading="lazy" data-lightbox class="w-full aspect-video object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/IAG9.png" alt="IAG Roundtable 2024 photo 9" loading="lazy" data-lightbox class="w-full aspect-video object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/IAG10.png" alt="IAG Roundtable 2024 photo 10" loading="lazy" data-lightbox class="w-full aspect-video object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/IAG11.png" alt="IAG Roundtable 2024 photo 11" loading="lazy" data-lightbox class="w-full aspect-video object-cover rounded-lg"></div>
+                        <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 p-1"><img src="res/images/IAG12.png" alt="IAG Roundtable 2024 photo 12" loading="lazy" data-lightbox class="w-full aspect-video object-cover rounded-lg"></div>
                       
                     </div>
-                    
-                    <style>
-                        #carousel-container {
-                            scroll-behavior: smooth; 
-                        }
-                        #carousel-container::-webkit-scrollbar {
-                            display: none;
-                        }
-                        #carousel-container {
-                            -ms-overflow-style: none;
-                            scrollbar-width: none;
-                        }
-                    </style>
                 </div>
                 
             </div>
@@ -288,12 +694,13 @@
         </section>
 
         <section id="ieee-foundation" class="py-20 bg-brand-medium">
-            <div class="container mx-auto max-w-7xl p-10 md:p-16 bg-brand-dark/70 rounded-lg border border-brand-light/50">
+            <div class="container mx-auto max-w-7xl px-4 sm:px-6">
+            <div class="p-6 sm:p-10 md:p-16 bg-brand-dark/70 rounded-lg border border-brand-light/50">
         
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
-        
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16">
+
                     <div class="lg:col-span-1 flex flex-col justify-center">
-                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6">
                             IEEE Sri Lanka: A Snapshot of Impact
                         </h2>
                         <p class="text-lg text-gray-300 mb-6">
@@ -304,32 +711,32 @@
                         </p>
                     </div>
         
-                    <div class="lg:col-span-2 grid grid-cols-2 gap-6">
-        
-                        <div class="flex flex-col justify-center p-6 rounded-lg">
-                            <div class="text-5xl font-bold text-white"><i data-lucide="graduation-cap" class="w-8 h-8 text-brand-accent-blue mb-3 inline-block"></i> 23</div>
+                    <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+                        <div class="flex flex-col justify-center sm:p-6 rounded-lg min-w-0">
+                            <div class="text-4xl sm:text-5xl font-bold text-white"><i data-lucide="graduation-cap" class="w-8 h-8 text-brand-accent-blue mb-3 inline-block"></i> 23</div>
                             <h3 class="text-xl font-semibold text-white mt-2">University Student Branches</h3>
                             <p class="text-gray-300 text-sm">Nurturing the next generation of engineers.</p>
                         </div>
         
-                        <div class="flex flex-col justify-center p-6 rounded-lg">
-        
-                            <div class="text-5xl font-bold text-white"><i data-lucide="globe" class="w-8 h-8 text-brand-accent-teal mb-3 inline-block"></i> 486k+</div>
+                        <div class="flex flex-col justify-center sm:p-6 rounded-lg min-w-0">
+
+                            <div class="text-4xl sm:text-5xl font-bold text-white"><i data-lucide="globe" class="w-8 h-8 text-brand-accent-teal mb-3 inline-block"></i> 486k+</div>
                             <h3 class="text-xl font-semibold text-white mt-2">Global Members</h3>
                             <p class="text-gray-300 text-sm">In 190+ countries & 347 Sections across 10 geographical regions worldwide.</p>
                         </div>
         
-                        <div class="col-span-2 p-6 rounded-lg">
-                            <div class="flex items-center space-x-3 mb-5">
-                                <i data-lucide="book-marked" class="w-8 h-8 text-brand-accent-teal"></i>
-                                <h3 class="text-2xl font-semibold text-white">Our Technical & Professional Ecosystem</h3>
+                        <div class="sm:col-span-2 sm:p-6 rounded-lg min-w-0">
+                            <div class="flex items-center gap-3 mb-5">
+                                <i data-lucide="book-marked" class="w-8 h-8 text-brand-accent-teal flex-shrink-0"></i>
+                                <h3 class="text-xl sm:text-2xl font-semibold text-white">Our Technical & Professional Ecosystem</h3>
                             </div>
         
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         
                                 <div>
+                                    <h4 class="font-semibold text-white mb-2">13 Technical Chapters spanning the scopes of</h4>
                                     <ul class="space-y-1 text-gray-300 text-sm">
-                                        <h4 class="font-semibold text-white mb-2">13 Technical Chapters spanning the scopes of</h4>
                                         <li>• Electronics</li>
                                         <li>• Circuits and systems</li>
                                         <li>• Computing</li>
@@ -366,28 +773,29 @@
                     </div>
                 </div>
             </div>
+            </div>
         </section>
 
-        <section id="agenda" class="py-20 bg-brand-dark">
-            <div class="container mx-auto max-w-3xl px-6">
-                <div class="text-center mb-12 relative overflow-hidden rounded-lg shadow-xl border border-brand-light/50">
+        <!-- <section id="agenda" class="py-20 bg-brand-dark"> -->
+            <!-- <div class="container mx-auto max-w-3xl px-6"> -->
+                <!-- <div class="text-center mb-12 relative overflow-hidden rounded-lg shadow-xl border border-brand-light/50"> -->
                     <!-- Background Banner Image -->
-                    <img src="res/images/we-banner.jpg" alt="Waters Edge Hotel" 
-                         class="absolute inset-0 w-full h-full object-cover opacity-50"
-                         onerror="this.onerror=null;this.src='https://placehold.co/1200x400/1f2937/0a101f?text=Image+Error';">
+                    <!-- <img src="res/images/we-banner.jpg" alt="Waters Edge Hotel"  -->
+                         <!-- class="absolute inset-0 w-full h-full object-cover opacity-50" -->
+                         <!-- onerror="this.onerror=null;this.src='https://placehold.co/1200x400/1f2937/0a101f?text=Image+Error';"> -->
                     
                     <!-- Overlay -->
-                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/70 via-brand-dark/40 to-transparent"></div>
+                    <!-- <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/70 via-brand-dark/40 to-transparent"></div> -->
 
                     <!-- Content (now on top) -->
-                    <div class="relative z-10 p-8 md:p-12">
+                    <!-- <div class="relative z-10 p-8 md:p-12"> -->
                         <!-- <div class="max-w-32 mx-auto bg-white p-4 rounded-lg shadow-xl mb-8">
                             <img src="res/images/waters_edge_banner.png" alt="Waters Edge Banner" 
                                  class="aspect-[1/1] object-contain w-full"
                                  onerror="this.onerror=null;this.src='https.placehold.co/128x128/ffffff/0a101f?text=Image+Error';">
                         </div> -->
     
-                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Program Outline</h2>
+                        <!-- <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Program Outline</h2>
                         <p class="text-lg text-brand-accent-teal font-semibold">24th November 2025 at Waters Edge, Colombo</p>
                         <p class="text-lg text-gray-300 mt-2">Highlights of the day’s events.</p>
                     </div>
@@ -446,57 +854,124 @@
                     </div>
                 </div>
             </div>
-        </section>
+        </section> -->
 
         <section id="contact" class="py-20 bg-brand-medium">
-            <div class="container mx-auto max-w-5xl px-6 text-center">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Contact Us</h2>
-                <p class="text-lg text-gray-300 mb-12">
-                    For any inquiries regarding the roundtable, please reach out to our team.
+            <div class="container mx-auto max-w-6xl px-6 text-center">
+                <p class="uppercase tracking-widest text-sm text-brand-accent-teal font-semibold mb-3">Contact Us</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Organizing Committee</h2>
+                <p class="text-lg text-gray-300 max-w-3xl mx-auto mb-14">
+                    For any inquiries regarding Triple Helix Sri Lanka, please reach out to our team.
                 </p>
-                
-                <div class="flex flex-wrap justify-center gap-12">
-    
-                    <div class="flex flex-col items-center text-center">
-                        <img src="res/images/prof_vasanthapriyan.jpg" alt="Professor Vasanthapriyan" class="w-32 h-32 rounded-full mb-4 shadow-lg border-4 border-brand-light"
-                             onerror="this.onerror=null;this.src='https://placehold.co/150x150/0ea5e9/ffffff?text=V.V.';">
-                        <h4 class="text-lg font-semibold text-white">Prof. S. Vasanthapriyan</h4>
-                        <p class="text-gray-400">Chair, IEEE Sri Lanka Section</p>
-                        <a href="mailto:priyan@appsc.sab.ac.lk" class="text-brand-accent-blue hover:text-brand-accent-teal">priyan@appsc.sab.ac.lk</a>
-                    </div>
 
-                    <div class="flex flex-col items-center text-center">
-                        <img src="res/images/Samitha_Wijesundera.jpg" alt="Samitha Wijesundara" class="w-32 h-32 rounded-full mb-4 shadow-lg border-4 border-brand-light"
-                             onerror="this.onerror=null;this.src='https://placehold.co/150x150/0ea5e9/ffffff?text=S.W.';">
-                        <h4 class="text-lg font-semibold text-white">Samitha Wijesundara</h4>
-                        <p class="text-gray-400">Chair, IR Committee, <br> IEEE Sri Lanka Section</p>
-                        <a href="mailto:samitha.w@ieee.org" class="text-brand-accent-blue hover:text-brand-accent-teal">samitha.w@ieee.org</a>
+                <div class="flex items-center gap-4 mb-8">
+                    <span class="h-px flex-1 bg-brand-light"></span>
+                    <span class="uppercase tracking-widest text-xs text-gray-400 font-semibold">Leadership</span>
+                    <span class="h-px flex-1 bg-brand-light"></span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+                    <div class="bg-brand-dark rounded-lg border border-brand-light p-6 text-center card-glow hover:border-brand-accent-blue transition duration-300 flex flex-col items-center">
+                        <img src="res/images/committee/tharaka-samarasinghe.jpg" alt="Prof. Tharaka Samarasinghe" loading="lazy" width="128" height="128"
+                             class="w-28 h-28 md:w-32 md:h-32 rounded-full object-cover mb-5 border-4 border-brand-light ring-2 ring-brand-accent-blue/40">
+                        <h4 class="text-lg font-semibold text-white">Prof. Tharaka Samarasinghe</h4>
+                        <p class="text-brand-accent-teal text-sm font-semibold mt-1">Chair</p>
+                        <p class="text-gray-400 text-sm">IEEE Sri Lanka Section</p>
+                        <a href="mailto:tharakas@uom.lk" class="mt-4 inline-flex items-center gap-2 text-sm text-brand-accent-blue hover:text-brand-accent-teal transition break-all">
+                            <i data-lucide="mail" class="w-4 h-4 flex-shrink-0"></i> tharakas@uom.lk
+                        </a>
                     </div>
-                    
-                    <div class="flex flex-col items-center text-center">
-                        <img src="res/images/viraj.jpg" alt="Viraj Ariyawangsha" class="w-32 h-32 rounded-full mb-4 shadow-lg border-4 border-brand-light"
-                             onerror="this.onerror=null;this.src='https://placehold.co/150x150/0ea5e9/ffffff?text=V.A.';">
-                        <h4 class="text-lg font-semibold text-white">Viraj Ariyawangsha</h4>
-                        <p class="text-gray-400">Co-Chair, IEEE IAG RT 2025</p>
-                        <a href="mailto:aryans.viraj@gmail.com" class="text-brand-accent-blue hover:text-brand-accent-teal">aryans.viraj@gmail.com</a>
+                    <div class="bg-brand-dark rounded-lg border border-brand-light p-6 text-center card-glow hover:border-brand-accent-blue transition duration-300 flex flex-col items-center">
+                        <img src="res/images/committee/mohammed-jaseem.jpg" alt="Mohammed Jaseem" loading="lazy" width="128" height="128"
+                             class="w-28 h-28 md:w-32 md:h-32 rounded-full object-cover mb-5 border-4 border-brand-light ring-2 ring-brand-accent-blue/40">
+                        <h4 class="text-lg font-semibold text-white">Mohammed Jaseem</h4>
+                        <p class="text-brand-accent-teal text-sm font-semibold mt-1">Chair</p>
+                        <p class="text-gray-400 text-sm">Triple Helix Sri Lanka</p>
+                        <a href="mailto:jaseemm@ieee.org" class="mt-4 inline-flex items-center gap-2 text-sm text-brand-accent-blue hover:text-brand-accent-teal transition break-all">
+                            <i data-lucide="mail" class="w-4 h-4 flex-shrink-0"></i> jaseemm@ieee.org
+                        </a>
                     </div>
+                    <div class="bg-brand-dark rounded-lg border border-brand-light p-6 text-center card-glow hover:border-brand-accent-blue transition duration-300 flex flex-col items-center">
+                        <img src="res/images/committee/manodya-nabadawewa.jpg" alt="Manodya Nabadawewa" loading="lazy" width="128" height="128"
+                             class="w-28 h-28 md:w-32 md:h-32 rounded-full object-cover mb-5 border-4 border-brand-light ring-2 ring-brand-accent-blue/40">
+                        <h4 class="text-lg font-semibold text-white">Manodya Nabadawewa</h4>
+                        <p class="text-brand-accent-teal text-sm font-semibold mt-1">Section Industrial Activities Lead</p>
+                        <p class="text-gray-400 text-sm">IEEE Sri Lanka Section</p>
+                        <a href="mailto:manodyanabadawewa@gmail.com" class="mt-4 inline-flex items-center gap-2 text-sm text-brand-accent-blue hover:text-brand-accent-teal transition break-all">
+                            <i data-lucide="mail" class="w-4 h-4 flex-shrink-0"></i> manodyanabadawewa@gmail.com
+                        </a>
+                    </div>
+                </div>
 
-                    <div class="flex flex-col items-center text-center">
-                        <img src="res/images/tharushi.jpg" alt="Tharushi Liyanage" class="w-32 h-32 rounded-full mb-4 shadow-lg border-4 border-brand-light"
-                             onerror="this.onerror=null;this.src='https://placehold.co/150x150/0ea5e9/ffffff?text=T.L.';">
-                        <h4 class="text-lg font-semibold text-white">Tharushi Liyanage</h4>
-                        <p class="text-gray-400">Co-Chair, IEEE IAG RT 2025</p>
-                        <a href="mailto:tharushidilhara@ieee.org" class="text-brand-accent-blue hover:text-brand-accent-teal">tharushidilhara@ieee.org</a>
+                <div class="flex items-center gap-4 mb-8">
+                    <span class="h-px flex-1 bg-brand-light"></span>
+                    <span class="uppercase tracking-widest text-xs text-gray-400 font-semibold">Co-Chairs</span>
+                    <span class="h-px flex-1 bg-brand-light"></span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-brand-dark rounded-lg border border-brand-light p-6 text-center card-glow hover:border-brand-accent-blue transition duration-300 flex flex-col items-center">
+                        <img src="res/images/committee/kasundi-neelagolla.jpg" alt="Kasundi Neelagolla" loading="lazy" width="128" height="128"
+                             class="w-28 h-28 md:w-32 md:h-32 rounded-full object-cover mb-5 border-4 border-brand-light ring-2 ring-brand-accent-blue/40">
+                        <h4 class="text-lg font-semibold text-white">Kasundi Neelagolla</h4>
+                        <p class="text-brand-accent-teal text-sm font-semibold mt-1">Co-Chair</p>
+                        <p class="text-gray-400 text-sm">Triple Helix Sri Lanka</p>
+                        <a href="mailto:kasu@ieee.org" class="mt-4 inline-flex items-center gap-2 text-sm text-brand-accent-blue hover:text-brand-accent-teal transition break-all">
+                            <i data-lucide="mail" class="w-4 h-4 flex-shrink-0"></i> kasu@ieee.org
+                        </a>
                     </div>
-                    
+                    <div class="bg-brand-dark rounded-lg border border-brand-light p-6 text-center card-glow hover:border-brand-accent-blue transition duration-300 flex flex-col items-center">
+                        <img src="res/images/committee/prabhani-jayaweera.jpg" alt="Prabhani Jayaweera" loading="lazy" width="128" height="128"
+                             class="w-28 h-28 md:w-32 md:h-32 rounded-full object-cover mb-5 border-4 border-brand-light ring-2 ring-brand-accent-blue/40">
+                        <h4 class="text-lg font-semibold text-white">Prabhani Jayaweera</h4>
+                        <p class="text-brand-accent-teal text-sm font-semibold mt-1">Co-Chair</p>
+                        <p class="text-gray-400 text-sm">Triple Helix Sri Lanka</p>
+                        <a href="mailto:prabhanijayaweera@gmail.com" class="mt-4 inline-flex items-center gap-2 text-sm text-brand-accent-blue hover:text-brand-accent-teal transition break-all">
+                            <i data-lucide="mail" class="w-4 h-4 flex-shrink-0"></i> prabhanijayaweera@gmail.com
+                        </a>
+                    </div>
+                    <div class="bg-brand-dark rounded-lg border border-brand-light p-6 text-center card-glow hover:border-brand-accent-blue transition duration-300 flex flex-col items-center">
+                        <img src="res/images/committee/asiri-weerasinghe.jpg" alt="Asiri Weerasinghe" loading="lazy" width="128" height="128"
+                             class="w-28 h-28 md:w-32 md:h-32 rounded-full object-cover mb-5 border-4 border-brand-light ring-2 ring-brand-accent-blue/40">
+                        <h4 class="text-lg font-semibold text-white">Asiri Weerasinghe</h4>
+                        <p class="text-brand-accent-teal text-sm font-semibold mt-1">Co-Chair</p>
+                        <p class="text-gray-400 text-sm">Triple Helix Sri Lanka</p>
+                        <a href="mailto:va.weerasinghe@gmail.com" class="mt-4 inline-flex items-center gap-2 text-sm text-brand-accent-blue hover:text-brand-accent-teal transition break-all">
+                            <i data-lucide="mail" class="w-4 h-4 flex-shrink-0"></i> va.weerasinghe@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mt-16 p-6 md:p-8 rounded-lg border border-brand-accent-blue/50 bg-brand-dark flex flex-col md:flex-row items-center justify-between gap-6 text-left">
+                    <div>
+                        <h3 class="text-xl font-semibold text-white mb-1">Have thoughts on the outcome report?</h3>
+                        <p class="text-gray-400">Read the 2026 final report and share your feedback and recommendations with us.</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 flex-shrink-0">
+                        <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-brand-accent-blue text-white font-semibold hover:bg-brand-accent-teal transition duration-300">
+                            <i data-lucide="file-text" class="w-4 h-4"></i> Read the Report
+                        </a>
+                        <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-brand-accent-blue text-brand-accent-blue font-semibold hover:bg-brand-accent-blue hover:text-white transition duration-300">
+                            <i data-lucide="message-square-text" class="w-4 h-4"></i> Share Your Feedback
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
+    <!-- Floating feedback button (shown after scrolling past the hero) -->
+    <div id="feedback-fab" class="hidden fixed bottom-5 right-5 z-40 items-center gap-1 rounded-full bg-brand-dark border border-brand-accent-blue shadow-2xl shadow-black/40 pl-1">
+        <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 pl-4 pr-2 py-3 text-brand-accent-blue font-semibold text-sm hover:text-white transition">
+            <i data-lucide="message-square-text" class="w-5 h-5"></i> Give Feedback
+        </a>
+        <button type="button" data-fab-close class="p-2 mr-1 rounded-full text-gray-400 hover:text-white hover:bg-white/10" aria-label="Hide feedback button">
+            <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+    </div>
+
     <footer class="bg-brand-dark py-8 border-t border-brand-light/50">
         <div class="container mx-auto max-w-7xl px-6 text-center text-gray-400">
-            <p>&copy; 2025 IEEE Sri Lanka Section. All rights reserved.</p>
+            <p>&copy; 2026 IEEE Sri Lanka Section. All rights reserved.</p>
             <p class="text-sm mt-2">
                 Advancing Technology for Humanity
             </p>
@@ -505,6 +980,15 @@
             </p>
         </div>
     </footer>
+
+    <!-- Photo lightbox (opened by clicking any gallery photo) -->
+    <div id="lightbox" class="hidden fixed inset-0 z-[60] bg-black/90 items-center justify-center p-4 flex-col" role="dialog" aria-modal="true" aria-label="Photo viewer">
+        <button type="button" class="absolute top-4 right-4 p-2 text-white/80 hover:text-white" aria-label="Close photo viewer">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <img src="" alt="" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl">
+        <p data-lightbox-caption class="text-gray-300 text-sm mt-4 text-center"></p>
+    </div>
 
     <script>
         lucide.createIcons();
