@@ -111,4 +111,64 @@ document.addEventListener('DOMContentLoaded', () => {
             a.addEventListener('click', () => menu.classList.add('hidden'))
         );
     }
+
+    // =======================================================
+    // 6. CLICK-TO-PLAY YOUTUBE (a[data-youtube="VIDEO_ID"])
+    // The YouTube player needs the page's address (HTTP Referer) and shows
+    // "Error 153" without it, e.g. when index.html is opened from disk.
+    // So the player is only embedded on http(s); otherwise the link simply
+    // opens the video on YouTube. Loading on click also keeps the page fast.
+    // =======================================================
+    const canEmbed = location.protocol === 'http:' || location.protocol === 'https:';
+    document.querySelectorAll('a[data-youtube]').forEach((link) => {
+        if (!canEmbed) return; // leave the plain link to YouTube
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://www.youtube-nocookie.com/embed/${link.dataset.youtube}?autoplay=1&rel=0`;
+            iframe.title = link.dataset.youtubeTitle || 'YouTube video';
+            iframe.className = 'absolute inset-0 w-full h-full';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+            iframe.allowFullscreen = true;
+            link.replaceWith(iframe);
+        });
+    });
+
+    // =======================================================
+    // 7. FLOATING FEEDBACK BUTTON (#feedback-fab)
+    // Appears once the visitor scrolls past the hero; hidden while the
+    // report & feedback section is on screen; can be dismissed for the visit.
+    // =======================================================
+    const fab = document.getElementById('feedback-fab');
+    if (fab) {
+        const hero = document.getElementById('home');
+        const reportSection = document.getElementById('report');
+        const storageKey = 'feedbackFabDismissed';
+        let dismissed = false;
+        try { dismissed = sessionStorage.getItem(storageKey) === '1'; } catch (e) { /* storage blocked */ }
+
+        const inView = (el) => {
+            if (!el) return false;
+            const r = el.getBoundingClientRect();
+            return r.top < window.innerHeight && r.bottom > 0;
+        };
+
+        const updateFab = () => {
+            const pastHero = hero ? hero.getBoundingClientRect().bottom < 0 : window.scrollY > 400;
+            const show = !dismissed && pastHero && !inView(reportSection);
+            fab.classList.toggle('hidden', !show);
+            fab.classList.toggle('flex', show);
+        };
+
+        fab.querySelector('[data-fab-close]')?.addEventListener('click', () => {
+            dismissed = true;
+            try { sessionStorage.setItem(storageKey, '1'); } catch (e) { /* storage blocked */ }
+            updateFab();
+        });
+
+        window.addEventListener('scroll', updateFab, { passive: true });
+        window.addEventListener('resize', updateFab);
+        updateFab();
+    }
 });
