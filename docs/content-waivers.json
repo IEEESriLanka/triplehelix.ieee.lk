@@ -150,8 +150,8 @@
     "page": "computing.html",
     "kind": "hrefs",
     "value": "index.html",
-    "count": 1,
-    "reason": "The old mobile menu's \"Home\" linked to index.html; the shared menu's Home links to index.html#home, the top of the same page. The brand lockup still links to index.html."
+    "count": 2,
+    "reason": "The old mobile menu's \"Home\" linked to index.html; the shared menu's Home links to index.html#home, the top of the same page. The brand lockup still links to index.html. Clean URLs at the user request also turned the remaining index.html links into /."
   },
   {
     "page": "computing.html",
@@ -227,8 +227,8 @@
     "page": "electronics.html",
     "kind": "hrefs",
     "value": "index.html",
-    "count": 1,
-    "reason": "The old mobile menu's \"Home\" linked to index.html; the shared menu's Home links to index.html#home, the top of the same page. The brand lockup still links to index.html."
+    "count": 2,
+    "reason": "The old mobile menu's \"Home\" linked to index.html; the shared menu's Home links to index.html#home, the top of the same page. The brand lockup still links to index.html. Clean URLs at the user request also turned the remaining index.html links into /."
   },
   {
     "page": "electronics.html",
@@ -304,8 +304,8 @@
     "page": "power-energy.html",
     "kind": "hrefs",
     "value": "index.html",
-    "count": 1,
-    "reason": "The old mobile menu's \"Home\" linked to index.html; the shared menu's Home links to index.html#home, the top of the same page. The brand lockup still links to index.html."
+    "count": 2,
+    "reason": "The old mobile menu's \"Home\" linked to index.html; the shared menu's Home links to index.html#home, the top of the same page. The brand lockup still links to index.html. Clean URLs at the user request also turned the remaining index.html links into /."
   },
   {
     "page": "power-energy.html",
@@ -381,8 +381,8 @@
     "page": "telecommunications.html",
     "kind": "hrefs",
     "value": "index.html",
-    "count": 1,
-    "reason": "The old mobile menu's \"Home\" linked to index.html; the shared menu's Home links to index.html#home, the top of the same page. The brand lockup still links to index.html."
+    "count": 2,
+    "reason": "The old mobile menu's \"Home\" linked to index.html; the shared menu's Home links to index.html#home, the top of the same page. The brand lockup still links to index.html. Clean URLs at the user request also turned the remaining index.html links into /."
   },
   {
     "page": "telecommunications.html",
@@ -458,8 +458,8 @@
     "page": "biomed.html",
     "kind": "hrefs",
     "value": "index.html",
-    "count": 1,
-    "reason": "The old desktop nav's \"Home\" linked to index.html; the shared menu's Home links to index.html#home, the top of the same page. The brand lockup still links to index.html."
+    "count": 2,
+    "reason": "The old desktop nav's \"Home\" linked to index.html; the shared menu's Home links to index.html#home, the top of the same page. The brand lockup still links to index.html. Clean URLs at the user request also turned the remaining index.html links into /."
   },
   {
     "page": "biomed.html",
@@ -523,5 +523,572 @@
     "value": "(PDF, 1.9 MB)",
     "count": 1,
     "reason": "The report PDF was replaced on main by PR #8 with the new 46-page edition, which is 3,754,154 bytes, so the size note on the chapter 02 download button now reads \"(PDF, 3.8 MB)\". Same button, same link, same PDF path; only the stated size is corrected to match the file that is served."
+  },
+  {
+    "page": "index.html",
+    "kind": "text",
+    "value": "Contact",
+    "count": 1,
+    "reason": "Menu updated at the user request to mirror the homepage chapters: the Contact entry is now labelled Organising Committee, the chapter it opens. Same destination."
+  },
+  {
+    "page": "index.html",
+    "kind": "text",
+    "value": "Final Report",
+    "count": 1,
+    "reason": "Menu updated at the user request: the in-page jump to the report chapter is labelled Outcome Report, its chapter title, so it no longer duplicates the Read the Final Report action, which opens the PDF."
+  },
+  {
+    "page": "index.html",
+    "kind": "hrefs",
+    "value": "electronics.html",
+    "count": 4,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "index.html",
+    "kind": "hrefs",
+    "value": "computing.html",
+    "count": 4,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "index.html",
+    "kind": "hrefs",
+    "value": "telecommunications.html",
+    "count": 3,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "index.html",
+    "kind": "hrefs",
+    "value": "power-energy.html",
+    "count": 4,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "index.html",
+    "kind": "hrefs",
+    "value": "biomed.html",
+    "count": 4,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "index.html",
+    "kind": "metas",
+    "value": "og:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+    "count": 1,
+    "reason": "Link previews at the user request: each page now has its own 1200x630 preview image in the new design, at res/images/og/<page>.jpg, replacing the one shared old-design image."
+  },
+  {
+    "page": "index.html",
+    "kind": "metas",
+    "value": "twitter:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+    "count": 1,
+    "reason": "Link previews at the user request: each page now has its own 1200x630 preview image in the new design, at res/images/og/<page>.jpg, replacing the one shared old-design image."
+  },
+  {
+    "page": "computing.html",
+    "kind": "text",
+    "value": "Contact",
+    "count": 1,
+    "reason": "Menu updated at the user request to mirror the homepage chapters: the Contact entry is now labelled Organising Committee, the chapter it opens. Same destination."
+  },
+  {
+    "page": "computing.html",
+    "kind": "hrefs",
+    "value": "https://triplehelix.ieee.lk/computing.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "computing.html",
+    "kind": "hrefs",
+    "value": "index.html#home",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "computing.html",
+    "kind": "hrefs",
+    "value": "index.html#tracks",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "computing.html",
+    "kind": "hrefs",
+    "value": "electronics.html",
+    "count": 2,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "computing.html",
+    "kind": "hrefs",
+    "value": "power-energy.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "computing.html",
+    "kind": "hrefs",
+    "value": "telecommunications.html",
+    "count": 2,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "computing.html",
+    "kind": "hrefs",
+    "value": "biomed.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "computing.html",
+    "kind": "hrefs",
+    "value": "index.html#contact",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "computing.html",
+    "kind": "hrefs",
+    "value": "computing.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "computing.html",
+    "kind": "metas",
+    "value": "og:url|https://triplehelix.ieee.lk/computing.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: og:url matches the extensionless canonical."
+  },
+  {
+    "page": "computing.html",
+    "kind": "metas",
+    "value": "og:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+    "count": 1,
+    "reason": "Link previews at the user request: each page now has its own 1200x630 preview image in the new design, at res/images/og/<page>.jpg, replacing the one shared old-design image."
+  },
+  {
+    "page": "computing.html",
+    "kind": "metas",
+    "value": "og:image:alt|Triple Helix Sri Lanka 2026 – IEEE Sri Lanka Section Industry–Academia–Government Roundtable",
+    "count": 1,
+    "reason": "Link previews at the user request: each track page preview image has alt text naming its own track."
+  },
+  {
+    "page": "computing.html",
+    "kind": "metas",
+    "value": "twitter:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+    "count": 1,
+    "reason": "Link previews at the user request: each page now has its own 1200x630 preview image in the new design, at res/images/og/<page>.jpg, replacing the one shared old-design image."
+  },
+  {
+    "page": "computing.html",
+    "kind": "links",
+    "value": "canonical|https://triplehelix.ieee.lk/computing.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the canonical is the extensionless address GitHub Pages serves."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "text",
+    "value": "Contact",
+    "count": 1,
+    "reason": "Menu updated at the user request to mirror the homepage chapters: the Contact entry is now labelled Organising Committee, the chapter it opens. Same destination."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "hrefs",
+    "value": "https://triplehelix.ieee.lk/electronics.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "hrefs",
+    "value": "index.html#home",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "hrefs",
+    "value": "index.html#tracks",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "hrefs",
+    "value": "computing.html",
+    "count": 2,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "hrefs",
+    "value": "power-energy.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "hrefs",
+    "value": "telecommunications.html",
+    "count": 2,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "hrefs",
+    "value": "biomed.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "hrefs",
+    "value": "index.html#contact",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "hrefs",
+    "value": "electronics.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "metas",
+    "value": "og:url|https://triplehelix.ieee.lk/electronics.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: og:url matches the extensionless canonical."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "metas",
+    "value": "og:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+    "count": 1,
+    "reason": "Link previews at the user request: each page now has its own 1200x630 preview image in the new design, at res/images/og/<page>.jpg, replacing the one shared old-design image."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "metas",
+    "value": "og:image:alt|Triple Helix Sri Lanka 2026 – IEEE Sri Lanka Section Industry–Academia–Government Roundtable",
+    "count": 1,
+    "reason": "Link previews at the user request: each track page preview image has alt text naming its own track."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "metas",
+    "value": "twitter:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+    "count": 1,
+    "reason": "Link previews at the user request: each page now has its own 1200x630 preview image in the new design, at res/images/og/<page>.jpg, replacing the one shared old-design image."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "links",
+    "value": "canonical|https://triplehelix.ieee.lk/electronics.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the canonical is the extensionless address GitHub Pages serves."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "text",
+    "value": "Contact",
+    "count": 1,
+    "reason": "Menu updated at the user request to mirror the homepage chapters: the Contact entry is now labelled Organising Committee, the chapter it opens. Same destination."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "hrefs",
+    "value": "https://triplehelix.ieee.lk/power-energy.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "hrefs",
+    "value": "index.html#home",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "hrefs",
+    "value": "index.html#tracks",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "hrefs",
+    "value": "electronics.html",
+    "count": 2,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "hrefs",
+    "value": "computing.html",
+    "count": 2,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "hrefs",
+    "value": "telecommunications.html",
+    "count": 2,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "hrefs",
+    "value": "biomed.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "hrefs",
+    "value": "index.html#contact",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "metas",
+    "value": "og:url|https://triplehelix.ieee.lk/power-energy.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: og:url matches the extensionless canonical."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "metas",
+    "value": "og:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+    "count": 1,
+    "reason": "Link previews at the user request: each page now has its own 1200x630 preview image in the new design, at res/images/og/<page>.jpg, replacing the one shared old-design image."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "metas",
+    "value": "og:image:alt|Triple Helix Sri Lanka 2026 – IEEE Sri Lanka Section Industry–Academia–Government Roundtable",
+    "count": 1,
+    "reason": "Link previews at the user request: each track page preview image has alt text naming its own track."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "metas",
+    "value": "twitter:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+    "count": 1,
+    "reason": "Link previews at the user request: each page now has its own 1200x630 preview image in the new design, at res/images/og/<page>.jpg, replacing the one shared old-design image."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "links",
+    "value": "canonical|https://triplehelix.ieee.lk/power-energy.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the canonical is the extensionless address GitHub Pages serves."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "text",
+    "value": "Contact",
+    "count": 1,
+    "reason": "Menu updated at the user request to mirror the homepage chapters: the Contact entry is now labelled Organising Committee, the chapter it opens. Same destination."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "hrefs",
+    "value": "https://triplehelix.ieee.lk/telecommunications.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "hrefs",
+    "value": "index.html#home",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "hrefs",
+    "value": "index.html#tracks",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "hrefs",
+    "value": "electronics.html",
+    "count": 2,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "hrefs",
+    "value": "computing.html",
+    "count": 2,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "hrefs",
+    "value": "power-energy.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "hrefs",
+    "value": "biomed.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "hrefs",
+    "value": "index.html#contact",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "hrefs",
+    "value": "telecommunications.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "metas",
+    "value": "og:url|https://triplehelix.ieee.lk/telecommunications.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: og:url matches the extensionless canonical."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "metas",
+    "value": "og:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+    "count": 1,
+    "reason": "Link previews at the user request: each page now has its own 1200x630 preview image in the new design, at res/images/og/<page>.jpg, replacing the one shared old-design image."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "metas",
+    "value": "og:image:alt|Triple Helix Sri Lanka 2026 – IEEE Sri Lanka Section Industry–Academia–Government Roundtable",
+    "count": 1,
+    "reason": "Link previews at the user request: each track page preview image has alt text naming its own track."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "metas",
+    "value": "twitter:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+    "count": 1,
+    "reason": "Link previews at the user request: each page now has its own 1200x630 preview image in the new design, at res/images/og/<page>.jpg, replacing the one shared old-design image."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "links",
+    "value": "canonical|https://triplehelix.ieee.lk/telecommunications.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the canonical is the extensionless address GitHub Pages serves."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "text",
+    "value": "Contact",
+    "count": 1,
+    "reason": "Menu updated at the user request to mirror the homepage chapters: the Contact entry is now labelled Organising Committee, the chapter it opens. Same destination."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "hrefs",
+    "value": "https://triplehelix.ieee.lk/biomed.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "hrefs",
+    "value": "index.html#tracks",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "hrefs",
+    "value": "electronics.html",
+    "count": 2,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "hrefs",
+    "value": "computing.html",
+    "count": 2,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "hrefs",
+    "value": "power-energy.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "hrefs",
+    "value": "telecommunications.html",
+    "count": 2,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "hrefs",
+    "value": "index.html#contact",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the site links to /computing and /#about rather than computing.html and index.html#about. GitHub Pages serves computing.html at /computing, so every destination is unchanged."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "metas",
+    "value": "og:url|https://triplehelix.ieee.lk/biomed.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: og:url matches the extensionless canonical."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "metas",
+    "value": "og:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+    "count": 1,
+    "reason": "Link previews at the user request: each page now has its own 1200x630 preview image in the new design, at res/images/og/<page>.jpg, replacing the one shared old-design image."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "metas",
+    "value": "og:image:alt|Triple Helix Sri Lanka 2026 – IEEE Sri Lanka Section Industry–Academia–Government Roundtable",
+    "count": 1,
+    "reason": "Link previews at the user request: each track page preview image has alt text naming its own track."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "metas",
+    "value": "twitter:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+    "count": 1,
+    "reason": "Link previews at the user request: each page now has its own 1200x630 preview image in the new design, at res/images/og/<page>.jpg, replacing the one shared old-design image."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "links",
+    "value": "canonical|https://triplehelix.ieee.lk/biomed.html",
+    "count": 1,
+    "reason": "Clean URLs at the user request: the canonical is the extensionless address GitHub Pages serves."
   }
 ]
