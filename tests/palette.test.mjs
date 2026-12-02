@@ -8,10 +8,13 @@ import { readFile } from 'node:fs/promises';
 import { migrateClassList, migrateHtml } from '../scripts/migrate-palette.mjs';
 
 const PAGES = ['computing', 'electronics', 'power-energy', 'telecommunications', 'biomed'];
+// The page-agnostic rules also guard the homepage. Builder B could not include it,
+// because chapters 05-08 were being rebuilt in parallel; they are merged now.
+const ALL_PAGES = [...PAGES, 'index'];
 const read = (page) => readFile(`${page}.html`, 'utf8');
 
 test('no page keeps hard-coded palette classes', async () => {
-  for (const page of PAGES) {
+  for (const page of ALL_PAGES) {
     const html = await read(page);
     assert.doesNotMatch(html, /\b(text|bg|border)-(gray|slate|zinc)-\d{2,3}\b/, `${page}.html`);
     assert.doesNotMatch(html, /\bbrand-(dark|medium|light|accent-blue|accent-teal)\b/, `${page}.html`);
@@ -19,7 +22,7 @@ test('no page keeps hard-coded palette classes', async () => {
 });
 
 test('no page loads a browser-side framework or icon runtime', async () => {
-  for (const page of PAGES) {
+  for (const page of ALL_PAGES) {
     const html = await read(page);
     assert.doesNotMatch(html, /cdn\.tailwindcss\.com|unpkg\.com\/lucide|tailwinf\.config/, `${page}.html`);
     assert.doesNotMatch(html, /data-lucide|lucide\.createIcons/, `${page}.html`);
@@ -27,7 +30,7 @@ test('no page loads a browser-side framework or icon runtime', async () => {
 });
 
 test('no page writes a literal colour or an 800 weight in its markup', async () => {
-  for (const page of PAGES) {
+  for (const page of ALL_PAGES) {
     const html = await read(page);
     // theme-color is an SEO artefact kept byte-identical; it is the one hex allowed.
     const body = html.replace(/<meta name="theme-color"[^>]*>/, '').replace(/\shref="[^"]*"/g, '');
