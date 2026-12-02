@@ -540,10 +540,11 @@ test('the hero is the new report cover: the Venn, the four track chips and the c
   assert.equal((hero.match(/class="venn-ring /g) || []).length, 3, 'three circles');
   const chips = [...hero.matchAll(/<a class="hero-chip" href="([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]);
   assert.deepEqual(chips, [
-    ['biomed.html', 'Biomedical Engineering'],
-    ['computing.html', 'Computing'],
-    ['power-energy.html', 'Power &amp; Energy'],
-    ['electronics.html', 'Electronics'],
+    // Clean URLs: GitHub Pages serves computing.html at /computing.
+    ['/biomed', 'Biomedical Engineering'],
+    ['/computing', 'Computing'],
+    ['/power-energy', 'Power &amp; Energy'],
+    ['/electronics', 'Electronics'],
   ]);
   assert.match(hero, /<span>December 2026<\/span><span>Industry-Academia-Government Roundtable<\/span>/);
   assert.match(hero, /One table\./, 'the headline is kept');

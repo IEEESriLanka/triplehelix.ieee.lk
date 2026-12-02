@@ -53,7 +53,8 @@ test('every track page carries the shared chrome and theme boot', async () => {
     assert.match(html, /<main id="main">/, `${page}.html`);
     // The current page is the one marked in the menu, and only that one.
     const current = [...html.matchAll(/<a href="([^"]+)" aria-current="page">/g)].map((m) => m[1]);
-    assert.deepEqual(current, [`${page}.html`], `${page}.html aria-current`);
+    // Clean URLs: the site links to /computing, never computing.html.
+    assert.deepEqual(current, [`/${page}`], `${page}.html aria-current`);
   }
 });
 
