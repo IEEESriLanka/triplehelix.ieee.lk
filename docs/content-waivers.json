@@ -2,6 +2,27 @@
   {
     "page": "index.html",
     "kind": "text",
+    "value": "Launching the final consolidated outcome report with policymakers.",
+    "count": 1,
+    "reason": "Tense correction: the national IAG Roundtable 2026 has taken place, so the stage 03 rail note now reads \"Launched the final consolidated outcome report with policymakers.\" This is the same correction already waived for the stage 03 paragraph beside it, which was past tense while this line was still a present participle. Confirmed with the user and recorded in the design spec; no other wording changed."
+  },
+  {
+    "page": "index.html",
+    "kind": "text",
+    "value": "New",
+    "count": 1,
+    "reason": "The hero's \"NEW / 2026 Outcome Report released\" pill is removed. It was an old-site holdover announcing an upcoming release, it competed with the headline for the first voice in the hero, and chapter 02's own lede already states the report is available: \"The final report from this year's track roundtables is now available.\" No link, destination or factual claim is lost with it."
+  },
+  {
+    "page": "index.html",
+    "kind": "text",
+    "value": "2026 Outcome Report released",
+    "count": 1,
+    "reason": "The second half of the same removed hero pill. Chapter 02 is the chapter about the report and still says it is available, carries its title, size, format and both download routes, so nothing this label said has gone."
+  },
+  {
+    "page": "index.html",
+    "kind": "text",
     "value": "The IEEE Industry–Academia–Government Roundtable 2026 will present and launch the final consolidated report with high-level national stakeholders, driving policy-level discussion and strategic impact.",
     "count": 1,
     "reason": "Tense correction: the national IAG Roundtable 2026 has taken place, so stage 03 now reads \"presented and launched\" instead of \"will present and launch\". Confirmed with the user and recorded in the design spec; no other wording changed."

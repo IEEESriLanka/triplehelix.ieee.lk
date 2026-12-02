@@ -125,6 +125,11 @@
 
 <a href="#main" class="skip-link">Skip to content</a>
 
+<!-- Three things only: the lockup, the theme toggle, the menu button. The bar
+     floats transparent over the hero and materialises once the page scrolls
+     (js/site.js adds .header-dynamic and toggles .is-top). With no script the
+     bar is the materialised version from the start, so it is never an
+     unreadable transparent strip over light content. -->
 <header class="site-header">
     <nav class="site-nav" aria-label="Primary">
         <a href="index.html" class="brand" aria-label="Triple Helix Sri Lanka, home">
@@ -136,31 +141,7 @@
             </span>
         </a>
 
-        <div class="nav-desktop">
-            <a href="index.html#home" class="nav-link" aria-current="page">Home</a>
-            <a href="index.html#about" class="nav-link">About</a>
-
-            <div class="nav-dropdown">
-                <a href="index.html#tracks" class="nav-link nav-link-icon">
-                    <span>Tracks</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                </a>
-                <div class="nav-dropdown-panel">
-                    <a href="electronics.html">Electronics and Smart Manufacturing</a>
-                    <a href="computing.html">Computing</a>
-                    <a href="telecommunications.html">Telecommunications</a>
-                    <a href="power-energy.html">Power and Energy</a>
-                    <a href="biomed.html">Biomedical Engineering</a>
-                </div>
-            </div>
-
-            <a href="index.html#contact" class="nav-link">Contact</a>
-        </div>
-
         <div class="nav-actions">
-            <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-pill desktop-only">Feedback</a>
-            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-pill btn-pill-solid desktop-only">Final Report</a>
-
             <!-- Hidden until js-ready (needs script). aria-pressed is true while night is showing. -->
             <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Night theme">
                 <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -168,35 +149,44 @@
             </button>
 
             <button type="button" id="mobile-menu-button" class="icon-btn menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <span class="menu-btn-bars" aria-hidden="true"><span></span><span></span></span>
+                <span class="menu-btn-label" aria-hidden="true">Menu</span>
             </button>
         </div>
     </nav>
+</header>
 
-    <!-- Mobile menu: shown to everyone without JS; collapsible with JS; hidden at 1024px and up. -->
-    <div id="mobile-menu" class="mobile-menu">
-        <div class="mobile-menu-inner">
+<!-- Menu sheet: shown to everyone without JS (plain block flow); with JS it
+     collapses and opens as an overlay from the menu button, at every width. -->
+<div id="mobile-menu" class="mobile-menu">
+    <div class="mobile-menu-inner">
+        <div class="menu-actions">
             <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-pill btn-pill-solid">Read the Final Report</a>
             <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-pill">Give Feedback on the Report</a>
-            <a href="index.html#home">Home</a>
-            <a href="index.html#about">About</a>
-            <a href="index.html#journey">2026 Journey</a>
-            <a href="index.html#roundtable-2025">Roundtable 2025</a>
-            <details>
-                <summary>Tracks</summary>
-                <div>
-                    <a href="electronics.html">Electronics &amp; Smart Manufacturing</a>
-                    <a href="computing.html">Computing</a>
-                    <a href="telecommunications.html">Telecommunications</a>
-                    <a href="power-energy.html">Power &amp; Energy</a>
-                    <a href="biomed.html">Biomedical Engineering</a>
-                </div>
-            </details>
-            <a href="index.html#report">Final Report</a>
-            <a href="index.html#contact">Contact</a>
+        </div>
+
+        <div class="menu-cols">
+            <div class="menu-col">
+                <p class="menu-head">This page</p>
+                <a href="index.html#home" aria-current="page">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#journey">2026 Journey</a>
+                <a href="index.html#roundtable-2025">Roundtable 2025</a>
+                <a href="index.html#report">Final Report</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+            <div class="menu-col">
+                <a class="menu-head menu-head-link" href="index.html#tracks">Tracks</a>
+                <a href="electronics.html">Electronics &amp; Smart Manufacturing</a>
+                <a href="computing.html">Computing</a>
+                <a href="telecommunications.html">Telecommunications</a>
+                <a href="power-energy.html">Power &amp; Energy</a>
+                <a href="biomed.html">Biomedical Engineering</a>
+            </div>
         </div>
     </div>
-</header>
+</div>
+
 
 <main id="main">
     <!-- ===================================================== -->
@@ -205,24 +195,48 @@
     <section id="home" class="chapter-hero">
         <img class="hero-photo" src="res/images/2025/rt25-02.jpg" alt="" width="1600" height="1067" fetchpriority="high" decoding="async">
         <span class="hero-veil" aria-hidden="true"></span>
+        <span class="hero-glow" aria-hidden="true"></span>
 
-        <div class="wrap hero-inner">
-            <p class="hero-status"><b>New</b> 2026 Outcome Report released</p>
-            <p class="eyebrow hero-eyebrow">IEEE Sri Lanka Section</p>
-            <h1 class="display-hero hero-title">Triple Helix <span class="display-line text-accent">Sri Lanka</span></h1>
-            <p class="hero-sub">Industry-Academia-Government Roundtable</p>
-            <p class="hero-quote">"Catalyzing the Triple Helix Model of Innovation for the Digital Age of Sri Lanka"</p>
+        <!-- THE SIGNATURE. Three strands that braid and converge: the subject
+             drawn, not decorated. Used here as ambient depth and once more in
+             chapter 03, where the three strands meet. Nowhere else. -->
+        <div class="hero-helix" aria-hidden="true">
+            <svg class="helix" viewBox="0 0 320 900" fill="none" preserveAspectRatio="xMidYMid meet" focusable="false">
+                <path class="helix-strand helix-strand-1" pathLength="1" d="M160 0C161.7 6.8 164.8 27.3 170 40.9C175.2 54.5 184.2 68.2 191.4 81.8C198.6 95.5 207.7 109.1 213.4 122.7C219.1 136.4 224.3 150 225.4 163.6C226.5 177.3 224.9 190.9 219.8 204.5C214.7 218.2 205.5 231.8 194.7 245.5C183.8 259.1 168.7 272.7 154.5 286.4C140.2 300 123 313.6 109 327.3C95.1 340.9 80.5 354.5 70.6 368.2C60.8 381.8 52.9 395.5 50.1 409.1C47.2 422.7 48.4 436.4 53.5 450C58.5 463.6 68.7 477.3 80.4 490.9C92 504.5 108.4 518.2 123.6 531.8C138.9 545.5 157 559.1 171.8 572.7C186.6 586.4 201.8 600 212.5 613.6C223.3 627.3 231.8 640.9 236.2 654.5C240.6 668.2 241.1 681.8 238.9 695.5C236.7 709.1 230 722.7 223 736.4C216 750 205.5 763.6 196.8 777.3C188.2 790.9 178 804.5 171.2 818.2C164.4 831.8 158 845.5 156.1 859.1C154.3 872.7 159.4 893.2 160 900"/>
+                <path class="helix-strand helix-strand-2" pathLength="1" d="M160 0C162.1 6.8 171.7 27.3 172.6 40.9C173.5 54.5 170.3 68.2 165.3 81.8C160.3 95.5 151.5 109.1 142.7 122.7C133.9 136.4 122 150 112.4 163.6C102.8 177.3 92 190.9 85.2 204.5C78.4 218.2 72.7 231.8 71.7 245.5C70.6 259.1 72.8 272.7 78.7 286.4C84.7 300 95.2 313.6 107.3 327.3C119.5 340.9 136.1 354.5 151.8 368.2C167.4 381.8 186 395.5 201.3 409.1C216.5 422.7 232.3 436.4 243.2 450C254.2 463.6 263 477.3 266.9 490.9C270.7 504.5 270.4 518.2 266.5 531.8C262.6 545.5 253.6 559.1 243.3 572.7C232.9 586.4 218.1 600 204.5 613.6C190.9 627.3 174.7 640.9 161.7 654.5C148.7 668.2 135.5 681.8 126.4 695.5C117.4 709.1 110.5 722.7 107.2 736.4C104 750 104.4 763.6 106.8 777.3C109.2 790.9 115.5 804.5 121.5 818.2C127.4 831.8 136.2 845.5 142.6 859.1C149 872.7 157.1 893.2 160 900"/>
+                <path class="helix-strand helix-strand-3" pathLength="1" d="M160 0C156.2 6.8 143.5 27.3 137.4 40.9C131.3 54.5 125.6 68.2 123.3 81.8C121.1 95.5 120.8 109.1 123.9 122.7C127.1 136.4 133.7 150 142.2 163.6C150.7 177.3 163.1 190.9 175 204.5C186.9 218.2 201.7 231.8 213.7 245.5C225.7 259.1 238.5 272.7 246.8 286.4C255.1 300 261.8 313.6 263.6 327.3C265.4 340.9 263.4 354.5 257.6 368.2C251.8 381.8 241 395.5 228.7 409.1C216.3 422.7 199.3 436.4 183.3 450C167.3 463.6 148.4 477.3 132.8 490.9C117.2 504.5 101.2 518.2 89.9 531.8C78.6 545.5 69.4 559.1 64.9 572.7C60.4 586.4 60.1 600 62.9 613.6C65.8 627.3 73.4 640.9 82.1 654.5C90.7 668.2 103.4 681.8 114.7 695.5C126 709.1 139.5 722.7 149.7 736.4C160 750 170.1 763.6 176.3 777.3C182.6 790.9 186.5 804.5 187.4 818.2C188.2 831.8 185.8 845.5 181.3 859.1C176.7 872.7 163.5 893.2 160 900"/>
+            </svg>
+        </div>
 
-            <!-- One primary action. The feedback form is the quiet second step. -->
-            <div class="hero-actions">
-                <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-primary">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
-                    Read the Final Report
-                </a>
-                <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-quiet">
-                    Share Your Feedback
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-                </a>
+        <!-- Hero ceiling: the programme stamp, sitting under the floating bar. -->
+        <div class="wrap hero-top">
+            <p class="hero-stamp">
+                <span class="hero-stamp-a">IEEE Sri Lanka Section</span>
+                <span class="hero-stamp-b">
+                    <span>Triple Helix</span>
+                    <span>Sri Lanka</span>
+                    <span>2026</span>
+                </span>
+            </p>
+        </div>
+
+        <!-- Hero middle: one proposition, one paragraph, one action. -->
+        <div class="wrap hero-main">
+            <div class="hero-body">
+                <h1 class="display-hero hero-title">Industry, academia<span class="display-line">and government.</span><span class="display-line hero-title-accent">One table.</span></h1>
+                <p class="hero-lede">A national initiative of the IEEE Sri Lanka Section. The <b>Industry-Academia-Government Roundtable</b> brings professionals, researchers and policymakers to one table, through structured discussions that turn ideas into policy-ready recommendations.</p>
+
+                <!-- One primary action. The feedback form is the quiet second step. -->
+                <div class="hero-actions">
+                    <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+                        Read the Final Report
+                    </a>
+                    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-quiet">
+                        Share Your Feedback
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
             </div>
         </div>
 
@@ -257,7 +271,7 @@
             </div>
 
             <div class="cover-spread reveal">
-                <div>
+                <div class="cover-frame">
                     <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="cover-link">
                         <img src="res/images/report-cover.jpg" alt="Cover of the Final Report: IEEE Triple Helix Sri Lanka 2026" width="1400" height="1980" loading="lazy" decoding="async">
                     </a>
@@ -323,17 +337,24 @@
     <!-- 03  WHAT THIS IS                                       -->
     <!-- ===================================================== -->
     <section id="about" class="chapter chapter-deep">
+        <span class="deep-glow" aria-hidden="true"></span>
         <div class="wrap">
-            <div class="chapter-head reveal">
-                <p class="chapter-index">[ 03 ]</p>
-                <p class="eyebrow">About the Initiative</p>
-                <h2 class="display-chapter">Bridging Innovation: The Triple Helix Model in Action</h2>
-                <p class="lede">
-                    <b>Triple Helix Sri Lanka</b> is a national-level initiative led by the IEEE Sri Lanka Section to strengthen collaboration among <b>Industry, Academia, and Government</b>, addressing critical national challenges through innovation, knowledge-sharing, and policy-driven engagement.
-                </p>
-                <p class="lede">
-                    It connects professionals, researchers, policymakers, universities, and industry stakeholders through structured discussions and collaborative activities, creating sustainable national impact.
-                </p>
+            <!-- The opener is paired with its body copy rather than stacked above
+                 it, so the chapter reads as one composition. -->
+            <div class="head-pair reveal">
+                <div class="chapter-head chapter-head-tight">
+                    <p class="chapter-index">[ 03 ]</p>
+                    <p class="eyebrow">About the Initiative</p>
+                    <h2 class="display-chapter">Bridging Innovation: The Triple Helix Model in Action</h2>
+                </div>
+                <div class="head-pair-body">
+                    <p class="lede">
+                        <b>Triple Helix Sri Lanka</b> is a national-level initiative led by the IEEE Sri Lanka Section to strengthen collaboration among <b>Industry, Academia, and Government</b>, addressing critical national challenges through innovation, knowledge-sharing, and policy-driven engagement.
+                    </p>
+                    <p class="lede">
+                        It connects professionals, researchers, policymakers, universities, and industry stakeholders through structured discussions and collaborative activities, creating sustainable national impact.
+                    </p>
+                </div>
             </div>
 
             <div class="col-grid reveal">
@@ -358,6 +379,22 @@
                         Shaping policy, enabling investment, and aligning national priorities to build a strong and competitive innovation ecosystem.
                     </p>
                 </div>
+            </div>
+
+            <!-- Where the three strands meet. The entry points sit over the
+                 three columns above; they braid once and converge on the line
+                 below, which is the programme's own tagline. -->
+            <div class="meet reveal">
+                <div class="meet-band" aria-hidden="true">
+                    <svg class="helix helix-fan" viewBox="0 0 1200 300" fill="none" preserveAspectRatio="none" focusable="false">
+                        <path class="helix-strand helix-strand-1" pathLength="1" d="M200 0C205.6 2.5 219.2 10 233.8 15C248.5 20 267.4 25 287.8 30C308.2 35 332.1 40 356.1 45C380.2 50 406.7 55 432.3 60C457.9 65 484.8 70 509.9 75C535 80 560.2 85 583 90C605.8 95 627.7 100 646.7 105C665.7 110 682.9 115 697.1 120C711.3 125 723.1 130 732.1 135C741.1 140 747.2 145 751 150C754.7 155 755.5 160 754.5 165C753.5 170 749.8 175 744.8 180C739.9 185 732.7 190 725.1 195C717.4 200 708 205 698.9 210C689.8 215 679.7 220 670.4 225C661.2 230 651.6 235 643.4 240C635.2 245 627.4 250 621.1 255C614.9 260 609.6 265 606 270C602.3 275 600.1 280 599.1 285C598.1 290 599.8 297.5 600 300"/>
+                        <path class="helix-strand helix-strand-2" pathLength="1" d="M600 0C615.7 2.5 665.4 10 694 15C722.6 20 749.1 25 771.6 30C794.1 35 813.6 40 829 45C844.4 50 856.2 55 864.2 60C872.3 65 876.3 70 877.2 75C878.1 80 875.1 85 869.7 90C864.2 95 855.2 100 844.6 105C834.1 110 820.5 115 806.3 120C792.2 125 775.8 130 759.7 135C743.6 140 726.1 145 709.7 150C693.3 155 676.4 160 661.2 165C645.9 170 631.1 175 618.3 180C605.5 185 593.8 190 584.2 195C574.6 200 566.7 205 560.8 210C554.9 215 551 220 548.8 225C546.6 230 546.5 235 547.5 240C548.6 245 551.5 250 555.1 255C558.6 260 563.8 265 568.8 270C573.8 275 580 280 585.2 285C590.4 290 597.5 297.5 600 300"/>
+                        <path class="helix-strand helix-strand-3" pathLength="1" d="M1000 0C994.4 2.5 980.8 10 966.2 15C951.5 20 932.6 25 912.2 30C891.8 35 867.9 40 843.9 45C819.8 50 793.3 55 767.7 60C742.1 65 715.2 70 690.1 75C665 80 639.8 85 617 90C594.2 95 572.3 100 553.3 105C534.3 110 517.1 115 502.9 120C488.7 125 476.9 130 467.9 135C458.9 140 452.8 145 449 150C445.3 155 444.5 160 445.5 165C446.5 170 450.2 175 455.2 180C460.1 185 467.3 190 474.9 195C482.6 200 492 205 501.1 210C510.2 215 520.3 220 529.6 225C538.8 230 548.4 235 556.6 240C564.8 245 572.6 250 578.9 255C585.1 260 590.4 265 594 270C597.7 275 599.9 280 600.9 285C601.9 290 600.2 297.5 600 300"/>
+                    </svg>
+                </div>
+                <figure class="meet-quote">
+                    <blockquote>"Catalyzing the Triple Helix Model of Innovation for the Digital Age of Sri Lanka"</blockquote>
+                </figure>
             </div>
 
             <div class="split reveal">
@@ -423,7 +460,7 @@
                                 <span class="pin-num">Stage 03</span>
                                 <span>
                                     <span class="pin-name">IAG Roundtable 2026</span>
-                                    <span class="pin-note">Launching the final consolidated outcome report with policymakers.</span>
+                                    <span class="pin-note">Launched the final consolidated outcome report with policymakers.</span>
                                     <span class="pin-go">Final report completed</span>
                                 </span>
                             </a>
@@ -434,20 +471,10 @@
                 <div class="pin-panels">
                     <!-- Stage 01 -->
                     <article class="pin-panel" id="stage-podcast" data-pin-panel>
+                      <div class="pin-media">
                         <figure class="pin-figure">
                             <img src="res/images/2026/podcast.jpeg" alt="Triple Helix Sri Lanka Podcast recording" width="1600" height="1200" loading="lazy" decoding="async" data-lightbox>
                         </figure>
-                        <p class="eyebrow">Stage 01 · Expert Podcast</p>
-                        <h3 class="pin-title">Triple Helix Sri Lanka Podcast</h3>
-                        <p class="pin-body">
-                            The journey began with an expert podcast exploring how IEEE can support Industry, Academia, and Government collaboration in Sri Lanka, setting the direction for the track discussions that followed.
-                        </p>
-                        <ul class="tick-list">
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Share insights and professional experiences</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Identify domain-specific challenges</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Initiate discussion and idea generation</span></li>
-                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Support the development of track-wise reports</span></li>
-                        </ul>
 
                         <!-- Click-to-play: js/site.js swaps this link for the YouTube
                              player on click. Without JS, or when the page is opened
@@ -465,14 +492,31 @@
                             <p>Watch the full Triple Helix Sri Lanka Podcast</p>
                             <a href="https://www.youtube.com/watch?v=hnaqacdmXo4" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
                         </div>
+                      </div>
+                      <div class="pin-copy">
+                        <p class="eyebrow">Stage 01 · Expert Podcast</p>
+                        <h3 class="pin-title">Triple Helix Sri Lanka Podcast</h3>
+                        <p class="pin-body">
+                            The journey began with an expert podcast exploring how IEEE can support Industry, Academia, and Government collaboration in Sri Lanka, setting the direction for the track discussions that followed.
+                        </p>
+                        <ul class="tick-list">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Share insights and professional experiences</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Identify domain-specific challenges</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Initiate discussion and idea generation</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Support the development of track-wise reports</span></li>
+                        </ul>
+                      </div>
                     </article>
 
                     <!-- Stage 02. The four-tab 2026 gallery itself is the block below
                          this chapter; Task 6 moves it into chapter 05. -->
                     <article class="pin-panel" data-pin-panel>
+                      <div class="pin-media">
                         <figure class="pin-figure">
                             <img src="res/images/2026/computing/computing-01.jpg" alt="Computing track roundtable participants group photo" width="1600" height="1067" loading="lazy" decoding="async" data-lightbox>
                         </figure>
+                      </div>
+                      <div class="pin-copy">
                         <p class="eyebrow">Stage 02 · University Roundtables</p>
                         <h3 class="pin-title">Track Roundtables</h3>
                         <div class="report-actions">
@@ -481,10 +525,12 @@
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
                             </a>
                         </div>
+                      </div>
                     </article>
 
                     <!-- Stage 03 -->
                     <article class="pin-panel" id="stage-iag" data-pin-panel>
+                      <div class="pin-copy">
                         <p class="eyebrow">Stage 03 · IAG RT 2026</p>
                         <h3 class="pin-title">Industry–Academia–Government Roundtable 2026</h3>
                         <p class="pin-body">
@@ -496,7 +542,8 @@
                             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 7h18M7 7l-4 7h8zM17 7l-4 7h8z"/></svg><span>Encourage policy-level engagement</span></li>
                             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a2 2 0 0 1 0-2.8l.4-.4a2.8 2.8 0 0 1 4 0L22 8"/><path d="M21 3h-4.5a2 2 0 0 0-1.4.6L13 5.6"/><path d="M3 4h5.5a2 2 0 0 1 1.4.6l5.3 5.3a1 1 0 0 1 0 1.4l-1.4 1.4a1 1 0 0 1-1.4 0L8 8"/></svg><span>Promote long-term national collaboration</span></li>
                         </ul>
-
+                      </div>
+                      <div class="pin-aside">
                         <div class="stage-note">
                             <p class="stage-note-head">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.8 10A10 10 0 1 1 17 3.3"/><path d="m9 11 3 3L22 4"/></svg>
@@ -513,6 +560,7 @@
                                 </a>
                             </div>
                         </div>
+                      </div>
                     </article>
                 </div>
             </div>
@@ -1059,13 +1107,54 @@
         </section>
     </main>
 
+<!-- The structured index the bar no longer carries: every section and every
+     track page, one click from the foot of any page. -->
 <footer class="site-footer">
     <div class="site-footer-inner">
-        <div>
+        <div class="footer-lead">
             <p class="footer-tagline">Advancing Technology for Humanity</p>
-            <p>&copy; 2026 IEEE Sri Lanka Section. All rights reserved.</p>
+            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-quiet">
+                Read the 2026 Final Report
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
         </div>
-        <p>Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer">IEEE Sri Lanka Section</a></p>
+
+        <nav class="footer-nav" aria-label="Footer">
+            <div class="footer-col">
+                <p class="footer-head">Index</p>
+                <ol class="footer-list">
+                    <li><span class="footer-num">01</span><a href="index.html#home">Home</a></li>
+                    <li><span class="footer-num">02</span><a href="index.html#report">Final Report</a></li>
+                    <li><span class="footer-num">03</span><a href="index.html#about">About</a></li>
+                    <li><span class="footer-num">04</span><a href="index.html#journey">2026 Journey</a></li>
+                    <li><span class="footer-num">05</span><a href="index.html#tracks">Tracks</a></li>
+                    <li><span class="footer-num">06</span><a href="index.html#roundtable-2025">Roundtable 2025</a></li>
+                    <li><span class="footer-num">07</span><a href="index.html#contact">Contact</a></li>
+                    <li><span class="footer-num">08</span><a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer">Feedback</a></li>
+                </ol>
+            </div>
+            <div class="footer-col">
+                <p class="footer-head">Tracks</p>
+                <ul class="footer-list footer-list-plain">
+                    <li><a href="electronics.html">Electronics and Smart Manufacturing</a></li>
+                    <li><a href="computing.html">Computing</a></li>
+                    <li><a href="telecommunications.html">Telecommunications</a></li>
+                    <li><a href="power-energy.html">Power and Energy</a></li>
+                    <li><a href="biomed.html">Biomedical Engineering</a></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+
+    <div class="footer-base">
+        <div class="footer-base-inner">
+            <p>&copy; 2026 IEEE Sri Lanka Section. All rights reserved.</p>
+            <p>Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer">IEEE Sri Lanka Section</a></p>
+            <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Night theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+        </div>
     </div>
 </footer>
 

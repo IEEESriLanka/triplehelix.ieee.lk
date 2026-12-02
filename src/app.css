@@ -57,26 +57,38 @@
     line-height: 1;
   }
 
+  /* The headline is a three-line proposition now, not a two-word name, so
+     the scale is set by the longest line rather than by the tallest the
+     viewport allows. "Industry, academia" measures about 8.2em at this
+     tracking, so the 30px floor keeps it on one line inside the 272px
+     measure a 320px viewport leaves. */
   .display-hero {
-    font-size: clamp(68px, 10vw, 128px);
+    font-size: clamp(1.875rem, 9.4vw, 6.75rem);
+    line-height: 0.96;
   }
 
-  /* The hero passes 90px at a 900px viewport; tighten from there. */
-  @media (min-width: 900px) {
+  /* 9.4vw passes 90px at a 960px viewport; tighten from there. */
+  @media (min-width: 960px) {
     .display-hero {
       letter-spacing: -0.038em;
     }
   }
 
   .display-chapter {
-    font-size: clamp(44px, 6vw, 76px);
-    line-height: 1.02;
+    font-size: clamp(2.5rem, 5.4vw, 4.25rem);
+    line-height: 1.0;
   }
 
   .display-sub {
     font-size: clamp(26px, 3vw, 34px);
     line-height: 1.1;
   }
+
+  /* Tracking is size-specific, never one value for every size. The display
+     scale above is tight because it is large; the mid-sized display items
+     (.report-title, .col-name, .pin-title at -0.026em, .pin-name and
+     .split h3 at -0.02em, .brand-word at -0.015em) loosen as they shrink,
+     and body copy sits at zero. */
 
   /* Running text measure, about 68 characters. */
   .measure {
@@ -89,11 +101,16 @@
 @layer components {
   .logo-mark {
     display: block;
-    height: 2rem;
+    flex: none;
+    height: var(--logo-h, 2rem);
     width: auto;
   }
 
-  [data-theme=night] .logo-mark {
+  /* The approved reversed-white treatment: in night, and in BOTH themes
+     while the bar floats over the dark hero. It returns to IEEE Blue the
+     moment the light-theme bar materialises. */
+  [data-theme=night] .logo-mark,
+  .header-dynamic .site-header.is-top .logo-mark {
     filter: brightness(0) invert(100%);
   }
 }
@@ -157,14 +174,56 @@
     top: 1rem;
   }
 
+  /* ----------------------------------------------------------------
+     The bar carries three things: the lockup, the theme toggle, the
+     menu button. Its DEFAULT state is the material: translucent with a
+     blur and a soft gradient scroll edge, never a 1px rule. js/site.js
+     adds .header-dynamic to <html> only on a page that opens with the
+     dark hero, then marks the bar .is-top while the hero is still under
+     it, which strips the material so the photograph runs through. With
+     no script the material is simply always on, so the bar is never an
+     unreadable transparent strip over light content.
+     ---------------------------------------------------------------- */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 50;
-    background-color: color-mix(in srgb, var(--color-paper) 88%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(1.2);
-    backdrop-filter: blur(14px) saturate(1.2);
-    border-bottom: 1px solid var(--color-rule);
+    /* Chrome ink is a local token so the bar can go white over the hero
+       in BOTH themes and return to the page's ink once it materialises. */
+    --chrome-ink: var(--color-ink);
+    --chrome-muted: var(--color-ink-muted);
+    --chrome-rule: var(--color-rule);
+    background-color: color-mix(in srgb, var(--color-paper) 72%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.7);
+    backdrop-filter: blur(20px) saturate(1.7);
+    transition: background-color 280ms ease, -webkit-backdrop-filter 280ms ease, backdrop-filter 280ms ease;
+  }
+
+  /* Scroll edge, not a divider: the material fades out over 24px so
+     content passing under it dissolves instead of hitting a line. */
+  .site-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 1.5rem;
+    pointer-events: none;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--color-paper) 58%, transparent), transparent);
+    transition: opacity 280ms ease;
+  }
+
+  .header-dynamic .site-header.is-top {
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    --chrome-ink: #FFFFFF;
+    --chrome-muted: rgba(255, 255, 255, 0.74);
+    --chrome-rule: rgba(255, 255, 255, 0.3);
+  }
+
+  .header-dynamic .site-header.is-top::after {
+    opacity: 0;
   }
 
   .site-nav {
@@ -174,40 +233,44 @@
     gap: 1rem;
     max-width: 80rem;
     margin-inline: auto;
-    padding: 0.75rem 1.5rem;
+    padding: 0.8125rem 1.5rem;
   }
 
-  /* Lockup: IEEE mark, hairline, then the programme wordmark. The text
-     block is exactly the logo's height: the wordmark caps sit on the
-     logo's top edge and SRI LANKA on its bottom edge. */
+  /* Lockup: IEEE mark, hairline, then the programme wordmark. Everything
+     is sized from --logo-h so the divider and the wordmark's cap height
+     stay tied to the logo at every breakpoint, and the mark itself never
+     shrinks. */
   .brand {
+    --logo-h: 1.5rem;
     display: flex;
     align-items: center;
-    gap: 0.875rem;
-    color: var(--color-ink);
+    gap: 0.625rem;
+    min-width: 0;
+    color: var(--chrome-ink);
     text-decoration: none;
   }
 
   .brand-rule {
-    align-self: stretch;
+    flex: none;
+    align-self: center;
     width: 1px;
-    background: var(--color-rule);
-    margin-block: 0.125rem;
+    height: calc(var(--logo-h) * 0.84);
+    background: var(--chrome-rule);
   }
 
   .brand-text {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 2rem;
+    height: var(--logo-h);
   }
 
   .brand-word {
     font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 1.25rem;
-    line-height: 0.8;
-    letter-spacing: -0.03em;
+    font-weight: 600;
+    font-size: calc(var(--logo-h) * 0.6);
+    line-height: 0.82;
+    letter-spacing: -0.015em;
     text-transform: uppercase;
     white-space: nowrap;
   }
@@ -215,103 +278,73 @@
   .brand-sub {
     font-family: var(--font-sans);
     font-weight: 600;
-    font-size: 0.5625rem;
+    font-size: calc(var(--logo-h) * 0.3);
     line-height: 1;
-    letter-spacing: 0.32em;
+    letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: var(--color-ink-muted);
+    color: var(--chrome-muted);
     white-space: nowrap;
   }
 
-  .nav-desktop {
-    display: none;
-    align-items: center;
-    gap: 1.5rem;
-    white-space: nowrap;
+  /* Deliberate degradation, budgeted so no two elements ever meet. The
+     mark is never what shrinks; the wordmark degrades around it.
+     Widths are the sum of logo + divider + wordmark + the two controls +
+     gutters, checked from 320px up:
+       <400   logo 22px (147 wide), mark alone, 18px gutters   -> 287
+       400-479 logo 24px (160 wide), mark alone                 -> 312
+       480-559 wordmark returns at 14.4px                       -> 453
+       560-639 logo 30px (200 wide), wordmark 18px              -> 527
+       640-719 the MENU label returns                           -> 588
+       720+    SRI LANKA returns under the wordmark             -> 588
+       900+    logo 34px (226 wide), wordmark 20.4px            -> 634 */
+  @media (max-width: 719.98px) {
+    .brand-sub {
+      display: none;
+    }
+
+    .brand-text {
+      justify-content: center;
+    }
   }
 
-  .nav-link {
-    position: relative;
-    color: var(--color-ink-muted);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: color 150ms ease;
+  @media (max-width: 479.98px) {
+    .brand-rule,
+    .brand-text {
+      display: none;
+    }
   }
 
-  .nav-link:hover,
-  .nav-link:focus-visible {
-    color: var(--color-ink);
+  @media (max-width: 399.98px) {
+    .brand {
+      --logo-h: 1.375rem;
+    }
+
+    .site-nav {
+      padding-inline: 1.125rem;
+    }
   }
 
-  .nav-link-icon {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
+  @media (min-width: 560px) {
+    .brand {
+      --logo-h: 1.875rem;
+    }
   }
 
-  /* Pills that only exist in the desktop bar (the mobile menu repeats them). */
-  .desktop-only {
-    display: none;
-  }
+  @media (min-width: 900px) {
+    .brand {
+      --logo-h: 2.125rem;
+    }
 
-  .nav-link[aria-current="page"] {
-    color: var(--color-accent);
-  }
-
-  .nav-dropdown {
-    position: relative;
-  }
-
-  .nav-dropdown-panel {
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    z-index: 20;
-    display: none;
-    width: 17rem;
-    margin-top: 0.75rem;
-    padding: 0.375rem;
-    transform: translateX(-50%);
-    border: 1px solid var(--color-rule);
-    border-radius: 0.75rem;
-    background: var(--color-raised);
-  }
-
-  /* Bridges the gap so the pointer can travel from trigger to panel. */
-  .nav-dropdown-panel::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -0.875rem;
-    height: 0.875rem;
-  }
-
-  .nav-dropdown:hover .nav-dropdown-panel,
-  .nav-dropdown:focus-within .nav-dropdown-panel {
-    display: block;
-  }
-
-  .nav-dropdown-panel a {
-    display: block;
-    padding: 0.625rem 0.75rem;
-    border-radius: 0.5rem;
-    color: var(--color-ink-muted);
-    font-size: 0.875rem;
-    text-decoration: none;
-  }
-
-  .nav-dropdown-panel a:hover,
-  .nav-dropdown-panel a:focus-visible {
-    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
-    color: var(--color-ink);
+    .site-nav {
+      padding-block: 1rem;
+    }
   }
 
   .nav-actions {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    flex: none;
   }
 
   .btn-pill {
@@ -360,21 +393,76 @@
     justify-content: center;
     width: 2.5rem;
     height: 2.5rem;
-    border: 1px solid var(--color-rule);
+    border: 1px solid var(--chrome-rule, var(--color-rule));
     border-radius: 999px;
     background: transparent;
-    color: var(--color-ink);
+    color: var(--chrome-ink, var(--color-ink));
     cursor: pointer;
-    transition: border-color 150ms ease, background-color 150ms ease;
+    transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease;
   }
 
   .icon-btn:hover {
     border-color: var(--color-accent);
   }
 
+  /* Feedback lands on pointer-down, not on release. */
+  .icon-btn:active {
+    transform: scale(0.94);
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
   .icon-btn svg {
     width: 1.125rem;
     height: 1.125rem;
+  }
+
+  /* The menu button is a labelled control down to 480px, an icon below it. */
+  .menu-btn {
+    width: auto;
+    gap: 0.5625rem;
+    padding-inline: 0.9375rem;
+  }
+
+  .menu-btn-bars {
+    display: grid;
+    gap: 4px;
+    width: 1rem;
+    flex: none;
+  }
+
+  .menu-btn-bars span {
+    display: block;
+    height: 1.5px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .menu-btn[aria-expanded="true"] .menu-btn-bars span:first-child {
+    transform: translateY(2.75px) rotate(45deg);
+  }
+
+  .menu-btn[aria-expanded="true"] .menu-btn-bars span:last-child {
+    transform: translateY(-2.75px) rotate(-45deg);
+  }
+
+  .menu-btn-label {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 639.98px) {
+    .menu-btn {
+      width: 2.5rem;
+      padding-inline: 0;
+    }
+
+    .menu-btn-label {
+      display: none;
+    }
   }
 
   /* Both controls need script, so they only appear once site.js has initialised (js-ready). */
@@ -403,73 +491,131 @@
     display: block;
   }
 
-  /* Mobile menu: visible by default so no link is lost without script;
-     with script (js-ready) it collapses until the button opens it. */
+  /* Menu sheet. Without script it is a plain block under the bar, so no
+     link is ever lost. With script it becomes a full-height overlay that
+     sits UNDER the bar (z-40 against the header's z-50), so the button
+     that opened it is still the button that closes it. The surface is
+     thicker than the bar's because it is the larger surface: material
+     weight carries the hierarchy, and the two never stack. */
   .mobile-menu {
     border-top: 1px solid var(--color-rule);
     background: var(--color-paper);
+  }
+
+  .js-ready .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-top: 0;
+    background: color-mix(in srgb, var(--color-paper) 86%, transparent);
+    -webkit-backdrop-filter: blur(32px) saturate(1.5);
+    backdrop-filter: blur(32px) saturate(1.5);
   }
 
   .js-ready .mobile-menu:not(.is-open) {
     display: none;
   }
 
-  .mobile-menu-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    max-width: 80rem;
-    margin-inline: auto;
-    padding: 1rem 1.5rem 1.5rem;
+  /* Materialise rather than fade: blur and scale resolve together, so the
+     sheet arrives as a surface instead of a ghost. */
+  .js-ready .mobile-menu.is-open {
+    animation: sheet-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .mobile-menu a:not(.btn-pill) {
-    padding: 0.375rem 0;
+  html.menu-open body {
+    overflow: hidden;
+  }
+
+  .mobile-menu-inner {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 1.25rem 1.5rem 2rem;
+  }
+
+  .js-ready .mobile-menu-inner {
+    min-height: 100%;
+    padding-top: 6.25rem;
+    padding-bottom: 3.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .js-ready .mobile-menu-inner {
+      padding-top: 7.5rem;
+    }
+  }
+
+  .menu-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .menu-cols {
+    display: grid;
+    gap: 2.25rem;
+    margin-top: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  @media (min-width: 720px) {
+    .menu-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(2.5rem, 6vw, 5rem);
+    }
+  }
+
+  .menu-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .menu-head {
+    margin-bottom: 0.625rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-rule);
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
     color: var(--color-ink-muted);
+  }
+
+  .menu-head-link {
     text-decoration: none;
   }
 
-  .mobile-menu a:not(.btn-pill):hover {
+  .menu-head-link:hover {
+    color: var(--color-accent);
+  }
+
+  .menu-col a:not(.menu-head) {
+    padding-block: 0.3125rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.1875rem, 2.6vw, 1.5rem);
+    letter-spacing: -0.018em;
+    line-height: 1.25;
     color: var(--color-ink);
+    text-decoration: none;
+    transition: color 150ms ease, transform 150ms ease;
   }
 
-  .mobile-menu summary {
-    padding: 0.375rem 0;
-    color: var(--color-ink-muted);
-    cursor: pointer;
+  .menu-col a:not(.menu-head):hover,
+  .menu-col a:not(.menu-head):focus-visible {
+    color: var(--color-accent);
   }
 
-  .mobile-menu details > div {
-    display: flex;
-    flex-direction: column;
-    padding-left: 1rem;
-    font-size: 0.9375rem;
+  .menu-col a:not(.menu-head):active {
+    transform: translateX(3px);
   }
 
-  @media (min-width: 1024px) {
-    .nav-desktop {
-      display: flex;
-    }
-
-    .desktop-only.btn-pill {
-      display: inline-flex;
-    }
-
-    .js-ready .menu-btn,
-    .menu-btn,
-    .mobile-menu,
-    .js-ready .mobile-menu.is-open {
-      display: none;
-    }
+  .menu-col a[aria-current="page"] {
+    color: var(--color-accent);
   }
 
-  @media (max-width: 420px) {
-    .brand-rule,
-    .brand-text {
-      display: none;
-    }
-  }
-
+  /* ---------- Footer: the structured index the bar gave up ---------- */
   .site-footer {
     border-top: 1px solid var(--color-rule);
     background: var(--color-paper);
@@ -477,61 +623,229 @@
   }
 
   .site-footer-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
     max-width: 80rem;
     margin-inline: auto;
-    padding: 3rem 1.5rem;
+    padding: clamp(2.75rem, 5vw, 4.25rem) 1.5rem clamp(2rem, 3vw, 2.75rem);
   }
 
-  .site-footer a {
-    color: var(--color-accent);
-    text-underline-offset: 3px;
+  @media (min-width: 860px) {
+    .site-footer-inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      column-gap: clamp(3rem, 6vw, 5rem);
+      align-items: start;
+    }
   }
 
-  .site-footer a:hover {
-    color: var(--color-ink);
+  .footer-lead {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
   }
 
   .footer-tagline {
     font-family: var(--font-display);
     font-weight: 500;
-    font-size: 1.5rem;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
     color: var(--color-ink);
   }
 
-  @media (min-width: 768px) {
-    .site-footer-inner {
-      flex-direction: row;
-      align-items: flex-end;
-      justify-content: space-between;
+  .footer-nav {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 560px) {
+    .footer-nav {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(1.5rem, 4vw, 3rem);
     }
+  }
+
+  .footer-head {
+    margin-bottom: 0.875rem;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid var(--color-rule);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .footer-list {
+    display: grid;
+    gap: 0.3125rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-list li {
+    display: grid;
+    grid-template-columns: 1.625rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .footer-list-plain li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-num {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-muted);
+  }
+
+  .footer-list a {
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .footer-list a:hover,
+  .footer-list a:focus-visible {
+    color: var(--color-accent);
+  }
+
+  .footer-base {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .footer-base-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem 1.5rem;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 1.125rem 1.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .footer-base-inner a {
+    color: var(--color-accent);
+    text-underline-offset: 3px;
+  }
+
+  .footer-base-inner a:hover {
+    color: var(--color-ink);
+  }
+
+  .footer-base-inner .theme-toggle {
+    margin-left: auto;
   }
 
   /* One visible focus treatment for every chrome control. */
   .brand:focus-visible,
-  .nav-link:focus-visible,
   .btn-pill:focus-visible,
   .icon-btn:focus-visible,
-  .nav-dropdown-panel a:focus-visible,
-  .mobile-menu a:focus-visible,
-  .mobile-menu summary:focus-visible,
+  .menu-col a:focus-visible,
+  .footer-list a:focus-visible,
   .site-footer a:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
 }
 
-/* Motion off: nothing in the chrome moves or fades when asked not to. */
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(-10px);
+    filter: blur(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+/* Pressing still registers without motion: colour carries it, not travel. */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:active,
+  .btn-quiet:active,
+  .rail-link:active {
+    transform: none;
+  }
+
+  .btn-primary:active {
+    background: var(--color-deep);
+    border-color: var(--color-deep);
+  }
+
+  .btn-quiet:active,
+  .rail-link:active {
+    color: var(--color-accent);
+  }
+}
+
+/* Motion off is not feedback off: the sheet still arrives, it just arrives
+   by opacity alone, with no scale, blur or travel. */
 @media (prefers-reduced-motion: reduce) {
   .skip-link,
-  .nav-link,
   .btn-pill,
-  .icon-btn {
+  .icon-btn,
+  .menu-btn-bars span,
+  .menu-col a:not(.menu-head),
+  .site-header,
+  .site-header::after {
     transition: none;
+  }
+
+  .icon-btn:active,
+  .menu-col a:not(.menu-head):active {
+    transform: none;
+  }
+
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* Reduced transparency: solid surfaces, no blur, in both themes. */
+@media (prefers-reduced-transparency: reduce) {
+  .site-header,
+  .js-ready .mobile-menu {
+    background-color: var(--color-paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .header-dynamic .site-header.is-top {
+    background-color: rgba(4, 16, 28, 0.96);
+  }
+
+  .site-header::after {
+    display: none;
+  }
+}
+
+/* Higher contrast asked for: firmer rules and full-strength ink. */
+@media (prefers-contrast: more) {
+  .site-header {
+    background-color: var(--color-paper);
+    border-bottom: 1px solid var(--color-ink-muted);
+  }
+
+  .brand-sub,
+  .menu-head,
+  .footer-head,
+  .footer-num {
+    color: var(--color-ink);
   }
 }
 
@@ -547,9 +861,16 @@
    resolves against the navy rather than against the page ground.
    ================================================================== */
 @layer components {
+  /* Rhythm. The old 9.5rem band left a viewport of empty ground between
+     parts; a chapter should read as one composition, so the band is cut
+     to 5.5rem and the openers are paired with their body copy instead of
+     stacked above it. */
   .chapter {
     position: relative;
-    padding-block: clamp(5rem, 11vw, 9.5rem);
+    /* No overflow clipping here: #journey's rail is position: sticky and a
+       scroll container on an ancestor would stop it sticking. The glow
+       layer below is inset: 0, so it cannot spill anyway. */
+    padding-block: clamp(3.25rem, 5.6vw, 5.5rem);
     /* The header is sticky, so an anchor jump must clear it. */
     scroll-margin-top: 5rem;
   }
@@ -581,12 +902,126 @@
     padding-inline: 1.5rem;
   }
 
+  /* A chapter's glow layer is absolutely positioned, so the content has to
+     be positioned too or the glow would paint over the type. */
+  .chapter > .wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Restrained radial light so the navy is a lit ground, not a flat field.
+     One soft source, top-left, plus a cooler one bottom-right. */
+  .deep-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(42rem 30rem at 12% -10%, rgba(143, 214, 247, 0.16), transparent 70%),
+      radial-gradient(38rem 26rem at 96% 108%, rgba(0, 163, 224, 0.13), transparent 72%);
+  }
+
   /* Chapter opener: index, eyebrow, display line, lede. */
   .chapter-head {
+    position: relative;
     display: grid;
     gap: 1.25rem;
-    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    margin-bottom: clamp(2rem, 3.4vw, 3.25rem);
   }
+
+  .chapter-head-tight {
+    margin-bottom: 0;
+  }
+
+  /* The opener and its body copy side by side: the single biggest cut in
+     chapter height, and it reads as one composition instead of two. */
+  .head-pair {
+    position: relative;
+    display: grid;
+    gap: 1.75rem;
+    margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+  }
+
+  @media (min-width: 900px) {
+    .head-pair {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      column-gap: clamp(3rem, 6vw, 5rem);
+      align-items: end;
+    }
+  }
+
+  .head-pair-body {
+    display: grid;
+    gap: 1rem;
+  }
+
+  /* ---------- The three strands meeting ---------- */
+  .meet {
+    position: relative;
+    margin-top: clamp(0.5rem, 1.5vw, 1.25rem);
+  }
+
+  .meet-band {
+    position: relative;
+    height: clamp(7rem, 11vw, 9rem);
+  }
+
+  .meet-band .helix {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .meet-quote {
+    margin: 0;
+    padding-top: 0.75rem;
+    text-align: center;
+  }
+
+  .meet-quote blockquote {
+    margin: 0 auto;
+    max-width: 46ch;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.0625rem, 2vw, 1.5rem);
+    line-height: 1.3;
+    letter-spacing: -0.018em;
+    color: var(--color-ink);
+  }
+
+  /* A short rule dropping out of the convergence point into the quote. */
+  .meet-quote::before {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 1.75rem;
+    margin: 0 auto 1.25rem;
+    background: linear-gradient(to bottom, var(--color-accent), transparent);
+  }
+
+  /* ---------- The three-strand motif ---------- */
+  .helix-strand {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .helix-strand-1 { opacity: 0.9; }
+  .helix-strand-2 { opacity: 0.6; }
+  .helix-strand-3 { opacity: 0.38; }
+
+  /* Drawn once, on load. js-on is set before first paint, so the strands
+     never flash in complete and then redraw; without script they are
+     simply already there. */
+  .js-on .helix-strand {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: helix-draw 2200ms cubic-bezier(0.33, 0.1, 0.2, 1) forwards;
+  }
+
+  .js-on .helix-strand-2 { animation-delay: 140ms; }
+  .js-on .helix-strand-3 { animation-delay: 280ms; }
 
   /* [ 02 ] in the body face, sitting above the opener. */
   .chapter-index {
@@ -656,7 +1091,7 @@
     font-size: 1.0625rem;
     letter-spacing: -0.01em;
     text-decoration: none;
-    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 120ms ease;
   }
 
   .btn-primary:hover,
@@ -664,6 +1099,16 @@
     background: var(--color-deep);
     border-color: var(--color-deep);
     color: #FFFFFF;
+  }
+
+  /* Instant feedback on pointer-down, not on release. */
+  .btn-primary:active {
+    transform: scale(0.985) translateY(1px);
+  }
+
+  .btn-quiet:active,
+  .rail-link:active {
+    transform: translateY(1px);
   }
 
   .btn-primary svg {
@@ -781,14 +1226,15 @@
    CHAPTER 01: HERO
    ================================================================== */
 @layer components {
+  /* Three rows, not one stack: the programme stamp sits under the floating
+     bar, the proposition occupies the middle, the rail holds the floor. */
   .chapter-hero {
     position: relative;
     scroll-margin-top: 5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: 92vh;
-    min-height: 92svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    min-height: 100svh;
     overflow: hidden;
     background: #04101C;
     --color-paper: #04101C;
@@ -813,75 +1259,155 @@
     filter: grayscale(0.35) contrast(1.05);
   }
 
+  /* A real scrim, so type contrast does not depend on the photograph
+     happening to be dark: opaque at the top where the bar floats, opaque
+     again at the floor, and a diagonal wash from the left where the
+     headline sits. */
   .hero-veil {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(4, 16, 28, 0.86) 0%, rgba(4, 16, 28, 0.6) 38%, rgba(4, 16, 28, 0.94) 100%);
+    background:
+      linear-gradient(105deg, rgba(4, 16, 28, 0.96) 0%, rgba(4, 16, 28, 0.84) 42%, rgba(4, 16, 28, 0.42) 100%),
+      linear-gradient(180deg, rgba(4, 16, 28, 0.9) 0%, rgba(4, 16, 28, 0.3) 34%, rgba(4, 16, 28, 0.92) 100%);
   }
 
-  .hero-inner {
+  /* The one glow in the hero, behind the headline. */
+  .hero-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(44rem 32rem at 22% 58%, rgba(0, 163, 224, 0.2), transparent 68%);
+  }
+
+  /* Ambient depth behind the type: the motif bleeds off the right edge,
+     large and quiet, and never competes with the headline. */
+  .hero-helix {
+    position: absolute;
+    top: -6%;
+    bottom: -6%;
+    right: -10%;
+    width: 86%;
+    pointer-events: none;
+    /* Behind the type on a narrow screen, so it is quieter there. */
+    opacity: 0.26;
+    /* Fades out towards the headline so it stays depth, not interference. */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 25%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 25%);
+  }
+
+  .hero-helix .helix {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Wide enough to clear the headline, so from here it stops being a wash
+     behind the type and becomes a column of its own on the right. */
+  @media (min-width: 900px) {
+    .hero-helix {
+      right: -2%;
+      width: min(42%, 30rem);
+      opacity: 0.6;
+    }
+  }
+
+  .hero-top {
     position: relative;
     z-index: 1;
-    padding-top: clamp(4.5rem, 10vh, 7rem);
-    padding-bottom: 2rem;
+    padding-top: clamp(5.25rem, 11vh, 7.5rem);
   }
 
-  .hero-status {
-    display: inline-flex;
+  /* Programme stamp: the site's name, demoted to furniture now that the
+     headline carries a proposition instead. */
+  .hero-stamp {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.4375rem 0.875rem 0.4375rem 0.4375rem;
-    border: 1px solid var(--color-rule);
-    border-radius: 999px;
-    font-size: 0.75rem;
-    color: #DCE6F0;
-  }
-
-  .hero-status b {
-    padding: 0.1875rem 0.5rem;
-    border-radius: 999px;
-    background: #8FD6F7;
-    color: #00263F;
-    font-size: 0.625rem;
+    gap: 0.375rem 0.875rem;
+    font-size: 0.6875rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    line-height: 1.4;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
   }
 
-  .hero-eyebrow {
-    margin-top: 1.5rem;
+  .hero-stamp-a {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: #8FD6F7;
+  }
+
+  .hero-stamp-a::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+  }
+
+  .hero-stamp-b {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  .hero-stamp-b > span + span::before {
+    content: "·";
+    margin-right: 0.5rem;
+  }
+
+  .hero-main {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    padding-block: clamp(2rem, 5vh, 3.5rem);
+  }
+
+  /* Wide enough that the longest headline line never wraps: at the 108px
+     cap "Industry, academia" measures about 940px. */
+  .hero-body {
+    max-width: 62rem;
   }
 
   .hero-title {
-    margin-top: clamp(1.5rem, 3.5vw, 2.25rem);
     color: #FFFFFF;
+    text-wrap: balance;
   }
 
-  .hero-sub {
-    margin-top: 1.5rem;
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    color: #E6EEF6;
+  .hero-title-accent {
+    color: #8FD6F7;
   }
 
-  .hero-quote {
-    margin-top: 1rem;
-    max-width: 52ch;
+  .hero-lede {
+    margin-top: clamp(1.25rem, 2.4vw, 1.875rem);
+    max-width: 46ch;
     font-size: 1.0625rem;
-    font-style: italic;
-    line-height: 1.6;
-    color: #B9C6D4;
+    line-height: 1.62;
+    letter-spacing: 0;
+    color: #C6D4E2;
+  }
+
+  .hero-lede b {
+    font-weight: 600;
+    color: #FFFFFF;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1.25rem 2rem;
-    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+    gap: 1rem 2rem;
+    margin-top: clamp(1.5rem, 2.8vw, 2.25rem);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-lede {
+      font-size: 1.125rem;
+    }
   }
 
   /* Hero floor: a hairline rail carrying the two in-page jumps as 11px
@@ -889,11 +1415,22 @@
   .hero-rail {
     position: relative;
     z-index: 1;
-    margin-top: clamp(1.5rem, 3vh, 3rem);
-    border-top: 1px solid var(--color-rule);
+  }
+
+  /* A gradient hairline that starts and ends on the content measure, not a
+     rule drawn edge to edge across the frame. */
+  .hero-rail-inner::before {
+    content: "";
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.07) 72%, transparent);
   }
 
   .hero-rail-inner {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -932,6 +1469,13 @@
   50% { transform: translateY(2px); }
 }
 
+/* The strands draw themselves in once. pathLength="1" on every path means
+   one dash length covers any viewBox, so the two renderings share this. */
+@keyframes helix-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-scroll svg {
     animation: none;
@@ -939,6 +1483,22 @@
 
   .hero-scroll {
     transition: none;
+  }
+
+  /* Asked for less motion: the strands are simply already drawn. */
+  .js-on .helix-strand {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}
+
+/* Printing must not catch the strands mid-draw. */
+@media print {
+  .js-on .helix-strand {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    animation: none;
   }
 }
 
@@ -959,6 +1519,29 @@
     }
   }
 
+  /* The glow sits on the frame, not the card, so it is painted before the
+     card's own background instead of behind the whole section. */
+  .cover-frame {
+    position: relative;
+  }
+
+  .cover-frame::before {
+    content: "";
+    position: absolute;
+    left: -16%;
+    right: -16%;
+    top: -12%;
+    height: 86%;
+    pointer-events: none;
+    /* Lighter on paper, where a strong blue bloom would read as dirt, and
+       stronger on the night ground, where it is the only light source. */
+    background: radial-gradient(58% 50% at 50% 50%, color-mix(in srgb, var(--color-accent) 17%, transparent), transparent 72%);
+  }
+
+  [data-theme="night"] .cover-frame::before {
+    background: radial-gradient(58% 50% at 50% 50%, color-mix(in srgb, var(--color-accent) 34%, transparent), transparent 72%);
+  }
+
   .cover-link {
     display: block;
     position: relative;
@@ -967,13 +1550,27 @@
     border: 1px solid var(--color-rule);
     background: var(--color-raised);
     text-decoration: none;
-    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 320ms ease;
+    /* The report is the page's one errand, so its cover is the one card
+       with real depth: a soft bed of light under it, a lifted shadow. */
+    box-shadow:
+      0 1px 2px color-mix(in srgb, var(--color-deep) 10%, transparent),
+      0 18px 40px -16px color-mix(in srgb, var(--color-deep) 30%, transparent);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 320ms ease, box-shadow 320ms ease;
   }
 
   .cover-link:hover,
   .cover-link:focus-visible {
     transform: translateY(-4px);
     border-color: var(--color-accent);
+    box-shadow:
+      0 1px 2px color-mix(in srgb, var(--color-deep) 12%, transparent),
+      0 26px 54px -18px color-mix(in srgb, var(--color-deep) 38%, transparent);
+  }
+
+  [data-theme="night"] .cover-link {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.05) inset,
+      0 22px 48px -18px rgba(0, 0, 0, 0.7);
   }
 
   .cover-link img {
@@ -1003,7 +1600,7 @@
     font-family: var(--font-display);
     font-weight: 500;
     font-size: clamp(1.625rem, 2.6vw, 2.125rem);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.026em;
     line-height: 1.1;
   }
 
@@ -1024,8 +1621,8 @@
 
   /* Feedback is the step after the report, not a rival to it. */
   .followon {
-    margin-top: clamp(3rem, 6vw, 4.5rem);
-    padding-top: clamp(2rem, 4vw, 3rem);
+    margin-top: clamp(2.25rem, 3.6vw, 3.25rem);
+    padding-top: clamp(1.75rem, 2.8vw, 2.5rem);
     border-top: 1px solid var(--color-rule);
   }
 
@@ -1082,7 +1679,7 @@
   }
 
   .col-item {
-    padding-block: 2.25rem;
+    padding-block: 1.75rem;
     border-bottom: 1px solid var(--color-rule);
   }
 
@@ -1090,10 +1687,13 @@
     .col-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       column-gap: clamp(2rem, 4vw, 3.5rem);
+      /* One continuous line under all three, so the strands below read as
+         leaving the columns rather than starting from nowhere. */
+      border-bottom: 1px solid var(--color-rule);
     }
 
     .col-item {
-      padding-block: 2.75rem;
+      padding-block: 2rem;
       border-bottom: 0;
     }
   }
@@ -1112,7 +1712,7 @@
     font-family: var(--font-display);
     font-weight: 500;
     font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.026em;
     line-height: 1.05;
   }
 
@@ -1123,8 +1723,8 @@
 
   .split {
     display: grid;
-    gap: 2.5rem;
-    margin-top: clamp(3rem, 6vw, 4.5rem);
+    gap: 2.25rem;
+    margin-top: clamp(2.25rem, 3.6vw, 3.25rem);
   }
 
   @media (min-width: 900px) {
@@ -1138,7 +1738,7 @@
     font-family: var(--font-display);
     font-weight: 500;
     font-size: clamp(1.375rem, 2vw, 1.75rem);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     line-height: 1.1;
     padding-top: 1.5rem;
     border-top: 1px solid var(--color-rule);
@@ -1231,7 +1831,7 @@
     font-family: var(--font-display);
     font-weight: 500;
     font-size: 1.375rem;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     line-height: 1.1;
   }
 
@@ -1253,29 +1853,81 @@
     color: var(--color-ink-muted);
   }
 
-  /* Opt-in dimming: only once the observer is running. */
+  /* Opt-in de-emphasis, only once the observer is running. Opacity is the
+     wrong lever here: an 11px .pin-num dimmed even to 0.6 measures about
+     2.75:1. So the token colour moves instead and every state stays at
+     full opacity, which keeps the non-current steps readable. */
   .pin-on .pin-step a {
-    opacity: 0.42;
+    color: var(--color-ink-muted);
+  }
+
+  .pin-on .pin-step .pin-num,
+  .pin-on .pin-step .pin-go {
+    color: var(--color-ink-muted);
   }
 
   .pin-on .pin-step.is-current a,
   .pin-on .pin-step a:hover,
   .pin-on .pin-step a:focus-visible {
-    opacity: 1;
+    color: var(--color-ink);
+  }
+
+  .pin-on .pin-step.is-current .pin-num,
+  .pin-on .pin-step.is-current .pin-go,
+  .pin-on .pin-step a:hover .pin-num,
+  .pin-on .pin-step a:focus-visible .pin-num {
+    color: var(--color-accent);
+  }
+
+  .pin-on .pin-step.is-current {
+    box-shadow: inset 2px 0 0 var(--color-accent);
+  }
+
+  .pin-on .pin-step.is-current a {
+    padding-left: 0.875rem;
   }
 
   .pin-panels {
     display: grid;
-    gap: clamp(3.5rem, 8vw, 7rem);
+    gap: clamp(2.5rem, 4.5vw, 3.75rem);
   }
 
+  /* Each stage is one composition: media on one side, the reading on the
+     other, rather than a tall column of media stacked over text. This is
+     what halves the chapter's height. */
   .pin-panel {
+    display: grid;
+    gap: 1.75rem;
     scroll-margin-top: 6rem;
+  }
+
+  @media (min-width: 1180px) {
+    .pin-panel {
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+      column-gap: clamp(2rem, 3vw, 3rem);
+      align-items: start;
+    }
+  }
+
+  /* Capped even when the panel is a single column, so a 16:9 still and a
+     16:9 video plate stacked cannot run to 600px each and push the stage
+     a screen and a half tall. Below 1180px this is what keeps the chapter
+     from going back to its old height. */
+  .pin-media {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+    max-width: 34rem;
+  }
+
+  .pin-copy > :first-child,
+  .pin-aside > :first-child {
+    margin-top: 0;
   }
 
   .pin-figure {
     display: block;
-    margin: 0 0 1.75rem;
+    margin: 0;
     border: 1px solid var(--color-rule);
     background: var(--color-raised);
   }
@@ -1293,7 +1945,7 @@
     font-family: var(--font-display);
     font-weight: 500;
     font-size: clamp(1.75rem, 3vw, 2.5rem);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.026em;
     line-height: 1.05;
   }
 
@@ -1305,6 +1957,12 @@
 
   .video-block {
     margin-top: 2rem;
+  }
+
+  /* Inside the media column the grid supplies the rhythm. */
+  .pin-media .video-block,
+  .pin-media .video-caption {
+    margin-top: 0;
   }
 
   .pin-panel .tick-list {

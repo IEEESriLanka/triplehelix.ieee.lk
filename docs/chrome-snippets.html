@@ -30,15 +30,29 @@
     - THEME_BOOT and REVEAL_BOOT are exported from js/theme.js. The one
       script block below must stay identical to them (tests/reveal.test.mjs
       checks it).
-    - Mobile menu: #mobile-menu-button and #mobile-menu are found by id.
-      Without script the menu is simply visible. Any link click closes it.
+    - Menu: #mobile-menu-button and #mobile-menu are found by id. The bar
+      carries three things only (lockup, theme toggle, menu button) at every
+      width, so the menu sheet IS the navigation and must list every
+      destination. Without script the sheet is a plain block under the bar;
+      with script it is a fixed overlay at z-40, under the bar at z-50, so the
+      button that opened it is also the button that closes it. Any link click
+      closes it, and site.js adds menu-open to <html> to lock the page behind.
+    - Floating bar: the DEFAULT styling is the material (translucent, blurred,
+      soft gradient scroll edge, never a 1px rule). js/site.js adds
+      .header-dynamic to <html> only on a page that has a .chapter-hero, then
+      toggles .is-top on the header while that hero is still under the bar,
+      which strips the material and reverses the logo to white in BOTH themes.
+      A page with no script, or with no dark hero, simply keeps the material.
+    - Lockup: the logo never shrinks. Everything is sized from --logo-h on
+      .brand. The wordmark degrades around it: SRI LANKA goes below 720px, the
+      whole wordmark below 480px, leaving the IEEE mark alone.
     - Fonts: Outfit 500 and 600 only (display, never running text), Inter for
       body. Never weight 800. Never @import fonts in CSS.
     - Navigation links use index.html#section so they work from every page.
       Mark the current page's link with aria-current="page".
     - Tailwind scans ../*.html and ../js only (not docs/). The chrome is
       styled by component classes in src/app.css (.site-header, .brand,
-      .nav-link, ...). Section D uses Tailwind utilities, so copy it into the
+      .menu-col, .footer-list, ...). Section D uses Tailwind utilities, so copy it into the
       page itself so the build sees those classes.
     - After any change to src/app.css run: npm run build  (css/app.css is a
       committed artefact; npm run check fails when it is stale).
@@ -98,6 +112,11 @@
 <!-- ================================ B. HEADER ================================ -->
 <a href="#main" class="skip-link">Skip to content</a>
 
+<!-- Three things only: the lockup, the theme toggle, the menu button. The bar
+     floats transparent over the hero and materialises once the page scrolls
+     (js/site.js adds .header-dynamic and toggles .is-top). With no script the
+     bar is the materialised version from the start, so it is never an
+     unreadable transparent strip over light content. -->
 <header class="site-header">
     <nav class="site-nav" aria-label="Primary">
         <a href="index.html" class="brand" aria-label="Triple Helix Sri Lanka, home">
@@ -109,31 +128,7 @@
             </span>
         </a>
 
-        <div class="nav-desktop">
-            <a href="index.html#home" class="nav-link">Home</a>
-            <a href="index.html#about" class="nav-link">About</a>
-
-            <div class="nav-dropdown">
-                <a href="index.html#tracks" class="nav-link nav-link-icon">
-                    <span>Tracks</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                </a>
-                <div class="nav-dropdown-panel">
-                    <a href="electronics.html">Electronics and Smart Manufacturing</a>
-                    <a href="computing.html">Computing</a>
-                    <a href="telecommunications.html">Telecommunications</a>
-                    <a href="power-energy.html">Power and Energy</a>
-                    <a href="biomed.html">Biomedical Engineering</a>
-                </div>
-            </div>
-
-            <a href="index.html#contact" class="nav-link">Contact</a>
-        </div>
-
         <div class="nav-actions">
-            <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-pill desktop-only">Feedback</a>
-            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-pill btn-pill-solid desktop-only">Final Report</a>
-
             <!-- Hidden until js-ready (needs script). aria-pressed is true while night is showing. -->
             <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Night theme">
                 <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -141,35 +136,43 @@
             </button>
 
             <button type="button" id="mobile-menu-button" class="icon-btn menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <span class="menu-btn-bars" aria-hidden="true"><span></span><span></span></span>
+                <span class="menu-btn-label" aria-hidden="true">Menu</span>
             </button>
         </div>
     </nav>
+</header>
 
-    <!-- Mobile menu: shown to everyone without JS; collapsible with JS; hidden at 1024px and up. -->
-    <div id="mobile-menu" class="mobile-menu">
-        <div class="mobile-menu-inner">
+<!-- Menu sheet: shown to everyone without JS (plain block flow); with JS it
+     collapses and opens as an overlay from the menu button, at every width. -->
+<div id="mobile-menu" class="mobile-menu">
+    <div class="mobile-menu-inner">
+        <div class="menu-actions">
             <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-pill btn-pill-solid">Read the Final Report</a>
             <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-pill">Give Feedback on the Report</a>
-            <a href="index.html#home">Home</a>
-            <a href="index.html#about">About</a>
-            <a href="index.html#journey">2026 Journey</a>
-            <a href="index.html#roundtable-2025">Roundtable 2025</a>
-            <details>
-                <summary>Tracks</summary>
-                <div>
-                    <a href="electronics.html">Electronics &amp; Smart Manufacturing</a>
-                    <a href="computing.html">Computing</a>
-                    <a href="telecommunications.html">Telecommunications</a>
-                    <a href="power-energy.html">Power &amp; Energy</a>
-                    <a href="biomed.html">Biomedical Engineering</a>
-                </div>
-            </details>
-            <a href="index.html#report">Final Report</a>
-            <a href="index.html#contact">Contact</a>
+        </div>
+
+        <div class="menu-cols">
+            <div class="menu-col">
+                <p class="menu-head">This page</p>
+                <a href="index.html#home" aria-current="page">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#journey">2026 Journey</a>
+                <a href="index.html#roundtable-2025">Roundtable 2025</a>
+                <a href="index.html#report">Final Report</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+            <div class="menu-col">
+                <a class="menu-head menu-head-link" href="index.html#tracks">Tracks</a>
+                <a href="electronics.html">Electronics &amp; Smart Manufacturing</a>
+                <a href="computing.html">Computing</a>
+                <a href="telecommunications.html">Telecommunications</a>
+                <a href="power-energy.html">Power &amp; Energy</a>
+                <a href="biomed.html">Biomedical Engineering</a>
+            </div>
         </div>
     </div>
-</header>
+</div>
 
 <main id="main">
     <!-- page content -->
@@ -177,14 +180,54 @@
 
 
 <!-- ================================ C. FOOTER ================================ -->
-<!-- The text is the site's existing footer copy, unchanged. -->
+<!-- The structured index the bar no longer carries: every section and every
+     track page, one click from the foot of any page. -->
 <footer class="site-footer">
     <div class="site-footer-inner">
-        <div>
+        <div class="footer-lead">
             <p class="footer-tagline">Advancing Technology for Humanity</p>
-            <p>&copy; 2026 IEEE Sri Lanka Section. All rights reserved.</p>
+            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-quiet">
+                Read the 2026 Final Report
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
         </div>
-        <p>Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer">IEEE Sri Lanka Section</a></p>
+
+        <nav class="footer-nav" aria-label="Footer">
+            <div class="footer-col">
+                <p class="footer-head">Index</p>
+                <ol class="footer-list">
+                    <li><span class="footer-num">01</span><a href="index.html#home">Home</a></li>
+                    <li><span class="footer-num">02</span><a href="index.html#report">Final Report</a></li>
+                    <li><span class="footer-num">03</span><a href="index.html#about">About</a></li>
+                    <li><span class="footer-num">04</span><a href="index.html#journey">2026 Journey</a></li>
+                    <li><span class="footer-num">05</span><a href="index.html#tracks">Tracks</a></li>
+                    <li><span class="footer-num">06</span><a href="index.html#roundtable-2025">Roundtable 2025</a></li>
+                    <li><span class="footer-num">07</span><a href="index.html#contact">Contact</a></li>
+                    <li><span class="footer-num">08</span><a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer">Feedback</a></li>
+                </ol>
+            </div>
+            <div class="footer-col">
+                <p class="footer-head">Tracks</p>
+                <ul class="footer-list footer-list-plain">
+                    <li><a href="electronics.html">Electronics and Smart Manufacturing</a></li>
+                    <li><a href="computing.html">Computing</a></li>
+                    <li><a href="telecommunications.html">Telecommunications</a></li>
+                    <li><a href="power-energy.html">Power and Energy</a></li>
+                    <li><a href="biomed.html">Biomedical Engineering</a></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+
+    <div class="footer-base">
+        <div class="footer-base-inner">
+            <p>&copy; 2026 IEEE Sri Lanka Section. All rights reserved.</p>
+            <p>Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer">IEEE Sri Lanka Section</a></p>
+            <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Night theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+        </div>
     </div>
 </footer>
 
