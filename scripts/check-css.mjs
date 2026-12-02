@@ -1,10 +1,12 @@
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildTo } from './build-css.mjs';
 
 // Rebuild to a temp path and byte-compare with the committed artefact.
-const target = process.argv[2] ?? 'css/app.css';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const target = process.argv[2] ?? resolve(root, 'css/app.css');
 const dir = mkdtempSync(join(tmpdir(), 'css-check-'));
 let failed = false;
 try {
