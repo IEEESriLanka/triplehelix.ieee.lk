@@ -23,7 +23,7 @@ Not pushed.
   Items as numbered groups with tick lists (deep), `[ 04 ]` contributing
   organisations as chips (light).
 - Report links: the 2026 PDF is the one `btn-primary` ("Read the Report
-  (2026, PDF, 1.9 MB)"), with "View on Google Drive" pointing at the 2026
+  (2026, PDF, 3.8 MB)"), with "View on Google Drive" pointing at the 2026
   Outcome Report folder and "Share Your Feedback". The 2025 report keeps its
   one link per page, labelled "Previous edition / Download Report, the 2025
   report, on Google Drive". telecommunications.html had no report banner and
@@ -98,7 +98,7 @@ All five track pages:
    "Biomedical Engineering Track" fit with no horizontal scroll and no
    mid-word break (hyphenation allowed). At 1440 title is about 88px.
 4. Report strip: the sentence "The Triple Helix Sri Lanka 2026 final report is
-   out." then one solid primary button "Read the Report (2026, PDF, 1.9 MB)"
+   out." then one solid primary button "Read the Report (2026, PDF, 3.8 MB)"
    and two ruled quiet links (Drive folder, feedback). Buttons wrap cleanly at
    375. In night the primary is light-blue on navy and readable.
 5. Four populated pages only: "PREVIOUS EDITION  Download Report, the 2025
@@ -180,6 +180,22 @@ biomed.html only:
 | hrefs | #home | 1 | Old mobile-menu fragment absent on biomed.html; replaced by index.html#home. |
 | text | "The Biomedical Engineering is the latest specialized track ... engineering and technology." | 1 | Future-tense stub removed; the page is now filled from the report (pp. 10 to 15), traced in docs/biomed-sources.md. The "newest dedicated track" fact stays in the unchanged meta description. |
 
+## Re-sourced against the 46-page report (PR #8)
+
+The report PDF on main was replaced by a 46-page version (3,754,154 bytes;
+the old one was 37 pages, 1,895,094 bytes). It was brought in with
+`git checkout origin/main -- report/...` at 3165539. The Biomedical
+Engineering Track section is still printed pages 10 to 15, confirmed against
+the contents on page 2. Every sentence on biomed.html was matched by script
+against the new text. The wording is unchanged, and "Proposed Follow-Up
+Actions & Responsibilities (Subject to Confirmation)" is still the table
+heading on page 15, now set in letterspaced caps. Only page distribution
+moved: the executive summary now spans pp. 10 to 11, discussion points
+pp. 11 to 13, goal 4 pp. 13 to 14 and the data-source note p. 14. All 47 rows
+in docs/biomed-sources.md were renumbered. The size label on all five track
+pages is now "(2026, PDF, 3.8 MB)". RT Highlights moved from p. 36 to p. 44
+(no page content depends on it).
+
 ## Source table (copied from docs/biomed-sources.md)
 
 ### Opener and key facts
@@ -196,31 +212,31 @@ biomed.html only:
 |---|---|---|
 | E1 | The roundtable examined what prevents locally developed biomedical technologies from progressing from research and prototyping to clinical use and commercialization | 10 |
 | E2 | Barriers identified: limited research and startup funding, weak clinician-engineer collaboration, limited access to clinical data and testing facilities; unclear ethics approval procedures and delays for student projects and healthcare AI research; need for clearer regulatory pathways for local medical devices and defined public-sector roles for biomedical engineers | 10 |
-| E3 | Four priorities for the coming year: a regular industry, university and hospital forum; a platform to streamline ethics approvals; clear career pathways for biomedical engineers; startup incubation support with TRACE Expert City | 10 |
-| E4 | Proposed next steps: map existing ethics approval procedures, engage the Ministry of Health and the NMRA, prepare a collaboration proposal with TRACE | 10 |
-| E5 | Recommendations for the final Industry–Academia–Government Roundtable: a national biomedical engineering council or coordinating platform, clear timelines for ethics reviews, a national framework for controlled access to clinical data, public-sector positions for biomedical engineers, wider access to shared testing facilities and incubation support; aim is to help local teams validate devices and bring them into clinical use | 10 |
+| E3 | Four priorities for the coming year: a regular industry, university and hospital forum; a platform to streamline ethics approvals; clear career pathways for biomedical engineers; startup incubation support with TRACE Expert City | 11 |
+| E4 | Proposed next steps: map existing ethics approval procedures, engage the Ministry of Health and the NMRA, prepare a collaboration proposal with TRACE | 11 |
+| E5 | Recommendations for the final Industry–Academia–Government Roundtable: a national biomedical engineering council or coordinating platform, clear timelines for ethics reviews, a national framework for controlled access to clinical data, public-sector positions for biomedical engineers, wider access to shared testing facilities and incubation support; aim is to help local teams validate devices and bring them into clinical use | 11 |
 
 ### Discussion points and key challenges
 
 | ID | Statement on the page | Report page |
 |---|---|---|
-| D1 | Insufficient funding for research and development (funding fell to zero in some cases during COVID-19; recovered but still a constraint; affects resources and high-impact publication; approval processes keep prototypes in the lab) | 10 to 11 |
+| D1 | Insufficient funding for research and development (funding fell to zero in some cases during COVID-19; recovered but still a constraint; affects resources and high-impact publication; approval processes keep prototypes in the lab) | 11 |
 | D2 | Access to clinical data and ethics approval (healthcare AI needs large datasets; ethics approval can take months; some avoid patient- or device-related studies) | 11 |
 | D3 | Collaboration between clinicians and engineers (clinical workloads cause delays; some practitioners hesitant; long-term hospital, industry and university partnership proposed) | 11 |
-| D4 | Graduate technical competencies (curriculum update needed for current industry skills) | 11 |
-| D5 | Talent retention (few jobs, low demand; graduates and PhD holders abroad often do not return) | 11 |
-| D6 | Startup funding and product validation | 11 |
-| D7 | Commercialization barriers, including for Class I devices | 11 |
-| D8 | Clinical testing and acceptance of local devices (reliance on imported equipment, clinician preference) | 11 to 12 |
+| D4 | Graduate technical competencies (curriculum update needed for current industry skills) | 12 |
+| D5 | Talent retention (few jobs, low demand; graduates and PhD holders abroad often do not return) | 12 |
+| D6 | Startup funding and product validation | 12 |
+| D7 | Commercialization barriers, including for Class I devices | 12 |
+| D8 | Clinical testing and acceptance of local devices (reliance on imported equipment, clinician preference) | 12 |
 | D9 | Employment and career progression (limited jobs, few prospects, low salaries; employment prospects should inform degree planning) | 12 |
 | D10 | Startup development and medical student involvement | 12 |
 | D11 | Startup support through TRACE (exposure programs at IIT, market access, donor funding including through the Indian High Commission) | 12 |
 | D12 | Stakeholder connections and export potential (shared platform for startups, investors, researchers and students) | 12 |
-| D13 | Industry growth potential (Mr. Irfan Ahamed, MAS Holdings: biomedical engineering could become Sri Lanka's next major industry) | 12 |
-| D14 | Public-sector career pathways (no defined cadre or salary scale; NMRA recently recruited only one biomedical engineer) | 12 |
-| D15 | National clinical data access and research coordination (data and early device work sent abroad; council under the government proposed) | 12 to 13 |
+| D13 | Industry growth potential (Mr. Irfan Ahamed, MAS Holdings: biomedical engineering could become Sri Lanka's next major industry) | 13 |
+| D14 | Public-sector career pathways (no defined cadre or salary scale; NMRA recently recruited only one biomedical engineer) | 13 |
+| D15 | National clinical data access and research coordination (data and early device work sent abroad; council under the government proposed) | 13 |
 | D16 | Regulatory support (clearer approval pathways for local devices and research) | 13 |
-| D-groups | Grouping into "Academia and research", "Industry and entrepreneurship", "Government and policy" | 10 to 12 |
+| D-groups | Grouping into "Academia and research", "Industry and entrepreneurship", "Government and policy" | 11 to 13 |
 
 ### One year goals and centralized data source
 
@@ -230,8 +246,8 @@ biomed.html only:
 | G1 | Increase collaboration between stakeholders (regular joint industry, academia and hospital forum) | 13 |
 | G2 | Establish a platform to simplify ethical approval (centralized, faster, especially for student research; no set procedures today; documentation; technically informed committees; business potential; approval difficult in Europe too) | 13 |
 | G3 | Provide career clarity for students (defined positions and a public-sector cadre) | 13 |
-| G4 | Develop incubator support (with TRACE Expert City, models such as the IIT Madras incubator) | 13 |
-| C1 | Centralized national data source, similar to the model used in Estonia, for controlled access to clinical data | 13 |
+| G4 | Develop incubator support (with TRACE Expert City, models such as the IIT Madras incubator) | 13 to 14 |
+| C1 | Centralized national data source, similar to the model used in Estonia, for controlled access to clinical data | 14 |
 
 ### Main goals and collaboration with TRACE Expert City
 
