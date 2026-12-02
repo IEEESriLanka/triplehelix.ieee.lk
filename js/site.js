@@ -4,6 +4,9 @@ document.documentElement.classList.add('js-on');
 import { setTheme } from './theme.js';
 
 function init() {
+    // The inline REVEAL_BOOT in <head> removes js-on after a short timer so a
+    // missing script cannot leave reveal content hidden. We are here, so stand it down.
+    if (window.__revealTimer !== undefined) clearTimeout(window.__revealTimer);
     const doc = document;
     const prefersReducedMotion = () => {
         try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }

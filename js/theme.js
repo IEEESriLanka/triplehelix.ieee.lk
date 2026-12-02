@@ -37,3 +37,17 @@ export function setTheme(next, opts = {}) {
     if (storage) storage.setItem('theme', next);
   } catch (e) {}
 }
+
+// REVEAL_BOOT is inlined in <head> right after THEME_BOOT (same classic,
+// blocking <script>). It sets js-on before first paint so reveal elements
+// never flash visible then hide. It is self-expiring: if js/site.js never
+// arrives (404, blocked, syntax error) the timer removes js-on and every
+// .reveal element returns to its natural visible state. site.js clears the
+// timer when it initialises. Self-contained, no module syntax.
+export const REVEAL_BOOT = `(function () {
+  var root = document.documentElement;
+  root.classList.add('js-on');
+  window.__revealTimer = setTimeout(function () {
+    root.classList.remove('js-on');
+  }, 2500);
+})();`;
