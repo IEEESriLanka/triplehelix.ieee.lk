@@ -302,12 +302,132 @@ test('a failure in a later section (carousel) leaves navigation reachable', asyn
   assert.equal(root.dataset.theme, 'night');
 });
 
-test('a failure before the menu is wired never sets js-ready, so the menu stays visible', async () => {
+test('a failure before the menu is wired never sets js-ready, and the boot timer re-opens the menu', async () => {
   const { menu, ids } = navFixture();
   const pre = bootReveal();
   await assert.rejects(load({ pre, ids, reveals: [el()], ioThrows: true }));
   assert.ok(!pre.html.classes.has('js-ready'));
-  assert.ok(!menu.classes.has('is-open'), 'menu was never touched, CSS leaves it visible without js-ready');
+  assert.ok(!menu.classes.has('is-open'), 'menu was never touched');
+  // js-on still collapses it for now; the armed timer is what gives it back.
+  assert.equal(pre.sched.pending(), 1, 'timer must still be armed');
+  pre.sched.fireAll();
+  assert.ok(!pre.html.classes.has('js-on'), 'with neither flag, CSS leaves the menu open in flow');
+});
+
+// ---- The menu is collapsed from the first frame, by js-on, not js-ready ----
+//
+// js-ready waits for the deferred module to download, import theme.js and
+// run. Gating the collapse on it alone showed every phone a 735px block of
+// menu links above the hero until then. These pin the gate to js-on (set in
+// <head> before first paint), with js-ready kept as the late-arrival path.
+
+// For a selector ending in `subject`, the <html> classes its prefix requires
+// and forbids. :not(.x) forbids x; :has(...) says nothing about <html>
+// classes, so it is dropped.
+function htmlGate(sel, subject) {
+  const prefix = sel.slice(0, sel.length - subject.length);
+  const forbidden = [...prefix.matchAll(/:not\(\.([\w-]+)\)/g)].map((m) => m[1]);
+  const required = [...prefix.replace(/:(?:not|has)\([^)]*\)/g, '').matchAll(/\.([\w-]+)/g)].map((m) => m[1]);
+  return { required, forbidden };
+}
+
+// Does any rule whose body passes `bodyTest` apply to `subject` when <html>
+// carries exactly `htmlClasses`? Subject must be the selector's last part,
+// reached as a descendant (a space before it), so `.js-on .menu-btn` counts
+// and `.menu-btn-label` does not.
+function applies(css, subject, bodyTest, htmlClasses) {
+  return rules(css).some((r) => bodyTest(r.body) && r.selectors.some((s) => {
+    if (!s.endsWith(subject)) return false;
+    const before = s.slice(0, s.length - subject.length);
+    if (before && !before.endsWith(' ')) return false;
+    const { required, forbidden } = htmlGate(s, subject);
+    return required.every((c) => htmlClasses.has(c)) && !forbidden.some((c) => htmlClasses.has(c));
+  }));
+}
+
+const HIDDEN = (b) => /display\s*:\s*none/.test(b);
+const FIXED = (b) => /position\s*:\s*fixed/.test(b);
+const SHOWN = (b) => /display\s*:\s*inline-flex/.test(b);
+const collapsed = (css, classes) => applies(css, '.mobile-menu:not(.is-open)', HIDDEN, new Set(classes));
+
+test('the menu collapse is gated on js-on, not on js-ready', async () => {
+  const css = await readFile('css/app.css', 'utf8');
+  // The load window: REVEAL_BOOT has set js-on, site.js has not run yet.
+  assert.ok(collapsed(css, ['js-on']), 'js-on alone must collapse the menu');
+  assert.ok(applies(css, '.mobile-menu', FIXED, new Set(['js-on'])), 'js-on alone must take the sheet out of flow');
+  assert.ok(applies(css, '.menu-btn', SHOWN, new Set(['js-on'])), 'a collapsed menu must have its button beside it');
+  // The collapse must not need js-ready: no collapse rule may require it
+  // alongside js-on, or the load window would show the open menu again.
+  const subject = '.mobile-menu:not(.is-open)';
+  const needsBoth = rules(css).some((r) => HIDDEN(r.body) && r.selectors.some((s) => {
+    if (!s.endsWith(subject)) return false;
+    const { required } = htmlGate(s, subject);
+    return required.includes('js-on') && required.includes('js-ready');
+  }));
+  assert.ok(!needsBoth, 'no collapse rule may require both flags');
+  // site.js arriving after the boot gave up: js-ready without js-on, still collapsed.
+  assert.ok(collapsed(css, ['js-ready']), 'the late-arrival path must still collapse it');
+  // No script at all: open, in flow, and no dead button.
+  assert.ok(!collapsed(css, []), 'with no flags the menu must stay open');
+  assert.ok(!applies(css, '.mobile-menu', FIXED, new Set()), 'with no flags the menu must stay in flow');
+  assert.ok(!applies(css, '.menu-btn', SHOWN, new Set()), 'with no flags there is no button to tap');
+});
+
+test('with no site.js, REVEAL_BOOT expiry re-opens the menu so its links stay reachable', async () => {
+  const css = await readFile('css/app.css', 'utf8');
+  const { html, sched } = bootReveal();
+  // First frame: js-on only, so the menu is already shut, with its button.
+  assert.deepEqual([...html.classes], ['js-on']);
+  assert.ok(collapsed(css, html.classes), 'collapsed from the first frame');
+  assert.ok(applies(css, '.menu-btn', SHOWN, html.classes));
+  // site.js never arrives; the 2.5s timer fires.
+  sched.fireAll();
+  assert.ok(!html.classes.has('js-on') && !html.classes.has('js-ready'));
+  assert.ok(!collapsed(css, html.classes), 'the menu must be open again');
+  assert.ok(!applies(css, '.mobile-menu', FIXED, html.classes), 'and back in normal flow, below the bar');
+  assert.ok(!applies(css, '.menu-btn', SHOWN, html.classes), 'and its unwired button must be gone');
+});
+
+test('a throw while wiring the menu leaves the boot timer armed, so the menu re-opens', async () => {
+  // The timer used to be stood down straight after the reveals were wired.
+  // With js-on collapsing the menu, a throw between there and the menu
+  // wiring would have stranded a shut menu behind a dead button.
+  const pre = bootReveal();
+  const menu = el();
+  menu.querySelectorAll = () => [];
+  const btn = el({ addEventListener: () => { throw new Error('menu boom'); } });
+  await assert.rejects(load({ pre, ids: { 'mobile-menu': menu, 'mobile-menu-button': btn } }));
+  assert.ok(!pre.html.classes.has('js-ready'));
+  assert.equal(pre.sched.pending(), 1, 'timer must still be armed');
+  pre.sched.fireAll();
+  assert.ok(!pre.html.classes.has('js-on'), 'js-on comes off, so the menu is open in flow');
+});
+
+test('in the load window the hero-page bar carries white ink only on a dark material', async () => {
+  // With the menu collapsed by js-on, the hero is under the bar from the
+  // first frame, before site.js decides whether the bar may be transparent.
+  // White ink in that window must never sit on the light material.
+  const css = await readFile('css/app.css', 'utf8');
+  const loadWindow = new Set(['js-on']);
+  const whiteInk = rules(css).filter((r) => /--chrome-ink\s*:\s*#fff\b/i.test(r.body) && r.selectors.some((s) => {
+    if (!s.endsWith(' .site-header')) return false;
+    const { required, forbidden } = htmlGate(s, '.site-header');
+    return required.every((c) => loadWindow.has(c)) && !forbidden.some((c) => loadWindow.has(c));
+  }));
+  assert.ok(whiteInk.length, 'the load window has its own bar state');
+  for (const r of whiteInk) assert.match(r.body, /background-color\s*:\s*#04101c/i, 'white ink needs the dark material under it');
+});
+
+test('the icon-only feedback button carries an explicit accessible name', async () => {
+  const html = await readFile('index.html', 'utf8');
+  const link = /<a\b[^>]*class="fab-link"[^>]*>/.exec(html)?.[0];
+  assert.ok(link, 'the feedback button link exists');
+  const name = /aria-label="([^"]+)"/.exec(link)?.[1];
+  assert.ok(name, 'it has an aria-label');
+  // Label in name: the words a voice-control user reads off the label must
+  // be inside the accessible name.
+  const visible = /<span class="fab-label">([^<]+)<\/span>/.exec(html)?.[1];
+  assert.ok(name.toLowerCase().includes(visible.toLowerCase()), `"${name}" must contain "${visible}"`);
 });
 
 test('the handover snippet inlines both boot strings verbatim, in one block', async () => {

@@ -110,7 +110,8 @@
      while the bar floats over the dark hero. It returns to IEEE Blue the
      moment the light-theme bar materialises. */
   [data-theme=night] .logo-mark,
-  .header-dynamic:not(.menu-open) .site-header.is-top .logo-mark {
+  .header-dynamic:not(.menu-open) .site-header.is-top .logo-mark,
+  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header .logo-mark {
     filter: brightness(0) invert(100%);
   }
 }
@@ -231,9 +232,10 @@
     margin-bottom: calc(-1 * var(--header-h));
   }
 
-  /* Without script the menu is a block in flow straight after the bar, so
-     on a hero page it would slide up under the bar too. Pad it clear. */
-  :root:not(.js-ready):has(.chapter-hero) .mobile-menu {
+  /* Without either script flag the menu is a block in flow straight after
+     the bar, so on a hero page it would slide up under the bar too. Pad it
+     clear. (With js-on or js-ready it is a fixed overlay, out of flow.) */
+  :root:not(.js-on):not(.js-ready):has(.chapter-hero) .mobile-menu {
     padding-top: var(--header-h);
   }
 
@@ -268,6 +270,25 @@
   }
 
   .header-dynamic:not(.menu-open) .site-header.is-top::after {
+    opacity: 0;
+  }
+
+  /* The load window on a hero page: js-on is set and the menu is already
+     collapsed, so the hero is under the bar from the first frame, but
+     site.js has not yet said whether the page opened at the top or at an
+     anchor. A dark material with white ink is right either way: over the
+     photograph it is nearly indistinguishable from the transparent bar that
+     replaces it, and over paper white on it still measures about 7:1. The
+     light material here would flash a white strip across the photograph on
+     every load. */
+  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header {
+    background-color: rgba(4, 16, 28, 0.7);
+    --chrome-ink: #FFFFFF;
+    --chrome-muted: rgba(255, 255, 255, 0.74);
+    --chrome-rule: rgba(255, 255, 255, 0.3);
+  }
+
+  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header::after {
     opacity: 0;
   }
 
@@ -519,7 +540,11 @@
     }
   }
 
-  /* Both controls need script, so they only appear once site.js has initialised (js-ready). */
+  /* Both controls need script. The theme toggle appears once site.js has
+     wired everything (js-ready). The menu button appears with js-on, the
+     same flag that collapses the menu, so a collapsed menu always has its
+     button beside it from the first frame. A tap in the moment before
+     site.js wires it does nothing; that is the accepted cost. */
   .theme-toggle,
   .menu-btn {
     display: none;
@@ -529,6 +554,7 @@
     display: inline-flex;
   }
 
+  .js-on .menu-btn,
   .js-ready .menu-btn {
     display: inline-flex;
   }
@@ -550,12 +576,24 @@
      sits UNDER the bar (z-40 against the header's z-50), so the button
      that opened it is still the button that closes it. The surface is
      thicker than the bar's because it is the larger surface: material
-     weight carries the hierarchy, and the two never stack. */
+     weight carries the hierarchy, and the two never stack.
+
+     The gate is js-on OR js-ready, never js-ready alone. js-ready waits for
+     the deferred module to download, import theme.js and run, so gating on
+     it alone showed every phone a 735px block of menu links above the hero
+     until then, and then jumped the page. js-on is set by REVEAL_BOOT in
+     <head> before first paint and removed again after 2.5s if site.js never
+     stands its timer down, so:
+       normal load        js-on from the first frame: collapsed, no flash
+       site.js fails      js-on comes off at 2.5s: menu open, button gone
+       no script at all   neither flag: menu open, links reachable
+       site.js after 2.5s js-ready without js-on: collapsed once wired */
   .mobile-menu {
     border-top: 1px solid var(--color-rule);
     background: var(--color-paper);
   }
 
+  .js-on .mobile-menu,
   .js-ready .mobile-menu {
     position: fixed;
     inset: 0;
@@ -570,18 +608,21 @@
     backdrop-filter: blur(32px) saturate(1.15);
   }
 
+  [data-theme="night"].js-on .mobile-menu,
   [data-theme="night"].js-ready .mobile-menu {
     background: color-mix(in srgb, var(--color-paper) 86%, transparent);
     -webkit-backdrop-filter: blur(32px) saturate(1.5);
     backdrop-filter: blur(32px) saturate(1.5);
   }
 
+  .js-on .mobile-menu:not(.is-open),
   .js-ready .mobile-menu:not(.is-open) {
     display: none;
   }
 
   /* Materialise rather than fade: blur and scale resolve together, so the
      sheet arrives as a surface instead of a ghost. */
+  .js-on .mobile-menu.is-open,
   .js-ready .mobile-menu.is-open {
     animation: sheet-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -596,6 +637,7 @@
     padding: 1.25rem 1.5rem 2rem;
   }
 
+  .js-on .mobile-menu-inner,
   .js-ready .mobile-menu-inner {
     min-height: 100%;
     padding-top: 6.25rem;
@@ -603,6 +645,7 @@
   }
 
   @media (min-width: 900px) {
+    .js-on .mobile-menu-inner,
     .js-ready .mobile-menu-inner {
       padding-top: 7.5rem;
     }
@@ -1033,16 +1076,20 @@
    bar state therefore gets its own solid colour here, matched to its ink. */
 @media (prefers-reduced-transparency: reduce) {
   .site-header,
+  .js-on .mobile-menu,
   .js-ready .mobile-menu,
   [data-theme="night"] .site-header,
+  [data-theme="night"].js-on .mobile-menu,
   [data-theme="night"].js-ready .mobile-menu {
     background-color: var(--color-paper);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 
-  /* White ink over the hero: a solid dark bar, never paper. */
-  .header-dynamic:not(.menu-open) .site-header.is-top {
+  /* White ink over the hero (and in the load window): a solid dark bar,
+     never paper. */
+  .header-dynamic:not(.menu-open) .site-header.is-top,
+  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header {
     background-color: #04101C;
   }
 
@@ -1068,13 +1115,17 @@
     border-bottom: 1px solid var(--color-ink-muted);
   }
 
-  /* White ink over the hero needs a dark bar under it here too. */
-  .header-dynamic:not(.menu-open) .site-header.is-top {
+  /* White ink over the hero (and in the load window) needs a dark bar
+     under it here too. */
+  .header-dynamic:not(.menu-open) .site-header.is-top,
+  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header {
     background-color: #04101C;
     border-bottom-color: rgba(255, 255, 255, 0.55);
   }
 
+  .js-on .mobile-menu,
   .js-ready .mobile-menu,
+  [data-theme="night"].js-on .mobile-menu,
   [data-theme="night"].js-ready .mobile-menu {
     background-color: var(--color-paper);
     -webkit-backdrop-filter: none;
@@ -1715,6 +1766,29 @@
     align-items: center;
     gap: 1rem 2rem;
     padding-block: 1.125rem;
+  }
+
+  /* Below 640px the scroll circle and both jumps (about 36 + 238 + 197px)
+     cannot share one line, and flex-wrap left "IAG ROUNDTABLE 2025" alone
+     on a second row by accident. So stack them on purpose: the circle on
+     the left spanning both rows, the two jumps one above the other beside
+     it, on a shared left edge. */
+  @media (max-width: 639.98px) {
+    .hero-rail-inner {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 0.625rem 1rem;
+    }
+
+    .hero-rail-inner .hero-scroll {
+      grid-row: span 2;
+      margin-right: 0;
+    }
+
+    .hero-rail-inner .rail-link {
+      justify-self: start;
+    }
   }
 
   .hero-scroll {
