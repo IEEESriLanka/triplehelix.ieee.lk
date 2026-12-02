@@ -1,4 +1,8 @@
-@import "tailwindcss";
+/* No automatic source detection: only the pages and their scripts feed the
+   build, so prose or scratch files can never change the artefact. */
+@import "tailwindcss" source(none);
+@source "../*.html";
+@source "../js";
 
 /* Night is a data-theme on <html>; the boot script (a later task) sets it. */
 @custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));

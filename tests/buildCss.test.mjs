@@ -58,7 +58,7 @@ test('built css carries the night variant selector', async () => {
 test('semantic utilities and the night: variant resolve from the theme', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'tw-'));
   await writeFile(join(dir, 'fixture.html'),
-    '<p class="bg-paper bg-raised text-ink text-ink-muted border-rule text-accent bg-accent bg-deep night:bg-raised"></p>');
+    '<p class="bg-paper bg-raised text-ink text-ink-muted border-rule text-accent bg-accent bg-deep night:underline"></p>');
   const entry = join(dir, 'entry.css');
   await writeFile(entry, `@import "${fwd(resolve('src/app.css'))}";\n@source "${fwd(dir)}";\n`);
   const out = join(dir, 'out.css');
@@ -67,8 +67,19 @@ test('semantic utilities and the night: variant resolve from the theme', async (
   for (const u of ['bg-paper', 'bg-raised', 'text-ink', 'text-ink-muted', 'border-rule', 'text-accent', 'bg-accent', 'bg-deep']) {
     has(css, new RegExp(`\\.${u}[{:,\\s]`), `.${u} missing`);
   }
-  has(css, /\.night\\:bg-raised/, 'night:bg-raised missing');
-  has(css, new RegExp(`${NIGHT_SEL.source} \\*`),'night variant selector must cover descendants');
+  // underline is not themed by any token, so only the variant can gate it.
+  const rule = /\.night\\:underline:where\(([^)]*)\)\{([^}]*)\}/.exec(css);
+  assert.ok(rule, 'night:underline rule missing');
+  assert.match(rule[1], new RegExp(`${NIGHT_SEL.source} \\*`), 'variant must cover descendants');
+  assert.match(rule[1], NIGHT_SEL, 'variant must match the root');
+  assert.match(rule[2], /text-decoration-line:underline/);
+});
+
+test('build takes its sources only from the pages and js, not the whole repo', async () => {
+  const src = await readFile('src/app.css', 'utf8');
+  assert.match(src, /@import "tailwindcss" source\(none\)/);
+  assert.match(src, /@source "\.\.\/\*\.html"/);
+  assert.match(src, /@source "\.\.\/js"/);
 });
 
 test('display type uses Outfit and Inter, tight tracking, never 800 or -0.05em, no network', async () => {
@@ -78,8 +89,25 @@ test('display type uses Outfit and Inter, tight tracking, never 800 or -0.05em, 
   has(css, /-0?\.03em/);
   has(css, /-0?\.038em/);
   lacks(css, /-0?\.05em/);
-  lacks(css, /font-weight:\s*800/);
   lacks(css, /@import\s+url|fonts\.googleapis/, 'no network dependency');
+});
+
+test('display classes set Outfit at weight 500 or 600 and nothing heavier', async () => {
+  const css = await readFile('css/app.css', 'utf8');
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, sel, body]) => ({ sel: sel.trim(), body }));
+  // Rules that set the display face (a non-vacuous anchor: they must exist).
+  const face = rules.filter((r) => /font-family:\s*var\(--font-display\)/.test(r.body));
+  const shared = face.find((r) => ['.display-hero', '.display-chapter', '.display-sub'].every((c) => r.sel.includes(c)));
+  assert.ok(shared, 'shared display-face rule not found');
+  assert.match(shared.body, /font-weight:500\b/);
+  // Every rule touching a display class, or setting the display face, stays at or under 600.
+  const touching = rules.filter((r) => /\.display-(hero|chapter|sub)\b/.test(r.sel) || face.includes(r));
+  for (const r of touching) {
+    for (const [, w] of r.body.matchAll(/font-weight:\s*([^;}]+)/g)) {
+      assert.ok(/^\d+$/.test(w) && Number(w) <= 600, `${r.sel} requests font-weight ${w}`);
+    }
+    assert.doesNotMatch(r.body, /extrabold|font-weight:\s*var/, `${r.sel} uses a weight token`);
+  }
 });
 
 test('built css is not stale', () => {
