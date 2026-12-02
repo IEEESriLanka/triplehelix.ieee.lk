@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { REVEAL_BOOT } from '../js/theme.js';
 
 // Every innermost rule in the minified css as { selectors, body }.
 function rules(css) {
@@ -86,8 +87,8 @@ function el(extra = {}) {
 }
 
 let n = 0;
-async function load({ reveals = [], io = true, reduced = false, themeBtn = null, theme = 'light' } = {}) {
-  const html = el();
+async function load({ reveals = [], io = true, reduced = false, themeBtn = null, theme = 'light', pre = null } = {}) {
+  const html = pre ? pre.html : el();
   html.dataset.theme = theme;
   const observed = [];
   let ioCallback = null;
@@ -107,7 +108,8 @@ async function load({ reveals = [], io = true, reduced = false, themeBtn = null,
   const store = {};
   Object.assign(globalThis, {
     document: doc,
-    window: { addEventListener() {}, matchMedia: () => ({ matches: reduced }), innerHeight: 800, scrollY: 0 },
+    window: Object.assign(pre ? pre.win : {}, { addEventListener() {}, matchMedia: () => ({ matches: reduced }), innerHeight: 800, scrollY: 0 }),
+    ...(pre ? { clearTimeout: pre.sched.clear } : {}),
     location: { protocol: 'https:' },
     localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } },
     sessionStorage: { getItem: () => null, setItem() {} },
@@ -162,6 +164,54 @@ test('theme toggle reflects the theme in aria-pressed and flips it on click', as
   btn.fire('click');
   assert.equal(html.dataset.theme, 'night');
   assert.equal(btn.attrs['aria-pressed'], 'true');
+});
+
+// ---- REVEAL_BOOT: js-on before paint, self-expiring if site.js never runs ----
+
+function bootReveal() {
+  const html = el();
+  const win = {};
+  const timers = new Map();
+  let id = 0;
+  const sched = {
+    set: (fn) => { timers.set(++id, fn); return id; },
+    clear: (t) => { timers.delete(t); },
+    fireAll: () => { for (const [k, fn] of [...timers]) { timers.delete(k); fn(); } },
+    pending: () => timers.size,
+  };
+  new Function('document', 'window', 'setTimeout', REVEAL_BOOT)({ documentElement: html }, win, sched.set);
+  return { html, win, sched };
+}
+
+test('REVEAL_BOOT adds js-on synchronously', () => {
+  const { html, win } = bootReveal();
+  assert.ok(html.classes.has('js-on'));
+  assert.notEqual(win.__revealTimer, undefined);
+});
+
+test('with no site.js, the timer removes js-on so reveals fall back to visible', () => {
+  const { html, sched } = bootReveal();
+  sched.fireAll();
+  assert.ok(!html.classes.has('js-on'));
+});
+
+test('when site.js initialises first, js-on survives past the timer', async () => {
+  const pre = bootReveal();
+  await load({ pre });
+  pre.sched.fireAll();
+  assert.ok(pre.html.classes.has('js-on'));
+  assert.equal(pre.sched.pending(), 0);
+});
+
+test('the boot timer is long enough for a slow connection but short enough to rescue the page', () => {
+  const ms = Number(/\}, (\d+)\)/.exec(REVEAL_BOOT)[1]);
+  assert.ok(ms >= 2000 && ms <= 3000, `timer is ${ms}ms`);
+});
+
+test('the handover snippet inlines both boot strings verbatim, in one block', async () => {
+  const { THEME_BOOT } = await import('../js/theme.js');
+  const doc = await readFile('docs/chrome-snippets.html', 'utf8');
+  assert.ok(doc.includes(`<script>\n${THEME_BOOT}\n\n${REVEAL_BOOT}\n</script>`));
 });
 
 test('site.js carries no Lucide dependency', async () => {

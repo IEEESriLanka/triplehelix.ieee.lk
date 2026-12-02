@@ -34,7 +34,11 @@
 -->
 
 <!-- ============================ A. HEAD BOILERPLATE ============================ -->
-<!-- Put inside <head>, after meta charset/viewport, before the stylesheet. -->
+<!-- Put inside <head>, after meta charset/viewport, before the stylesheet.
+     ONE script block holds both THEME_BOOT (sets data-theme) and REVEAL_BOOT (sets js-on
+     before paint, then removes it after 2.5s unless js/site.js clears window.__revealTimer,
+     so a missing site.js can never leave .reveal content hidden). Both strings are exported
+     from js/theme.js; keep this block identical to them. -->
 <script>
 (function () {
   var t = null;
@@ -50,6 +54,14 @@
     }
   }
   document.documentElement.setAttribute('data-theme', t);
+})();
+
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js-on');
+  window.__revealTimer = setTimeout(function () {
+    root.classList.remove('js-on');
+  }, 2500);
 })();
 </script>
 
