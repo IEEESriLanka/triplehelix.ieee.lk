@@ -83,3 +83,17 @@
     max-width: 68ch;
   }
 }
+
+/* Horizontal lockup. The mark is solid IEEE Blue with transparent cutouts, so
+   in night this filter yields the reversed-white version from the one file. */
+@layer components {
+  .logo-mark {
+    display: block;
+    height: 2rem;
+    width: auto;
+  }
+
+  [data-theme=night] .logo-mark {
+    filter: brightness(0) invert(100%);
+  }
+}
