@@ -502,5 +502,33 @@
     "value": "The Biomedical Engineering is the latest specialized track added to the roundtable. Although this sector was not discussed as a separate track last year, it was a significant part of the discussion in Electronics Engineering sector. This year, we are excited to see what the Biomedical Engineering as a dedicated track will explore with its growing importance and impact in the field of engineering and technology.",
     "count": 1,
     "reason": "The future-tense stub written before the roundtable ran. The Biomedical Engineering roundtable took place on 27 September 2026 and the page is now filled from the Biomedical Engineering Track section of the final report (pp. 10 to 15), every statement traced in docs/biomed-sources.md. The stub's only lasting fact, that this is the newest dedicated track, stays in the page's meta description, which is unchanged."
+  },
+  {
+    "page": "index.html",
+    "kind": "attrs",
+    "value": "aria-label|Previous photos",
+    "count": 2,
+    "reason": "The 2025 and 2024 photo carousels are replaced by static photo mosaics, as the design spec directs for chapter 06 (the carousels also overflowed the viewport on phones). Every photo, src and alt from both carousels is still on the page and still opens in the lightbox; only the carousel arrow buttons, and so their labels, are gone because there is nothing left to page through."
+  },
+  {
+    "page": "index.html",
+    "kind": "attrs",
+    "value": "aria-label|Next photos",
+    "count": 2,
+    "reason": "The 2025 and 2024 photo carousels are replaced by static photo mosaics, as the design spec directs for chapter 06 (the carousels also overflowed the viewport on phones). Every photo, src and alt from both carousels is still on the page and still opens in the lightbox; only the carousel arrow buttons, and so their labels, are gone because there is nothing left to page through."
+  },
+  {
+    "page": "index.html",
+    "kind": "text",
+    "value": "23",
+    "count": 1,
+    "reason": "Section snapshot figure updated on main by PR #7: University Student Branches is now 24, not 23. The coordinator directed the new value; the baseline predates PR #7 and is being regenerated from main at merge, after which this waiver is unnecessary."
+  },
+  {
+    "page": "index.html",
+    "kind": "text",
+    "value": "486k+",
+    "count": 1,
+    "reason": "Section snapshot figure updated on main by PR #7: Global Members is now 500k+, not 486k+. The coordinator directed the new value; the baseline predates PR #7 and is being regenerated from main at merge, after which this waiver is unnecessary."
   }
 ]
