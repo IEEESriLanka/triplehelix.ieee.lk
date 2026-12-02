@@ -1583,7 +1583,12 @@
    ================================================================== */
 @layer components {
   /* Three rows, not one stack: the programme stamp sits under the floating
-     bar, the proposition occupies the middle, the rail holds the floor. */
+     bar, the proposition occupies the middle, the rail holds the floor.
+
+     The ground is the 2026 report cover's, measured from page 1: a
+     near-black royal navy (#00051B) everywhere outside the glow, with the
+     royal glow (#001445, #134182, a near-white #D4EDFF core) behind the
+     three-circle Venn. Dark in both themes. */
   .chapter-hero {
     position: relative;
     scroll-margin-top: 5rem;
@@ -1593,96 +1598,124 @@
     min-height: 100svh;
     /* hidden is only the fallback; see the @supports block below. */
     overflow: hidden;
-    background: #04101C;
-    --color-paper: #04101C;
+    background: #00051B;
+    --color-paper: #00051B;
     --color-ink: #FFFFFF;
-    --color-ink-muted: #B9C6D4;
-    --color-rule: rgba(255, 255, 255, 0.18);
-    --color-accent: #8FD6F7;
-    --color-deep: #002744;
+    --color-ink-muted: #C9D5F0;
+    --color-rule: rgba(255, 255, 255, 0.2);
+    --color-accent: #6FC7FF;
+    --color-deep: #001445;
     color: #FFFFFF;
   }
 
-  /* clip, not hidden: it clips the helix, which deliberately bleeds past
-     the right edge, without making the hero a scroll container. */
+  /* clip, not hidden: it clips the Venn's glow, which deliberately bleeds
+     past the edges, without making the hero a scroll container. */
   @supports (overflow: clip) {
     .chapter-hero {
       overflow: clip;
     }
   }
 
-  .hero-photo {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* The 2025 frames top out at 1600x1067, so the photo is darkened
-       hard: it reads as ground rather than as a picture, and the
-       softness of the source stops being visible. */
-    opacity: 0.3;
-    filter: grayscale(0.35) contrast(1.05);
+  /* The Venn: above the text on a phone, as on the cover; to the right of
+     it from 1024px (see .hero-main). */
+  .hero-venn {
+    position: relative;
+    width: min(100%, 25rem);
+    margin-inline: auto;
+    margin-bottom: clamp(1rem, 3vw, 2rem);
   }
 
-  /* A real scrim, so type contrast does not depend on the photograph
-     happening to be dark: opaque at the top where the bar floats, opaque
-     again at the floor, and a diagonal wash from the left where the
-     headline sits. */
-  .hero-veil {
+  /* The cover's radial royal glow, centred on the circles, travelling with
+     the diagram wherever the layout puts it. At the distance where the
+     type can reach it the light is no brighter than #134182, on which
+     white measures 10:1, the muted ink 6.8:1 and the sky accent 5.4:1. */
+  .hero-venn::before {
+    content: "";
     position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(105deg, rgba(4, 16, 28, 0.96) 0%, rgba(4, 16, 28, 0.84) 42%, rgba(4, 16, 28, 0.42) 100%),
-      linear-gradient(180deg, rgba(4, 16, 28, 0.9) 0%, rgba(4, 16, 28, 0.3) 34%, rgba(4, 16, 28, 0.92) 100%);
-  }
-
-  /* The one glow in the hero, behind the headline. */
-  .hero-glow {
-    position: absolute;
-    inset: 0;
+    left: 47.6%;
+    top: 60%;
+    width: 140%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    z-index: -1;
     pointer-events: none;
-    background: radial-gradient(44rem 32rem at 22% 58%, rgba(0, 163, 224, 0.2), transparent 68%);
+    background: radial-gradient(closest-side, rgba(212, 237, 255, 0.5) 0%, #2466D2 13%, #1A55B0 25%, #134182 42%, #001445 64%, rgba(0, 20, 69, 0.55) 80%, rgba(0, 20, 69, 0) 100%);
   }
 
-  /* Ambient depth behind the type: the motif bleeds off the right edge,
-     large and quiet, and never competes with the headline. */
-  .hero-helix {
-    position: absolute;
-    top: -6%;
-    bottom: -6%;
-    right: -10%;
-    width: 86%;
-    pointer-events: none;
-    /* Behind the type on a narrow screen, so it is quieter there. */
-    opacity: 0.26;
-    /* Fades out towards the headline so it stays depth, not interference. */
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 25%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 25%);
-  }
-
-  .hero-helix .helix {
+  .venn {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+    overflow: visible;
   }
 
-  /* From 900px it moves to the right-hand side, but the headline sits on
-     the content edge and its first line still reaches into this space
-     until about 1280px, so it stays quiet here. */
-  @media (min-width: 900px) {
-    .hero-helix {
-      right: -2%;
-      width: min(42%, 30rem);
-      opacity: 0.36;
+  .venn-ring {
+    stroke-width: 5;
+  }
+
+  .venn-ring-i { stroke: #7EDFFF; }
+  .venn-ring-a { stroke: #FFFFFF; }
+  .venn-ring-g { stroke: #9CC4FF; }
+
+  /* The space all three share: the convex overlap tinted, the curved
+     triangle inside it glowing near-white, dashed chords and the three
+     meeting points, as on the cover. */
+  .venn-core-soft {
+    fill: rgba(212, 237, 255, 0.26);
+  }
+
+  .venn-core-fill {
+    fill: #D4EDFF;
+  }
+
+  .venn-chord {
+    stroke: #FFFFFF;
+    stroke-opacity: 0.6;
+    stroke-width: 2;
+    stroke-dasharray: 8 9;
+  }
+
+  .venn-core circle {
+    fill: #FFFFFF;
+  }
+
+  .venn-label {
+    font-family: var(--font-sans);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+  }
+
+  /* On a phone the diagram is about a third of its drawn size, so the
+     labels are set larger in its own units (about 10.5px on screen) and
+     tracked a little less to stay inside the diagram's frame. */
+  @media (max-width: 639.98px) {
+    .venn-label {
+      font-size: 34px;
+      letter-spacing: 0.16em;
     }
   }
 
-  /* From 1280px the headline ends before the strands begin: now it is a
-     column of its own and can be brighter. */
-  @media (min-width: 1280px) {
-    .hero-helix {
-      opacity: 0.6;
-    }
+  .venn-label-i { fill: #7EDFFF; }
+  .venn-label-a { fill: #FFFFFF; }
+  .venn-label-g { fill: #9CC4FF; }
+
+  /* A gentle draw-in on load: the rings trace themselves, then the shared
+     space lights. Gated on js-on like the reveals, so without script, and
+     if the boot gives up, the diagram is simply there. */
+  .js-on .venn-ring {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: helix-draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  }
+
+  .js-on .venn-ring-a { animation-delay: 0.3s; }
+  .js-on .venn-ring-g { animation-delay: 0.45s; }
+
+  .js-on .venn-core,
+  .js-on .venn-core-soft {
+    opacity: 0;
+    animation: venn-light 0.9s ease 1.25s forwards;
   }
 
   /* The rows are grid items, and a grid item with auto inline margins
@@ -1695,9 +1728,11 @@
   }
 
   /* The bar now floats over this row, so it clears the bar explicitly. */
+  /* Above the middle row, so the Venn's glow, which reaches up behind the
+     stamp on a phone, never paints over it. */
   .hero-top {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     padding-top: calc(var(--header-h) + clamp(1.25rem, 4vh, 2.75rem));
   }
 
@@ -1719,7 +1754,7 @@
     display: flex;
     align-items: center;
     gap: 0.625rem;
-    color: #8FD6F7;
+    color: #8FCCFA;
   }
 
   .hero-stamp-a::before {
@@ -1747,14 +1782,47 @@
     position: relative;
     z-index: 1;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    justify-content: center;
     padding-block: clamp(1.5rem, 4vh, 3rem);
   }
 
-  /* Wide enough that the longest headline line never wraps: at the 108px
-     cap "Industry, academia" measures about 940px. */
+  /* Wide enough that the longest headline line never wraps on one column:
+     at the 108px cap "Industry, academia" measures about 940px. */
   .hero-body {
     max-width: 62rem;
+  }
+
+  /* Desktop: the cover turned landscape. Text on the left on the shared
+     edge with the logo, the Venn large on the right inside its glow. The
+     headline steps down to fit its half ("Industry, academia" is about
+     8.2em, so 4.6vw, capped at 72px, keeps it inside the column) and, now
+     under 90px, takes the -0.03em display tracking. */
+  @media (min-width: 1024px) {
+    .hero-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      column-gap: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .hero-venn {
+      grid-column: 2;
+      grid-row: 1;
+      width: 100%;
+      max-width: 42rem;
+      margin: 0 0 0 auto;
+    }
+
+    .hero-body {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .hero-title {
+      font-size: clamp(3.25rem, 4.6vw, 4.5rem);
+      letter-spacing: -0.03em;
+    }
   }
 
   .hero-title {
@@ -1763,7 +1831,7 @@
   }
 
   .hero-title-accent {
-    color: #8FD6F7;
+    color: var(--color-accent);
   }
 
   .hero-lede {
@@ -1772,7 +1840,7 @@
     font-size: 1.0625rem;
     line-height: 1.62;
     letter-spacing: 0;
-    color: #C6D4E2;
+    color: #D3DDF2;
   }
 
   .hero-lede b {
@@ -1794,6 +1862,44 @@
     }
   }
 
+  /* The cover's four track chips: outlined navy pills under a hairline. */
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin: clamp(1.5rem, 2.6vw, 2.25rem) 0 0;
+    padding: clamp(1.25rem, 2.2vw, 1.75rem) 0 0;
+    list-style: none;
+    border-top: 1px solid rgba(111, 155, 230, 0.32);
+  }
+
+  .hero-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border: 1px solid #1F4C9A;
+    border-radius: 999px;
+    background: #0A2257;
+    color: #B3D6F3;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+  }
+
+  .hero-chip:hover,
+  .hero-chip:focus-visible {
+    border-color: #6FC7FF;
+    background: #0E2C6E;
+    color: #FFFFFF;
+  }
+
+  .hero-chip:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
   /* Hero floor: a hairline rail carrying the two in-page jumps as 11px
      typographic furniture, deliberately not a second pair of buttons. */
   .hero-rail {
@@ -1813,36 +1919,60 @@
     background: linear-gradient(to right, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.07) 72%, transparent);
   }
 
+  /* The rail holds the scroll circle, the cover's own bottom line
+     ("DECEMBER 2026 · INDUSTRY-ACADEMIA-GOVERNMENT ROUNDTABLE") and the two
+     in-page jumps. Laid out as a grid on purpose at each width, so nothing
+     is ever left alone on a row by accident:
+       phone      the line on top, then the circle beside the two jumps
+                  stacked on a shared left edge;
+       tablet     the line on top, then the circle and both jumps;
+       desktop    one row: circle, line, and the jumps at the right. */
   .hero-rail-inner {
     position: relative;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "note note"
+      "scroll j1"
+      "scroll j2";
     align-items: center;
-    gap: 1rem 2rem;
+    gap: 0.625rem 1rem;
     padding-block: 1.125rem;
   }
 
-  /* Below 640px the scroll circle and both jumps (about 36 + 238 + 197px)
-     cannot share one line, and flex-wrap left "IAG ROUNDTABLE 2025" alone
-     on a second row by accident. So stack them on purpose: the circle on
-     the left spanning both rows, the two jumps one above the other beside
-     it, on a shared left edge. */
-  @media (max-width: 639.98px) {
+  .hero-rail-inner > .hero-scroll { grid-area: scroll; margin-right: 0; }
+  .hero-rail-inner > .hero-rail-note { grid-area: note; }
+  .hero-rail-inner > :nth-child(3) { grid-area: j1; justify-self: start; }
+  .hero-rail-inner > :nth-child(4) { grid-area: j2; justify-self: start; }
+
+  @media (min-width: 640px) {
     .hero-rail-inner {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      align-items: center;
-      gap: 0.625rem 1rem;
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      grid-template-areas:
+        "note note note note"
+        "scroll . j1 j2";
+      column-gap: 2rem;
     }
+  }
 
-    .hero-rail-inner .hero-scroll {
-      grid-row: span 2;
-      margin-right: 0;
+  @media (min-width: 1100px) {
+    .hero-rail-inner {
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      grid-template-areas: "scroll note j1 j2";
     }
+  }
 
-    .hero-rail-inner .rail-link {
-      justify-self: start;
-    }
+  .hero-rail-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8BBDE7;
   }
 
   .hero-scroll {
@@ -1860,8 +1990,8 @@
 
   .hero-scroll:hover,
   .hero-scroll:focus-visible {
-    border-color: #8FD6F7;
-    background: rgba(143, 214, 247, 0.12);
+    border-color: var(--color-accent);
+    background: rgba(111, 199, 255, 0.14);
   }
 
   .hero-scroll svg {
@@ -1869,6 +1999,11 @@
     height: 1rem;
     animation: hero-nudge 2.4s ease-in-out infinite;
   }
+}
+
+@keyframes venn-light {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes hero-nudge {
@@ -1892,19 +2027,38 @@
     transition: none;
   }
 
-  /* Asked for less motion: the strands are simply already drawn. */
-  .js-on .helix-strand {
+  /* Asked for less motion: the strands are simply already drawn, and
+     the Venn simply appears. */
+  .js-on .helix-strand,
+  .js-on .venn-ring {
     stroke-dasharray: none;
     stroke-dashoffset: 0;
     animation: none;
   }
+
+  .js-on .venn-core,
+  .js-on .venn-core-soft {
+    opacity: 1;
+    animation: none;
+  }
+
+  .hero-chip {
+    transition: none;
+  }
 }
 
-/* Printing must not catch the strands mid-draw. */
+/* Printing must not catch the strands or the Venn mid-draw. */
 @media print {
-  .js-on .helix-strand {
+  .js-on .helix-strand,
+  .js-on .venn-ring {
     stroke-dasharray: none;
     stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .js-on .venn-core,
+  .js-on .venn-core-soft {
+    opacity: 1;
     animation: none;
   }
 }

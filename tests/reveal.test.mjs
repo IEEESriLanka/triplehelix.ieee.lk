@@ -530,3 +530,32 @@ test('every bar rule keyed to the homepage hero also covers a track page dark ba
   const js = await readFile('js/site.js', 'utf8');
   assert.match(js, /querySelector\('\.chapter-hero, #track-details'\)/, 'site.js floats the bar over either band');
 });
+
+test('the hero is the new report cover: the Venn, the four track chips and the cover rail line', async () => {
+  const html = await readFile('index.html', 'utf8');
+  const hero = /<section id="home"[\s\S]*?<\/section>/.exec(html)?.[0];
+  assert.ok(hero, 'the hero exists');
+  assert.doesNotMatch(hero, /hero-photo|hero-helix|<img\b/, 'no photograph and no helix in the hero');
+  for (const label of ['INDUSTRY', 'ACADEMIA', 'GOVERNMENT']) assert.match(hero, new RegExp(`>${label}</text>`));
+  assert.equal((hero.match(/class="venn-ring /g) || []).length, 3, 'three circles');
+  const chips = [...hero.matchAll(/<a class="hero-chip" href="([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(chips, [
+    ['biomed.html', 'Biomedical Engineering'],
+    ['computing.html', 'Computing'],
+    ['power-energy.html', 'Power &amp; Energy'],
+    ['electronics.html', 'Electronics'],
+  ]);
+  assert.match(hero, /<span>December 2026<\/span><span>Industry-Academia-Government Roundtable<\/span>/);
+  assert.match(hero, /One table\./, 'the headline is kept');
+  assert.doesNotMatch(html, /1\.9 MB/, 'the new report is 3.8 MB');
+  assert.match(html, /\(PDF, 3\.8 MB\)/);
+});
+
+test('the Venn draws in only behind js-on, and appears at once under reduced motion and in print', async () => {
+  const css = await readFile('css/app.css', 'utf8');
+  assert.ok(rules(css).some((r) => r.selectors.includes('.js-on .venn-ring') && /animation/.test(r.body)));
+  for (const media of [/prefers-reduced-motion:\s*reduce/, /(^|[\s,(])print([\s,)]|$)/]) {
+    const ok = mediaBlocks(css, media).some((b) => rules(b).some((r) => r.selectors.includes('.js-on .venn-ring') && /animation\s*:\s*none/.test(r.body)));
+    assert.ok(ok, `venn rings at rest under ${media}`);
+  }
+});
