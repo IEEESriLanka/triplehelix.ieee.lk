@@ -2,43 +2,59 @@
   DOCUMENTATION, NOT A SERVED PAGE. Reference for the shared chrome that every
   page copies verbatim. Nothing links to this file and tests/ never build it.
 
-  Each page needs, in this order:
-    1. The <head> boilerplate (section A): theme boot script FIRST so the
-       data-theme attribute is set before first paint, then fonts, then
-       css/app.css, then js/site.js.
-    2. A skip link and the header (section B) as the first things in <body>.
+  A page is assembled in this order:
+    1. Section A: the whole <head> skeleton (doctype to stylesheet). The
+       per-page tags (title, description, canonical, og:*, twitter:*, JSON-LD,
+       theme-color, icons, manifest) stay exactly as the page already has them
+       and go where marked PER-PAGE HEAD TAGS.
+    2. Section B: skip link and header, first things in <body>.
     3. <main id="main"> wrapping the page content.
-    4. The footer (section C) after </main>.
+    4. Section C: footer after </main>.
+    5. Section D: the photo lightbox and feedback button, after the footer,
+       only on pages that have gallery photos / the feedback button.
 
-  Rules the chrome relies on:
+  How the pieces work (do not break these):
     - Reveal: put class="reveal" on any block that should fade up. The hidden
-      state exists ONLY under .js-on, which js/site.js adds to <html> as its
-      first statement. Without JS everything stays visible. Never write CSS
-      that hides bare .reveal.
-    - Theme: data-theme on <html>, exactly "light" or "night". The toggle is
-      the button with data-theme-toggle; js/site.js wires it and keeps
-      aria-pressed in sync (true while night is showing).
-    - Mobile menu: #mobile-menu-button and #mobile-menu are looked up by id.
-      Without JS the menu is simply visible.
+      state exists ONLY under .js-on. REVEAL_BOOT (inlined in <head>, section
+      A) adds js-on before first paint and removes it again after 2.5s unless
+      js/site.js has initialised and cleared window.__revealTimer. So with no
+      script, a failed script or a slow script every .reveal block ends up
+      visible. Print and reduced motion also force the visible state. Never
+      write CSS that hides bare .reveal.
+    - js/site.js also adds js-ready to <html> once initialised. The theme
+      toggle and the menu button are hidden until then (they need script).
+    - Theme: data-theme on <html>, exactly "light" or "night", set by
+      THEME_BOOT before paint. The toggle is the button with
+      data-theme-toggle; js/site.js wires it and keeps aria-pressed true while
+      night is showing.
+    - THEME_BOOT and REVEAL_BOOT are exported from js/theme.js. The one
+      script block below must stay identical to them (tests/reveal.test.mjs
+      checks it).
+    - Mobile menu: #mobile-menu-button and #mobile-menu are found by id.
+      Without script the menu is simply visible. Any link click closes it.
     - Fonts: Outfit 500 and 600 only (display, never running text), Inter for
       body. Never weight 800. Never @import fonts in CSS.
     - Navigation links use index.html#section so they work from every page.
-      On index.html itself a bare #section also works.
-    - Mark the current page link with aria-current="page" (accent colour).
-    - Tailwind scans ../*.html and ../js only. Chrome styling lives in
-      src/app.css as component classes (.site-header, .brand, .nav-link, ...),
-      so it never depends on utilities appearing in a page.
+      Mark the current page's link with aria-current="page".
+    - Tailwind scans ../*.html and ../js only (not docs/). The chrome is
+      styled by component classes in src/app.css (.site-header, .brand,
+      .nav-link, ...). Section D uses Tailwind utilities, so copy it into the
+      page itself so the build sees those classes.
     - After any change to src/app.css run: npm run build  (css/app.css is a
       committed artefact; npm run check fails when it is stale).
     - Icons are inline SVG (stroke currentColor). Lucide is removed.
 -->
 
-<!-- ============================ A. HEAD BOILERPLATE ============================ -->
-<!-- Put inside <head>, after meta charset/viewport, before the stylesheet.
-     ONE script block holds both THEME_BOOT (sets data-theme) and REVEAL_BOOT (sets js-on
-     before paint, then removes it after 2.5s unless js/site.js clears window.__revealTimer,
-     so a missing site.js can never leave .reveal content hidden). Both strings are exported
-     from js/theme.js; keep this block identical to them. -->
+<!-- ============================ A. HEAD SKELETON ============================ -->
+<!doctype html>
+<html lang="en" data-theme="light" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ONE script block: THEME_BOOT sets data-theme, REVEAL_BOOT sets js-on
+         before paint then removes it after 2.5s unless js/site.js clears
+         window.__revealTimer. Keep it first so nothing paints before it. -->
 <script>
 (function () {
   var t = null;
@@ -60,20 +76,26 @@
   var root = document.documentElement;
   root.classList.add('js-on');
   window.__revealTimer = setTimeout(function () {
+    window.__revealGaveUp = true;
     root.classList.remove('js-on');
   }, 2500);
 })();
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css">
-<script type="module" src="js/site.js"></script>
+    <!-- PER-PAGE HEAD TAGS: keep the page's existing <title>, meta description,
+         robots, canonical, theme-color, icons, manifest, og:*, twitter:* and
+         JSON-LD blocks here, unchanged. -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+    <script type="module" src="js/site.js"></script>
+</head>
+<body>
 
 
 <!-- ================================ B. HEADER ================================ -->
-<!-- First thing inside <body>. -->
 <a href="#main" class="skip-link">Skip to content</a>
 
 <header class="site-header">
@@ -112,7 +134,7 @@
             <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-pill desktop-only">Feedback</a>
             <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-pill btn-pill-solid desktop-only">Final Report</a>
 
-            <!-- Hidden until JS runs (needs script). aria-pressed is true while night is showing. -->
+            <!-- Hidden until js-ready (needs script). aria-pressed is true while night is showing. -->
             <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Night theme">
                 <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
                 <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -149,11 +171,13 @@
     </div>
 </header>
 
-<!-- Page content goes in <main id="main"> ... </main> -->
+<main id="main">
+    <!-- page content -->
+</main>
 
 
 <!-- ================================ C. FOOTER ================================ -->
-<!-- After </main>. The text is the site's existing footer copy, unchanged. -->
+<!-- The text is the site's existing footer copy, unchanged. -->
 <footer class="site-footer">
     <div class="site-footer-inner">
         <div>
@@ -163,3 +187,33 @@
         <p>Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer">IEEE Sri Lanka Section</a></p>
     </div>
 </footer>
+
+
+<!-- ===================== D. LIGHTBOX AND FEEDBACK BUTTON ===================== -->
+<!-- js/site.js looks these up by id and toggles the Tailwind classes "hidden"
+     and "flex" on them, so keep those two classes and keep the ids. Copy into
+     the page itself so Tailwind sees the utility classes. -->
+
+<!-- Photo lightbox (opened by clicking any img[data-lightbox]) -->
+<div id="lightbox" class="hidden fixed inset-0 z-[60] bg-black/90 items-center justify-center p-4 flex-col" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" class="absolute top-4 right-4 p-2 text-white/80 hover:text-white" aria-label="Close photo viewer">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <img src="" alt="" class="max-w-full max-h-[85vh] object-contain rounded-lg">
+    <p data-lightbox-caption class="text-white/70 text-sm mt-4 text-center"></p>
+</div>
+
+<!-- Floating feedback button (index.html only: shown after scrolling past #home,
+     hidden while #report is on screen, dismissible for the session) -->
+<div id="feedback-fab" class="hidden fixed bottom-5 right-5 z-40 items-center gap-1 rounded-full bg-raised text-ink border border-accent pl-1">
+    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer"
+       class="inline-flex items-center gap-2 pl-4 pr-2 py-3 text-accent font-semibold text-sm hover:text-ink transition">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Give Feedback
+    </a>
+    <button type="button" data-fab-close class="p-2 mr-1 rounded-full text-ink-muted hover:text-ink" aria-label="Hide feedback button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+</div>
+
+</body>
+</html>

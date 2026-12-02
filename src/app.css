@@ -99,10 +99,12 @@
 }
 
 /* ------------------------------------------------------------------
-   Reveal contract. Hidden state is opt-in from script: js/site.js adds
-   js-on to <html> as its first statement, so a blocked, failed or slow
-   script leaves every .reveal element fully visible. Never style bare
-   .reveal as hidden.
+   Reveal contract. Hidden state is opt-in from script and self-expiring.
+   REVEAL_BOOT (js/theme.js, inlined in every <head>) adds js-on to <html>
+   before first paint and removes it again after 2.5s unless js/site.js has
+   initialised and cleared the timer. So a blocked, failed or slow script
+   leaves every .reveal element fully visible. Never style bare .reveal as
+   hidden. Print and reduced motion also force the visible state.
    ------------------------------------------------------------------ */
 .js-on .reveal {
   opacity: 0;
@@ -116,6 +118,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .js-on .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Printing or saving as PDF without scrolling must never drop sections. */
+@media print {
   .js-on .reveal {
     opacity: 1;
     transform: none;
@@ -366,17 +377,17 @@
     height: 1.125rem;
   }
 
-  /* Both controls need script, so they only appear once js-on is set. */
+  /* Both controls need script, so they only appear once site.js has initialised (js-ready). */
   .theme-toggle,
   .menu-btn {
     display: none;
   }
 
-  .js-on .theme-toggle {
+  .js-ready .theme-toggle {
     display: inline-flex;
   }
 
-  .js-on .menu-btn {
+  .js-ready .menu-btn {
     display: inline-flex;
   }
 
@@ -393,13 +404,13 @@
   }
 
   /* Mobile menu: visible by default so no link is lost without script;
-     with script it collapses until the button opens it. */
+     with script (js-ready) it collapses until the button opens it. */
   .mobile-menu {
     border-top: 1px solid var(--color-rule);
     background: var(--color-paper);
   }
 
-  .js-on .mobile-menu:not(.is-open) {
+  .js-ready .mobile-menu:not(.is-open) {
     display: none;
   }
 
@@ -444,10 +455,10 @@
       display: inline-flex;
     }
 
-    .js-on .menu-btn,
+    .js-ready .menu-btn,
     .menu-btn,
     .mobile-menu,
-    .js-on .mobile-menu.is-open {
+    .js-ready .mobile-menu.is-open {
       display: none;
     }
   }

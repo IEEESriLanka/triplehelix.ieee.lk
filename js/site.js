@@ -1,12 +1,11 @@
-document.documentElement.classList.add('js-on');
-// ^ Must stay the first statement. Reveal styling in css/app.css only hides
-//   content under `.js-on`, so a page whose script never runs stays fully visible.
+if (!window.__revealGaveUp) document.documentElement.classList.add('js-on');
+// ^ Must stay the first statement. Normally REVEAL_BOOT (inlined in <head>) has
+//   set js-on already and this is a no-op. It matters for a page without the
+//   inline boot. If the boot's 2.5s timer already fired (slow connection) the
+//   visitor is looking at fully visible content, so do not hide it again.
 import { setTheme } from './theme.js';
 
 function init() {
-    // The inline REVEAL_BOOT in <head> removes js-on after a short timer so a
-    // missing script cannot leave reveal content hidden. We are here, so stand it down.
-    if (window.__revealTimer !== undefined) clearTimeout(window.__revealTimer);
     const doc = document;
     const prefersReducedMotion = () => {
         try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
@@ -32,6 +31,11 @@ function init() {
             reveals.forEach((r) => io.observe(r));
         }
     }
+    // Reveals are wired, so stand down REVEAL_BOOT's timer (it would remove
+    // js-on). Done only now so a throw above cannot strand hidden content.
+    if (window.__revealTimer !== undefined) clearTimeout(window.__revealTimer);
+    // Controls that need script (theme toggle, menu button) key off this class.
+    doc.documentElement.classList.add('js-ready');
 
     // =======================================================
     // 2. THEME TOGGLE ([data-theme-toggle])
@@ -146,8 +150,9 @@ function init() {
         };
         setOpen(false);
         btn.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
-        // close the menu after picking an in-page link
-        menu.querySelectorAll('a[href^="#"]').forEach((a) =>
+        // close the menu after picking any link (in-page jumps are index.html#x
+        // on index, so match every link, not just bare # hrefs)
+        menu.querySelectorAll('a').forEach((a) =>
             a.addEventListener('click', () => setOpen(false))
         );
     }
