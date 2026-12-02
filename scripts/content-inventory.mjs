@@ -22,9 +22,27 @@ const normalise = (s) => decode(s).replace(/\s+/g, ' ').trim();
 
 // A tag: '<' + name, then attributes whose quoted values may contain '>'.
 const TAG = /<[a-zA-Z!\/?][^>"']*(?:(?:"[^"]*"|'[^']*')[^>"']*)*>/g;
-export const KINDS = ['text', 'hrefs', 'srcs', 'alts', 'title', 'metas', 'links', 'jsonld'];
+export const KINDS = ['text', 'hrefs', 'srcs', 'alts', 'title', 'metas', 'links', 'jsonld', 'attrs', 'styleurls'];
 const ANY_ATTR = /\s([a-zA-Z:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/g;
 const ATTR = /\s(href|src|alt)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi;
+
+const EXTRA_ATTR = /^(?:data-youtube[\w-]*|aria-label|srcset|title|value|placeholder)$/;
+const CSS_URL = /url\(\s*(?:"([^"]*)"|'([^']*)'|([^)\s"']*))\s*\)/gi;
+
+function collectExtras(tag, out) {
+  for (const m of tag.matchAll(ANY_ATTR)) {
+    const name = m[1].toLowerCase();
+    const value = decode(m[2] ?? m[3] ?? m[4] ?? '').replace(/\s+/g, ' ').trim();
+    if (!value) continue;
+    if (EXTRA_ATTR.test(name)) out.attrs.push(`${name}|${value}`);
+    else if (name === 'style') {
+      for (const u of value.matchAll(CSS_URL)) {
+        const ref = decode(u[1] ?? u[2] ?? u[3] ?? '').trim();
+        if (ref) out.styleurls.push(ref);
+      }
+    }
+  }
+}
 
 const canonical = (v) =>
   Array.isArray(v)
@@ -40,7 +58,7 @@ export function extractInventory(html) {
     .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, '');
 
   const jsonldBlocks = [...uncommented.matchAll(/<script\b[^>]*\btype\s*=\s*["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script\s*>/gi)];
-  const out = { text: [], hrefs: [], srcs: [], alts: [], title: [], metas: [], links: [], jsonld: [] };
+  const out = { text: [], hrefs: [], srcs: [], alts: [], title: [], metas: [], links: [], jsonld: [], attrs: [], styleurls: [] };
   const bucket = { href: out.hrefs, src: out.srcs, alt: out.alts };
 
   const attrsOf = (tag) => {
@@ -50,6 +68,7 @@ export function extractInventory(html) {
   };
 
   for (const tag of cleaned.match(TAG) ?? []) {
+    collectExtras(tag, out);
     const name = /^<([a-zA-Z]+)/.exec(tag)?.[1].toLowerCase();
     if (name === 'meta') {
       const a = attrsOf(tag);

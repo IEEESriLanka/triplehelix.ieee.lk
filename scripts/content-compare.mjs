@@ -7,17 +7,24 @@ const count = (list) => {
 };
 
 // Baseline entries missing from `current`, split into unwaived losses and waived ones.
-// Each waiver covers one lost entry (page, kind and value must all match).
+// Each waiver is consumed as it is used: it covers `count` (default 1) lost entries
+// whose page, kind and value all match, so extra lost duplicates still fail.
 export function comparePage(page, baseline, current, waivers) {
   const lost = [];
   const waived = [];
+  const remaining = waivers.map((w) => w.count ?? 1);
   for (const kind of KINDS) {
     const have = count(current[kind]);
     for (const [value, n] of count(baseline[kind])) {
       const missing = n - (have.get(value) ?? 0);
       for (let i = 0; i < missing; i++) {
-        const w = waivers.find((x) => x.page === page && x.kind === kind && x.value === value);
-        (w ? waived : lost).push({ kind, value, reason: w?.reason });
+        const wi = waivers.findIndex((x, j) => remaining[j] > 0 && x.page === page && x.kind === kind && x.value === value);
+        if (wi === -1) {
+          lost.push({ kind, value });
+        } else {
+          remaining[wi]--;
+          waived.push({ kind, value, reason: waivers[wi].reason });
+        }
       }
     }
   }

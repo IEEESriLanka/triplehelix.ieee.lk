@@ -38,3 +38,12 @@ test('CLI treats an empty waivers file as no waivers, not an error', () => {
 test('CLI treats a zero-byte waivers file as no waivers', () => {
   assert.equal(run(sandbox('')).status, 1);
 });
+
+test('CLI names the page when the baseline lacks it, instead of a bare TypeError', () => {
+  const dir = sandbox();
+  writeFileSync(join(dir, 'docs/content-baseline.json'), JSON.stringify({ pages: {} }));
+  const r = run(dir);
+  assert.equal(r.status, 1);
+  assert.match(r.stdout + r.stderr, /baseline has no entry for index\.html/);
+  assert.doesNotMatch(r.stderr, /TypeError/);
+});

@@ -89,3 +89,25 @@ test('jsonld: a malformed block is captured as normalised raw text, without thro
   assert.deepEqual(inv.jsonld, ['{ "a": 1, oops }']);
   assert.equal(comparePage('p', inv, extractInventory(''), []).lost.length, 1);
 });
+
+test('attrs: data-youtube, aria-label, srcset, title, value, placeholder are inventoried', () => {
+  const inv = extractInventory(
+    '<button data-youtube="abc123" data-youtube-title="Pod" aria-label="Play video" title="Tip">x</button>' +
+    '<img srcset="a.jpg 1x, b.jpg 2x" src="a.jpg"><input value="Go" placeholder="Your name">'
+  );
+  assert.deepEqual(inv.attrs.sort(), [
+    'aria-label|Play video', 'data-youtube-title|Pod', 'data-youtube|abc123',
+    'placeholder|Your name', 'srcset|a.jpg 1x, b.jpg 2x', 'title|Tip', 'value|Go',
+  ].sort());
+});
+
+test('attrs: dropping data-youtube while keeping the link is a loss', () => {
+  const a = extractInventory('<a href="https://youtu.be/x" data-youtube="x">P</a>');
+  const b = extractInventory('<a href="https://youtu.be/x">P</a>');
+  assert.deepEqual(comparePage('p', a, b, []).lost.map((l) => l.kind), ['attrs']);
+});
+
+test('styleurls: url() references inside style attributes are inventoried', () => {
+  const inv = extractInventory(`<div style="background-image: url('res/a.jpg'); x: url(&quot;b.png&quot;)"></div>`);
+  assert.deepEqual(inv.styleurls, ['res/a.jpg', 'b.png']);
+});

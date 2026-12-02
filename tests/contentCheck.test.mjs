@@ -47,3 +47,20 @@ test('baselines predating a kind do not crash', () => {
   const r = comparePage('index.html', { text: ['A'] }, { ...base, text: ['A'] }, []);
   assert.deepEqual(r.lost, []);
 });
+
+test('one waiver covers one duplicate; the other lost copies still fail', () => {
+  const b = { ...base, text: ['A', 'A', 'A'] };
+  const r = comparePage('index.html', b, { ...b, text: [] }, [{ page: 'index.html', kind: 'text', value: 'A', reason: 'r' }]);
+  assert.equal(r.waived.length, 1);
+  assert.equal(r.lost.length, 2);
+});
+
+test('a waiver with count N covers N duplicates, and two waivers cover two', () => {
+  const b = { ...base, text: ['A', 'A', 'A'] };
+  const gone = { ...b, text: [] };
+  const w = { page: 'index.html', kind: 'text', value: 'A', reason: 'r' };
+  const counted = comparePage('index.html', b, gone, [{ ...w, count: 2 }]);
+  assert.deepEqual([counted.waived.length, counted.lost.length], [2, 1]);
+  const twice = comparePage('index.html', b, gone, [w, w]);
+  assert.deepEqual([twice.waived.length, twice.lost.length], [2, 1]);
+});

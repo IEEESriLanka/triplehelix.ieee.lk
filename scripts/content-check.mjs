@@ -17,6 +17,11 @@ for (const page of PAGES) {
     failed = true;
     continue;
   }
+  if (!baseline[page]) {
+    console.log(`FAIL ${page}: baseline has no entry for ${page} (regenerate with content-inventory.mjs --from-git)`);
+    failed = true;
+    continue;
+  }
   const { lost, waived } = comparePage(page, baseline[page], current, waivers);
   const total = KINDS.reduce((s, k) => s + (baseline[page][k]?.length ?? 0), 0);
   console.log(`${lost.length ? 'FAIL' : 'ok  '} ${page}: ${lost.length} lost, ${waived.length} waived, ${total} baseline entries`);

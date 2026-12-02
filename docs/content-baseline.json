@@ -456,6 +456,21 @@
       ],
       "jsonld": [
         "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@id\":\"https://triplehelix.ieee.lk/#website\",\"@type\":\"WebSite\",\"alternateName\":[\"Triple Helix Sri Lanka 2026\",\"IEEE Sri Lanka Industry-Academia-Government Roundtable\"],\"inLanguage\":\"en\",\"name\":\"Triple Helix Sri Lanka\",\"publisher\":{\"@id\":\"https://triplehelix.ieee.lk/#organization\"},\"url\":\"https://triplehelix.ieee.lk/\"},{\"@id\":\"https://triplehelix.ieee.lk/#organization\",\"@type\":\"Organization\",\"logo\":{\"@type\":\"ImageObject\",\"height\":600,\"url\":\"https://triplehelix.ieee.lk/res/images/logo/ieee-sl-logo-square.png\",\"width\":600},\"name\":\"IEEE Sri Lanka Section\",\"url\":\"https://ieee.lk\"},{\"@type\":\"Report\",\"about\":\"Industry–Academia–Government collaboration in Sri Lanka\",\"encodingFormat\":\"application/pdf\",\"inLanguage\":\"en\",\"name\":\"Final Report: IEEE Triple Helix Sri Lanka 2026\",\"publisher\":{\"@id\":\"https://triplehelix.ieee.lk/#organization\"},\"url\":\"https://triplehelix.ieee.lk/report/triple-helix-sri-lanka-2026-final-report.pdf\"}]}"
+      ],
+      "attrs": [
+        "data-youtube|hnaqacdmXo4",
+        "data-youtube-title|Triple Helix Sri Lanka Podcast",
+        "aria-label|Play video: Triple Helix Sri Lanka Podcast",
+        "aria-label|Previous photos",
+        "aria-label|Next photos",
+        "aria-label|Previous photos",
+        "aria-label|Next photos",
+        "aria-label|Hide feedback button",
+        "aria-label|Photo viewer",
+        "aria-label|Close photo viewer"
+      ],
+      "styleurls": [
+        "res/images/2025/rt25-02.jpg"
       ]
     },
     "computing.html": {
@@ -691,7 +706,9 @@
         "stylesheet|https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
         "stylesheet|css/style.css"
       ],
-      "jsonld": []
+      "jsonld": [],
+      "attrs": [],
+      "styleurls": []
     },
     "electronics.html": {
       "text": [
@@ -881,7 +898,9 @@
         "stylesheet|https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
         "stylesheet|css/style.css"
       ],
-      "jsonld": []
+      "jsonld": [],
+      "attrs": [],
+      "styleurls": []
     },
     "power-energy.html": {
       "text": [
@@ -1061,7 +1080,9 @@
         "stylesheet|https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
         "stylesheet|css/style.css"
       ],
-      "jsonld": []
+      "jsonld": [],
+      "attrs": [],
+      "styleurls": []
     },
     "telecommunications.html": {
       "text": [
@@ -1230,7 +1251,9 @@
         "stylesheet|https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
         "stylesheet|css/style.css"
       ],
-      "jsonld": []
+      "jsonld": [],
+      "attrs": [],
+      "styleurls": []
     },
     "biomed.html": {
       "text": [
@@ -1339,7 +1362,9 @@
         "stylesheet|https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
         "stylesheet|css/style.css"
       ],
-      "jsonld": []
+      "jsonld": [],
+      "attrs": [],
+      "styleurls": []
     }
   }
 }
