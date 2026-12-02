@@ -34,11 +34,30 @@ function init() {
     // Reveals are wired, so stand down REVEAL_BOOT's timer (it would remove
     // js-on). Done only now so a throw above cannot strand hidden content.
     if (window.__revealTimer !== undefined) clearTimeout(window.__revealTimer);
-    // Controls that need script (theme toggle, menu button) key off this class.
-    doc.documentElement.classList.add('js-ready');
 
     // =======================================================
-    // 2. THEME TOGGLE ([data-theme-toggle])
+    // 2. MOBILE MENU
+    // Without JS the menu is simply shown (css collapses it only under .js-ready), so links are
+    // never lost. With JS it opens and closes from #mobile-menu-button.
+    // =======================================================
+    const btn = doc.getElementById('mobile-menu-button');
+    const menu = doc.getElementById('mobile-menu');
+    if (btn && menu) {
+        const setOpen = (open) => {
+            menu.classList.toggle('is-open', open);
+            btn.setAttribute('aria-expanded', open);
+        };
+        setOpen(false);
+        btn.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+        // close the menu after picking any link (in-page jumps are index.html#x
+        // on index, so match every link, not just bare # hrefs)
+        menu.querySelectorAll('a').forEach((a) =>
+            a.addEventListener('click', () => setOpen(false))
+        );
+    }
+
+    // =======================================================
+    // 3. THEME TOGGLE ([data-theme-toggle])
     // aria-pressed is true while the night theme is showing.
     // =======================================================
     const current = () => (doc.documentElement.dataset.theme === 'night' ? 'night' : 'light');
@@ -50,8 +69,15 @@ function init() {
     }));
     syncToggles();
 
+    // js-ready is the LAST thing set after the navigation controls are wired.
+    // CSS shows the theme toggle and menu button, and collapses the mobile
+    // menu, only under .js-ready. If anything above throws, js-ready stays
+    // off and the menu simply stays visible, so no link is ever unreachable.
+    // Everything below this point is non-critical to navigation.
+    doc.documentElement.classList.add('js-ready');
+
     // =======================================================
-    // 3. CAROUSELS
+    // 4. CAROUSELS
     // Markup: [data-carousel] > [data-carousel-track] > slides,
     // with [data-carousel-prev] / [data-carousel-next] buttons.
     // Shows 1 / 2 / 3 slides depending on the slide widths set in CSS.
@@ -82,7 +108,7 @@ function init() {
     });
 
     // =======================================================
-    // 4. TABS (track-wise roundtable galleries)
+    // 5. TABS (track-wise roundtable galleries)
     // Markup: [data-tabs] > button[data-tab="x"] and [data-panel="x"]
     // =======================================================
     doc.querySelectorAll('[data-tabs]').forEach((group) => {
@@ -103,7 +129,7 @@ function init() {
     });
 
     // =======================================================
-    // 5. LIGHTBOX for gallery photos (img[data-lightbox])
+    // 6. LIGHTBOX for gallery photos (img[data-lightbox])
     // =======================================================
     const lightbox = doc.getElementById('lightbox');
     if (lightbox) {
@@ -134,27 +160,6 @@ function init() {
         doc.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) close();
         });
-    }
-
-    // =======================================================
-    // 6. MOBILE MENU
-    // Without JS the menu is simply shown (css keys off .js-on), so links are
-    // never lost. With JS it opens and closes from #mobile-menu-button.
-    // =======================================================
-    const btn = doc.getElementById('mobile-menu-button');
-    const menu = doc.getElementById('mobile-menu');
-    if (btn && menu) {
-        const setOpen = (open) => {
-            menu.classList.toggle('is-open', open);
-            btn.setAttribute('aria-expanded', open);
-        };
-        setOpen(false);
-        btn.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
-        // close the menu after picking any link (in-page jumps are index.html#x
-        // on index, so match every link, not just bare # hrefs)
-        menu.querySelectorAll('a').forEach((a) =>
-            a.addEventListener('click', () => setOpen(false))
-        );
     }
 
     // =======================================================

@@ -35,14 +35,15 @@ test('reveal styles are opt-in, so content is visible without JS', async () => {
 });
 
 test('site.js marks the document before any reveal styling applies', async () => {
+  // Behaviour is covered below (js-on appears with no boot; a late arrival after
+  // the boot gave up does not re-add it). This pins the exact guarded statement
+  // as the first one, so it cannot drift into something incidental.
   const js = await readFile('js/site.js', 'utf8');
-  assert.match(js, /classList\.add\('js-on'\)/);
   const first = js
-    .replace(/\/\*[\s\S]*?\*\//g, '')
     .split('\n')
     .map((l) => l.trim())
     .filter((l) => l && !l.startsWith('//') && !l.startsWith('import '))[0];
-  assert.match(first, /classList\.add\('js-on'\)/, 'js-on must be the first statement');
+  assert.equal(first, "if (!window.__revealGaveUp) document.documentElement.classList.add('js-on');");
 });
 
 // Bodies of every @media block whose condition matches `cond`, found by
@@ -123,7 +124,7 @@ function el(extra = {}) {
 }
 
 let n = 0;
-async function load({ reveals = [], io = true, reduced = false, themeBtn = null, theme = 'light', pre = null, ids = {}, ioThrows = false } = {}) {
+async function load({ reveals = [], io = true, reduced = false, themeBtn = null, theme = 'light', pre = null, ids = {}, ioThrows = false, carousels = [] } = {}) {
   const html = pre ? pre.html : el();
   html.dataset.theme = theme;
   const observed = [];
@@ -137,6 +138,7 @@ async function load({ reveals = [], io = true, reduced = false, themeBtn = null,
     querySelector: () => null,
     querySelectorAll: (sel) => {
       if (sel === '.reveal') return reveals;
+      if (sel === '[data-carousel]') return carousels;
       if (sel === '[data-theme-toggle]') return themeBtn ? [themeBtn] : [];
       return [];
     },
@@ -274,6 +276,38 @@ test('mobile menu closes on any link, including index.html#section links', async
   link.fire('click');
   assert.ok(!menu.classes.has('is-open'));
   assert.equal(btn.attrs['aria-expanded'], 'false');
+});
+
+function navFixture() {
+  const link = el();
+  const menu = el();
+  menu.querySelectorAll = (sel) => (sel === 'a' ? [link] : []);
+  const btn = el();
+  const toggle = el();
+  return { link, menu, btn, toggle, ids: { 'mobile-menu': menu, 'mobile-menu-button': btn } };
+}
+
+test('a failure in a later section (carousel) leaves navigation reachable', async () => {
+  const { menu, btn, toggle, ids } = navFixture();
+  const broken = el({ querySelector: () => { throw new Error('carousel boom'); } });
+  const pre = bootReveal();
+  await assert.rejects(load({ pre, ids, themeBtn: toggle, carousels: [broken] }));
+  const root = pre.html;
+  assert.ok(root.classes.has('js-ready'), 'controls were already wired when the failure hit');
+  // The menu button works and opens the menu: links are reachable.
+  btn.fire('click');
+  assert.ok(menu.classes.has('is-open'));
+  // The theme toggle was wired before the failure too.
+  toggle.fire('click');
+  assert.equal(root.dataset.theme, 'night');
+});
+
+test('a failure before the menu is wired never sets js-ready, so the menu stays visible', async () => {
+  const { menu, ids } = navFixture();
+  const pre = bootReveal();
+  await assert.rejects(load({ pre, ids, reveals: [el()], ioThrows: true }));
+  assert.ok(!pre.html.classes.has('js-ready'));
+  assert.ok(!menu.classes.has('is-open'), 'menu was never touched, CSS leaves it visible without js-ready');
 });
 
 test('the handover snippet inlines both boot strings verbatim, in one block', async () => {
