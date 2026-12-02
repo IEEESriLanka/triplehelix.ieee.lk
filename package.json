@@ -6,7 +6,8 @@
     "test": "node --test tests/",
     "content-check": "node scripts/content-check.mjs",
     "build": "node scripts/build-css.mjs",
-    "check": "node scripts/check-css.mjs"
+    "check": "node scripts/check-css.mjs",
+    "cover": "python scripts/make-report-cover.py"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4",
