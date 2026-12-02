@@ -91,12 +91,13 @@ function init() {
     // 3b. FLOATING HEADER
     // The bar's default styling IS the material (translucent + blur +
     // scroll-edge gradient), so a page without this script still has a
-    // readable bar. Only on a page that opens with the dark hero does the
-    // bar get to float transparent: .header-dynamic unlocks that, and
-    // .is-top is on while the hero is still passing under the bar.
+    // readable bar. Only on a page that opens with a dark band (the
+    // homepage hero, or a track page's #track-details) does the bar get to
+    // float transparent: .header-dynamic unlocks that, and .is-top is on
+    // while the band is still passing under the bar.
     // =======================================================
     const header = doc.querySelector('.site-header');
-    const heroSection = doc.querySelector('.chapter-hero');
+    const heroSection = doc.querySelector('.chapter-hero, #track-details');
     // CSS pulls the hero up under the bar (it needs :has()). Only if that
     // really happened is a transparent bar safe: otherwise the page ground,
     // not the photograph, would be behind it, and white ink would vanish.
@@ -170,23 +171,37 @@ function init() {
     // =======================================================
     const lightbox = doc.getElementById('lightbox');
     if (lightbox) {
-        const lbImg = lightbox.querySelector('img');
         const lbCaption = lightbox.querySelector('[data-lightbox-caption]');
 
-        // The viewer's <img> ships with no src at all. Closing removes the
-        // attribute again rather than setting src = '', which would put back
-        // the empty src that can make a browser request the page itself.
+        // The markup carries no <img>: a source-less image should not ship.
+        // The viewer image is created the first time a photo is opened, just
+        // before the caption. A page whose markup still carries one gets
+        // that one reused, so either version of the block works.
+        let lbImg = lightbox.querySelector('img');
+        const viewerImg = () => {
+            if (!lbImg) {
+                lbImg = doc.createElement('img');
+                lbImg.alt = '';
+                lbImg.className = 'max-w-full max-h-[85vh] object-contain rounded-lg';
+                lightbox.insertBefore(lbImg, lbCaption || null);
+            }
+            return lbImg;
+        };
+
+        // Closing removes src rather than setting src = '', which would put
+        // back the empty src that can make a browser request the page itself.
         const close = () => {
             lightbox.classList.add('hidden');
             lightbox.classList.remove('flex');
-            lbImg.removeAttribute('src');
+            if (lbImg) lbImg.removeAttribute('src');
             doc.body.style.overflow = '';
         };
 
         doc.querySelectorAll('img[data-lightbox]').forEach((img) => {
             img.addEventListener('click', () => {
-                lbImg.src = img.currentSrc || img.src;
-                lbImg.alt = img.alt;
+                const view = viewerImg();
+                view.src = img.currentSrc || img.src;
+                view.alt = img.alt;
                 lbCaption.textContent = img.alt;
                 lightbox.classList.remove('hidden');
                 lightbox.classList.add('flex');
