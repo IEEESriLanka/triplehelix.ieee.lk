@@ -170,23 +170,37 @@ function init() {
     // =======================================================
     const lightbox = doc.getElementById('lightbox');
     if (lightbox) {
-        const lbImg = lightbox.querySelector('img');
         const lbCaption = lightbox.querySelector('[data-lightbox-caption]');
 
-        // The viewer's <img> ships with no src at all. Closing removes the
-        // attribute again rather than setting src = '', which would put back
-        // the empty src that can make a browser request the page itself.
+        // The markup carries no <img>: a source-less image should not ship.
+        // The viewer image is created the first time a photo is opened, just
+        // before the caption. A page whose markup still carries one gets
+        // that one reused, so either version of the block works.
+        let lbImg = lightbox.querySelector('img');
+        const viewerImg = () => {
+            if (!lbImg) {
+                lbImg = doc.createElement('img');
+                lbImg.alt = '';
+                lbImg.className = 'max-w-full max-h-[85vh] object-contain rounded-lg';
+                lightbox.insertBefore(lbImg, lbCaption || null);
+            }
+            return lbImg;
+        };
+
+        // Closing removes src rather than setting src = '', which would put
+        // back the empty src that can make a browser request the page itself.
         const close = () => {
             lightbox.classList.add('hidden');
             lightbox.classList.remove('flex');
-            lbImg.removeAttribute('src');
+            if (lbImg) lbImg.removeAttribute('src');
             doc.body.style.overflow = '';
         };
 
         doc.querySelectorAll('img[data-lightbox]').forEach((img) => {
             img.addEventListener('click', () => {
-                lbImg.src = img.currentSrc || img.src;
-                lbImg.alt = img.alt;
+                const view = viewerImg();
+                view.src = img.currentSrc || img.src;
+                view.alt = img.alt;
                 lbCaption.textContent = img.alt;
                 lightbox.classList.remove('hidden');
                 lightbox.classList.add('flex');
