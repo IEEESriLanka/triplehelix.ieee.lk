@@ -22,6 +22,8 @@ const normalise = (s) => decode(s).replace(/\s+/g, ' ').trim();
 
 // A tag: '<' + name, then attributes whose quoted values may contain '>'.
 const TAG = /<[a-zA-Z!\/?][^>"']*(?:(?:"[^"]*"|'[^']*')[^>"']*)*>/g;
+export const KINDS = ['text', 'hrefs', 'srcs', 'alts', 'title', 'metas', 'links'];
+const ANY_ATTR = /\s([a-zA-Z:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/g;
 const ATTR = /\s(href|src|alt)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi;
 
 export function extractInventory(html) {
@@ -30,10 +32,25 @@ export function extractInventory(html) {
     .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '')
     .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, '');
 
-  const out = { text: [], hrefs: [], srcs: [], alts: [] };
+  const out = { text: [], hrefs: [], srcs: [], alts: [], title: [], metas: [], links: [] };
   const bucket = { href: out.hrefs, src: out.srcs, alt: out.alts };
 
+  const attrsOf = (tag) => {
+    const o = {};
+    for (const m of tag.matchAll(ANY_ATTR)) o[m[1].toLowerCase()] ??= decode(m[2] ?? m[3] ?? m[4] ?? '').trim();
+    return o;
+  };
+
   for (const tag of cleaned.match(TAG) ?? []) {
+    const name = /^<([a-zA-Z]+)/.exec(tag)?.[1].toLowerCase();
+    if (name === 'meta') {
+      const a = attrsOf(tag);
+      const key = a.name ?? a.property ?? a['http-equiv'] ?? (a.charset !== undefined ? 'charset' : undefined);
+      if (key) out.metas.push(`${key}|${a.charset ?? a.content ?? ''}`);
+    } else if (name === 'link') {
+      const a = attrsOf(tag);
+      if (a.rel && a.href) out.links.push(`${a.rel}|${a.href}`);
+    }
     for (const m of tag.matchAll(ATTR)) {
       const value = decode(m[2] ?? m[3] ?? m[4] ?? '').trim();
       if (value) bucket[m[1].toLowerCase()].push(value);
@@ -43,6 +60,10 @@ export function extractInventory(html) {
   for (const chunk of cleaned.replace(TAG, '\u0000').split('\u0000')) {
     const t = normalise(chunk);
     if (t) out.text.push(t);
+  }
+  for (const m of cleaned.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/gi)) {
+    const t = normalise(m[1]);
+    if (t) out.title.push(t);
   }
   return out;
 }
