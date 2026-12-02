@@ -221,6 +221,56 @@ function init() {
         window.addEventListener('resize', updateFab);
         updateFab();
     }
+
+    // =======================================================
+    // 9. PINNED STAGE MODULE ([data-pinned])
+    // The rail is pinned by CSS (position: sticky), not by script. This
+    // only tracks which panel is being read so the rail can mark it and
+    // the running counter can show it. The dimming of the other steps is
+    // opt-in through .pin-on, added last: without script, with no
+    // IntersectionObserver, or if this throws, every step stays at full
+    // opacity and every panel stays visible.
+    // =======================================================
+    doc.querySelectorAll('[data-pinned]').forEach((group) => {
+        const steps = Array.from(group.querySelectorAll('[data-pin-step]'));
+        const panels = Array.from(group.querySelectorAll('[data-pin-panel]'));
+        const counter = group.querySelector('[data-pin-counter]');
+        if (!steps.length || steps.length !== panels.length) return;
+        if (typeof IntersectionObserver === 'undefined') return;
+
+        let current = -1;
+        const mark = (i) => {
+            if (i === current) return;
+            current = i;
+            steps.forEach((step, n) => {
+                const on = n === i;
+                step.classList.toggle('is-current', on);
+                const link = step.querySelector('a');
+                if (!link) return;
+                if (on) link.setAttribute('aria-current', 'true');
+                else link.removeAttribute('aria-current');
+            });
+            if (counter) counter.textContent = String(i + 1).padStart(2, '0');
+        };
+
+        // The last panel whose top has passed the reading line wins, so the
+        // rail never flickers between two panels that are both on screen.
+        const pick = () => {
+            const line = window.innerHeight * 0.45;
+            let found = 0;
+            panels.forEach((panel, i) => {
+                if (panel.getBoundingClientRect().top <= line) found = i;
+            });
+            mark(found);
+        };
+
+        const io = new IntersectionObserver(pick, { threshold: [0, 0.5, 1], rootMargin: '-45% 0px -45% 0px' });
+        panels.forEach((panel) => io.observe(panel));
+        window.addEventListener('resize', pick);
+
+        pick();
+        group.classList.add('pin-on');
+    });
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

@@ -534,3 +534,915 @@
     transition: none;
   }
 }
+
+/* ==================================================================
+   EDITORIAL CHAPTER SYSTEM (index.html chapters 01-04)
+
+   Chapters alternate a light ground and a deep navy ground. The light
+   ground is paper in the light theme and the raised panel colour in
+   night, so the alternation survives both themes instead of flipping
+   to white. The deep ground is the same navy in both themes and
+   re-points the colour tokens locally, so every semantic utility
+   inside it (text-ink, text-ink-muted, border-rule, text-accent)
+   resolves against the navy rather than against the page ground.
+   ================================================================== */
+@layer components {
+  .chapter {
+    position: relative;
+    padding-block: clamp(5rem, 11vw, 9.5rem);
+    /* The header is sticky, so an anchor jump must clear it. */
+    scroll-margin-top: 5rem;
+  }
+
+  .chapter-light {
+    background-color: var(--color-paper);
+  }
+
+  [data-theme="night"] .chapter-light {
+    background-color: var(--color-raised);
+  }
+
+  .chapter-deep {
+    background-color: #00385E;
+    /* Local token overrides: everything inside reads against the navy. */
+    --color-paper: #00385E;
+    --color-raised: #004A7A;
+    --color-ink: #FFFFFF;
+    --color-ink-muted: #A8C6DC;
+    --color-rule: #1C5580;
+    --color-accent: #8FD6F7;
+    --color-deep: #002744;
+    color: #FFFFFF;
+  }
+
+  .wrap {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  /* Chapter opener: index, eyebrow, display line, lede. */
+  .chapter-head {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  /* [ 02 ] in the body face, sitting above the opener. */
+  .chapter-index {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-muted);
+  }
+
+  /* Tiny letterspaced label, preceded by a 6px square bullet. */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .eyebrow::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+  }
+
+  /* Second line of a two-tone display headline. */
+  .display-line {
+    display: block;
+  }
+
+  .lede {
+    max-width: 64ch;
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    color: var(--color-ink-muted);
+  }
+
+  .hairline {
+    height: 1px;
+    border: 0;
+    margin: 0;
+    background: var(--color-rule);
+  }
+
+  /* ---------- Actions ---------- */
+
+  /* The one primary action on the page: the report. */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.0625rem 1.75rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 2px;
+    background: var(--color-accent);
+    color: var(--color-paper);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    background: var(--color-deep);
+    border-color: var(--color-deep);
+    color: #FFFFFF;
+  }
+
+  .btn-primary svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+  }
+
+  .btn-note {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    opacity: 0.78;
+  }
+
+  /* Quiet secondary: a ruled link, never a second button. */
+  .btn-quiet {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.5rem;
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-rule);
+    transition: border-color 180ms ease, color 180ms ease;
+  }
+
+  .btn-quiet:hover,
+  .btn-quiet:focus-visible {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
+
+  .btn-quiet svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
+
+  /* Tiny uppercase rail link: hero furniture and cross-chapter jumps. */
+  .rail-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .rail-link:hover,
+  .rail-link:focus-visible {
+    color: var(--color-ink);
+  }
+
+  .rail-link svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex: none;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-ink-muted);
+  }
+
+  .tick-list {
+    display: grid;
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tick-list li {
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: start;
+    color: var(--color-ink-muted);
+  }
+
+  .tick-list svg {
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.4rem;
+    color: var(--color-accent);
+  }
+
+  /* One visible focus treatment for the editorial controls too. */
+  .btn-primary:focus-visible,
+  .btn-quiet:focus-visible,
+  .rail-link:focus-visible,
+  .hero-scroll:focus-visible,
+  .pin-step a:focus-visible,
+  .cover-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* ==================================================================
+   CHAPTER 01: HERO
+   ================================================================== */
+@layer components {
+  .chapter-hero {
+    position: relative;
+    scroll-margin-top: 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 92vh;
+    min-height: 92svh;
+    overflow: hidden;
+    background: #04101C;
+    --color-paper: #04101C;
+    --color-ink: #FFFFFF;
+    --color-ink-muted: #B9C6D4;
+    --color-rule: rgba(255, 255, 255, 0.18);
+    --color-accent: #8FD6F7;
+    --color-deep: #002744;
+    color: #FFFFFF;
+  }
+
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* The 2025 frames top out at 1600x1067, so the photo is darkened
+       hard: it reads as ground rather than as a picture, and the
+       softness of the source stops being visible. */
+    opacity: 0.3;
+    filter: grayscale(0.35) contrast(1.05);
+  }
+
+  .hero-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(4, 16, 28, 0.86) 0%, rgba(4, 16, 28, 0.6) 38%, rgba(4, 16, 28, 0.94) 100%);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(4.5rem, 10vh, 7rem);
+    padding-bottom: 2rem;
+  }
+
+  .hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.4375rem 0.875rem 0.4375rem 0.4375rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    color: #DCE6F0;
+  }
+
+  .hero-status b {
+    padding: 0.1875rem 0.5rem;
+    border-radius: 999px;
+    background: #8FD6F7;
+    color: #00263F;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .hero-eyebrow {
+    margin-top: 1.5rem;
+  }
+
+  .hero-title {
+    margin-top: clamp(1.5rem, 3.5vw, 2.25rem);
+    color: #FFFFFF;
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: #E6EEF6;
+  }
+
+  .hero-quote {
+    margin-top: 1rem;
+    max-width: 52ch;
+    font-size: 1.0625rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: #B9C6D4;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 2rem;
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  /* Hero floor: a hairline rail carrying the two in-page jumps as 11px
+     typographic furniture, deliberately not a second pair of buttons. */
+  .hero-rail {
+    position: relative;
+    z-index: 1;
+    margin-top: clamp(1.5rem, 3vh, 3rem);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .hero-rail-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    padding-block: 1.125rem;
+  }
+
+  .hero-scroll {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-right: auto;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    color: #FFFFFF;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .hero-scroll:hover,
+  .hero-scroll:focus-visible {
+    border-color: #8FD6F7;
+    background: rgba(143, 214, 247, 0.12);
+  }
+
+  .hero-scroll svg {
+    width: 1rem;
+    height: 1rem;
+    animation: hero-nudge 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes hero-nudge {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll svg {
+    animation: none;
+  }
+
+  .hero-scroll {
+    transition: none;
+  }
+}
+
+/* ==================================================================
+   CHAPTER 02: THE REPORT (cover spread)
+   ================================================================== */
+@layer components {
+  .cover-spread {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4.5rem);
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .cover-spread {
+      grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+      column-gap: clamp(3rem, 6vw, 5.5rem);
+    }
+  }
+
+  .cover-link {
+    display: block;
+    position: relative;
+    max-width: 23rem;
+    padding: 0.75rem;
+    border: 1px solid var(--color-rule);
+    background: var(--color-raised);
+    text-decoration: none;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 320ms ease;
+  }
+
+  .cover-link:hover,
+  .cover-link:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--color-accent);
+  }
+
+  .cover-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  [data-theme="night"] .cover-link {
+    background: #16202F;
+  }
+
+  .cover-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .report-title {
+    margin-top: 1.75rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .report-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin-top: 2.25rem;
+  }
+
+  /* Feedback is the step after the report, not a rival to it. */
+  .followon {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .followon-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 900px) {
+    .followon-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(3rem, 6vw, 5rem);
+    }
+  }
+
+  .step-label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .step-label b {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cover-link {
+      transition: none;
+    }
+
+    .cover-link:hover,
+    .cover-link:focus-visible {
+      transform: none;
+    }
+  }
+}
+
+/* ==================================================================
+   CHAPTER 03: WHAT THIS IS (three editorial columns)
+   ================================================================== */
+@layer components {
+  .col-grid {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .col-item {
+    padding-block: 2.25rem;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  @media (min-width: 820px) {
+    .col-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    .col-item {
+      padding-block: 2.75rem;
+      border-bottom: 0;
+    }
+  }
+
+  .col-num {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.14em;
+    color: var(--color-accent);
+  }
+
+  .col-name {
+    margin-top: 1rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .col-body {
+    margin-top: 0.875rem;
+    color: var(--color-ink-muted);
+  }
+
+  .split {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  @media (min-width: 900px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(3rem, 6vw, 5rem);
+    }
+  }
+
+  .split h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .split p {
+    margin-top: 1rem;
+    max-width: 58ch;
+    color: var(--color-ink-muted);
+  }
+
+  .split .tick-list {
+    margin-top: 1.25rem;
+  }
+}
+
+/* ==================================================================
+   CHAPTER 04: HOW IT WAS MADE (scroll-pinned three-stage module)
+
+   Without script every panel is simply visible and the rail is a plain
+   index, so no stage is ever unreachable. js/site.js adds .pin-on to
+   the module only once its observer is wired, and only then does the
+   rail dim the stages the visitor is not reading.
+   ================================================================== */
+@layer components {
+  .pinned {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  @media (min-width: 1000px) {
+    .pinned {
+      grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+      column-gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+
+    .pin-rail {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
+
+  .pin-counter {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-rule);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.14em;
+    color: var(--color-ink-muted);
+  }
+
+  .pin-counter b {
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .pin-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pin-step a {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 0.875rem;
+    padding-block: 1.125rem;
+    border-bottom: 1px solid var(--color-rule);
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 320ms ease, color 180ms ease;
+  }
+
+  .pin-num {
+    padding-top: 0.3125rem;
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .pin-name {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.375rem;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .pin-go {
+    display: inline-flex;
+    margin-top: 0.625rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .pin-note {
+    display: block;
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+  }
+
+  /* Opt-in dimming: only once the observer is running. */
+  .pin-on .pin-step a {
+    opacity: 0.42;
+  }
+
+  .pin-on .pin-step.is-current a,
+  .pin-on .pin-step a:hover,
+  .pin-on .pin-step a:focus-visible {
+    opacity: 1;
+  }
+
+  .pin-panels {
+    display: grid;
+    gap: clamp(3.5rem, 8vw, 7rem);
+  }
+
+  .pin-panel {
+    scroll-margin-top: 6rem;
+  }
+
+  .pin-figure {
+    display: block;
+    margin: 0 0 1.75rem;
+    border: 1px solid var(--color-rule);
+    background: var(--color-raised);
+  }
+
+  .pin-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .pin-title {
+    margin-top: 0.875rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .pin-body {
+    margin-top: 1rem;
+    max-width: 62ch;
+    color: var(--color-ink-muted);
+  }
+
+  .video-block {
+    margin-top: 2rem;
+  }
+
+  .pin-panel .tick-list {
+    margin-top: 1.75rem;
+  }
+
+  /* Click-to-play video plate (js/site.js swaps the link for an iframe). */
+  .video-plate {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--color-rule);
+    background: #000;
+  }
+
+  .video-plate > a {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  .video-plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 320ms ease, filter 320ms ease;
+  }
+
+  .video-plate > a:hover img,
+  .video-plate > a:focus-visible img {
+    transform: scale(1.02);
+    filter: brightness(1.08);
+  }
+
+  .play-badge {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .play-badge span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #00263F;
+    transition: transform 320ms ease;
+  }
+
+  .video-plate > a:hover .play-badge span,
+  .video-plate > a:focus-visible .play-badge span {
+    transform: scale(1.06);
+  }
+
+  .play-badge svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: 0.1875rem;
+  }
+
+  .video-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.875rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-muted);
+  }
+
+  .video-caption a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .video-caption a:hover,
+  .video-caption a:focus-visible {
+    text-decoration: underline;
+  }
+
+  .stage-note {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-accent);
+  }
+
+  .stage-note-head {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .stage-note-head svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+  }
+
+  .stage-note-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 1.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pin-step a,
+    .video-plate img,
+    .play-badge span {
+      transition: none;
+    }
+
+    .video-plate > a:hover img,
+    .video-plate > a:focus-visible img {
+      transform: none;
+    }
+
+    .video-plate > a:hover .play-badge span,
+    .video-plate > a:focus-visible .play-badge span {
+      transform: none;
+    }
+  }
+}
+
+/* The .scroll-smooth utility on <html> is motion too. Unlayered, so this
+   beats the utility layer whatever its specificity. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
