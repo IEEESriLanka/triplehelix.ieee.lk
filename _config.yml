@@ -1,0 +1,13 @@
+# GitHub Pages builds this site with Jekyll, which publishes every file in the
+# repository unless told otherwise. These are build, test and planning files,
+# not part of the site, so they are kept off triplehelix.ieee.lk.
+# The pages, css/, js/, res/, report/ and the root assets are published as before.
+exclude:
+  - node_modules
+  - package.json
+  - package-lock.json
+  - src
+  - scripts
+  - tests
+  - docs
+  - README.md
