@@ -31,9 +31,9 @@ function init() {
             reveals.forEach((r) => io.observe(r));
         }
     }
-    // Reveals are wired, so stand down REVEAL_BOOT's timer (it would remove
-    // js-on). Done only now so a throw above cannot strand hidden content.
-    if (window.__revealTimer !== undefined) clearTimeout(window.__revealTimer);
+    // REVEAL_BOOT's timer is NOT stood down here. js-on now also collapses
+    // the menu, so the timer must outlive the menu wiring too: see the
+    // clearTimeout just before js-ready below.
 
     // =======================================================
     // 2. MOBILE MENU
@@ -73,10 +73,17 @@ function init() {
     }));
     syncToggles();
 
+    // Reveals, the menu and the theme toggle are all wired, so stand down
+    // REVEAL_BOOT's timer now and not earlier. js-on hides reveals AND
+    // collapses the menu from the first frame; if anything above throws, the
+    // timer stays armed, removes js-on at 2.5s, and both the hidden content
+    // and the menu's links come back. Nothing can be stranded.
+    if (window.__revealTimer !== undefined) clearTimeout(window.__revealTimer);
+
     // js-ready is the LAST thing set after the navigation controls are wired.
-    // CSS shows the theme toggle and menu button, and collapses the mobile
-    // menu, only under .js-ready. If anything above throws, js-ready stays
-    // off and the menu simply stays visible, so no link is ever unreachable.
+    // CSS shows the theme toggle under .js-ready. The menu collapses (and
+    // its button shows) under .js-on OR .js-ready: js-on covers the load
+    // window, js-ready covers site.js arriving after the boot gave up.
     // Everything below this point is non-critical to navigation.
     doc.documentElement.classList.add('js-ready');
 

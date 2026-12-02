@@ -1171,11 +1171,12 @@
      #report is on screen, dismissible for the session. -->
 <!-- Compact on purpose: a 48px elevated circle sits in the page's right
      margin from about 1370px wide, so at rest it covers no body text there,
-     and on narrower screens it covers a word rather than a line. The label is the link's
-     accessible name and appears beside it on hover or keyboard focus.
+     and on narrower screens it covers a word rather than a line. The label appears beside
+     it on hover or keyboard focus; the accessible name is the explicit aria-label, which
+     contains the visible label's words so voice control ("click Give Feedback") matches.
      js/site.js still toggles the "hidden" and "flex" utilities on the id. -->
 <div id="feedback-fab" class="fab hidden">
-    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="fab-link">
+    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="fab-link" aria-label="Give feedback on the report">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <span class="fab-label">Give Feedback</span>
     </a>

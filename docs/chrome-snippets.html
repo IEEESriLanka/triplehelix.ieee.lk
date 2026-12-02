@@ -17,12 +17,24 @@
     - Reveal: put class="reveal" on any block that should fade up. The hidden
       state exists ONLY under .js-on. REVEAL_BOOT (inlined in <head>, section
       A) adds js-on before first paint and removes it again after 2.5s unless
-      js/site.js has initialised and cleared window.__revealTimer. So with no
-      script, a failed script or a slow script every .reveal block ends up
-      visible. Print and reduced motion also force the visible state. Never
-      write CSS that hides bare .reveal.
+      js/site.js has initialised and cleared window.__revealTimer. site.js
+      clears it only AFTER the reveals, the menu and the theme toggle are all
+      wired, so a throw anywhere before that still lets the timer fire. So
+      with no script, a failed script or a slow script every .reveal block
+      ends up visible. Print and reduced motion also force the visible state.
+      Never write CSS that hides bare .reveal.
     - js/site.js also adds js-ready to <html> once initialised. The theme
-      toggle and the menu button are hidden until then (they need script).
+      toggle is hidden until then (it needs script).
+    - The menu's collapsed state, and the menu button, are gated on js-on OR
+      js-ready, never js-ready alone. js-ready waits for the deferred module,
+      so gating on it alone showed every phone a full screen of menu links
+      above the hero on load and then jumped the page. With js-on the menu is
+      shut from the first frame; if site.js never arrives, js-on comes off at
+      2.5s and the menu reopens in flow with its links; js-ready keeps it shut
+      when site.js arrives after that. tests/reveal.test.mjs pins all three.
+    - Load window on a hero page (js-on, no header-dynamic yet): the bar is a
+      dark material with white ink, because the hero is already under it but
+      nothing yet knows whether the page opened at the top or at an anchor.
     - Theme: data-theme on <html>, exactly "light" or "night", set by
       THEME_BOOT before paint. The toggle is the button with
       data-theme-toggle; js/site.js wires it and keeps aria-pressed true while
@@ -34,7 +46,7 @@
       carries three things only (lockup, theme toggle, menu button) at every
       width, so the menu sheet IS the navigation and must list every
       destination. Without script the sheet is a plain block under the bar;
-      with script it is a fixed overlay at z-40, under the bar at z-50, so the
+      under js-on or js-ready it is a fixed overlay at z-40, under the bar at z-50, so the
       button that opened it is also the button that closes it. Any link click
       closes it, and site.js adds menu-open to <html> to lock the page behind.
     - Floating bar: the DEFAULT styling is the material (translucent, blurred,
@@ -258,11 +270,12 @@
 
 <!-- Compact on purpose: a 48px elevated circle sits in the page's right
      margin from about 1370px wide, so at rest it covers no body text there,
-     and on narrower screens it covers a word rather than a line. The label is the link's
-     accessible name and appears beside it on hover or keyboard focus.
+     and on narrower screens it covers a word rather than a line. The label appears beside
+     it on hover or keyboard focus; the accessible name is the explicit aria-label, which
+     contains the visible label's words so voice control ("click Give Feedback") matches.
      js/site.js still toggles the "hidden" and "flex" utilities on the id. -->
 <div id="feedback-fab" class="fab hidden">
-    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="fab-link">
+    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="fab-link" aria-label="Give feedback on the report">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <span class="fab-label">Give Feedback</span>
     </a>
