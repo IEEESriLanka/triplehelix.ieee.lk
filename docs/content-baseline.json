@@ -415,6 +415,44 @@
         "Kasundi Neelagolla",
         "Prabhani Jayaweera",
         "Asiri Weerasinghe"
+      ],
+      "title": [
+        "Triple Helix Sri Lanka 2026 | IEEE Industry–Academia–Government Roundtable"
+      ],
+      "metas": [
+        "charset|UTF-8",
+        "viewport|width=device-width, initial-scale=1.0",
+        "description|Triple Helix Sri Lanka 2026 by the IEEE Sri Lanka Section. Read the final outcome report from the Industry–Academia–Government track roundtables and share your feedback.",
+        "robots|index, follow, max-image-preview:large",
+        "theme-color|#0a101f",
+        "og:type|website",
+        "og:site_name|Triple Helix Sri Lanka",
+        "og:locale|en_US",
+        "og:title|Triple Helix Sri Lanka 2026 | IEEE Industry–Academia–Government Roundtable",
+        "og:description|Triple Helix Sri Lanka 2026 by the IEEE Sri Lanka Section. Read the final outcome report from the Industry–Academia–Government track roundtables and share your feedback.",
+        "og:url|https://triplehelix.ieee.lk/",
+        "og:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+        "og:image:width|1200",
+        "og:image:height|630",
+        "og:image:alt|Triple Helix Sri Lanka 2026 – IEEE Sri Lanka Section Industry–Academia–Government Roundtable",
+        "twitter:card|summary_large_image",
+        "twitter:title|Triple Helix Sri Lanka 2026 | IEEE Industry–Academia–Government Roundtable",
+        "twitter:description|Triple Helix Sri Lanka 2026 by the IEEE Sri Lanka Section. Read the final outcome report from the Industry–Academia–Government track roundtables and share your feedback.",
+        "twitter:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg"
+      ],
+      "links": [
+        "canonical|https://triplehelix.ieee.lk/",
+        "icon|/favicon.ico",
+        "icon|/res/images/logo/favicon-32.png",
+        "icon|/res/images/logo/favicon-48.png",
+        "icon|/res/images/logo/favicon-96.png",
+        "icon|/res/images/logo/icon-192.png",
+        "apple-touch-icon|/res/images/logo/apple-touch-icon.png",
+        "manifest|/site.webmanifest",
+        "preconnect|https://fonts.googleapis.com",
+        "preconnect|https://fonts.gstatic.com",
+        "stylesheet|https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+        "stylesheet|css/style.css"
       ]
     },
     "computing.html": {
@@ -611,7 +649,45 @@
         "https://ieee.lk"
       ],
       "srcs": [],
-      "alts": []
+      "alts": [],
+      "title": [
+        "Computing Track | Triple Helix Sri Lanka 2026"
+      ],
+      "metas": [
+        "charset|UTF-8",
+        "viewport|width=device-width, initial-scale=1.0",
+        "description|Computing track of Triple Helix Sri Lanka 2026, the IEEE Sri Lanka Section Industry–Academia–Government Roundtable: bridging academia and industry through digital synergy.",
+        "robots|index, follow, max-image-preview:large",
+        "theme-color|#0a101f",
+        "og:type|website",
+        "og:site_name|Triple Helix Sri Lanka",
+        "og:locale|en_US",
+        "og:title|Computing Track | Triple Helix Sri Lanka 2026",
+        "og:description|Computing track of Triple Helix Sri Lanka 2026, the IEEE Sri Lanka Section Industry–Academia–Government Roundtable: bridging academia and industry through digital synergy.",
+        "og:url|https://triplehelix.ieee.lk/computing.html",
+        "og:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+        "og:image:width|1200",
+        "og:image:height|630",
+        "og:image:alt|Triple Helix Sri Lanka 2026 – IEEE Sri Lanka Section Industry–Academia–Government Roundtable",
+        "twitter:card|summary_large_image",
+        "twitter:title|Computing Track | Triple Helix Sri Lanka 2026",
+        "twitter:description|Computing track of Triple Helix Sri Lanka 2026, the IEEE Sri Lanka Section Industry–Academia–Government Roundtable: bridging academia and industry through digital synergy.",
+        "twitter:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg"
+      ],
+      "links": [
+        "canonical|https://triplehelix.ieee.lk/computing.html",
+        "icon|/favicon.ico",
+        "icon|/res/images/logo/favicon-32.png",
+        "icon|/res/images/logo/favicon-48.png",
+        "icon|/res/images/logo/favicon-96.png",
+        "icon|/res/images/logo/icon-192.png",
+        "apple-touch-icon|/res/images/logo/apple-touch-icon.png",
+        "manifest|/site.webmanifest",
+        "preconnect|https://fonts.googleapis.com",
+        "preconnect|https://fonts.gstatic.com",
+        "stylesheet|https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+        "stylesheet|css/style.css"
+      ]
     },
     "electronics.html": {
       "text": [
@@ -762,7 +838,45 @@
         "https://ieee.lk"
       ],
       "srcs": [],
-      "alts": []
+      "alts": [],
+      "title": [
+        "Electronics & Smart Manufacturing Track | Triple Helix Sri Lanka 2026"
+      ],
+      "metas": [
+        "charset|UTF-8",
+        "viewport|width=device-width, initial-scale=1.0",
+        "description|Electronics and Smart Manufacturing track of Triple Helix Sri Lanka 2026, the IEEE Sri Lanka Section roundtable linking academia, industry and innovation.",
+        "robots|index, follow, max-image-preview:large",
+        "theme-color|#0a101f",
+        "og:type|website",
+        "og:site_name|Triple Helix Sri Lanka",
+        "og:locale|en_US",
+        "og:title|Electronics & Smart Manufacturing Track | Triple Helix Sri Lanka 2026",
+        "og:description|Electronics and Smart Manufacturing track of Triple Helix Sri Lanka 2026, the IEEE Sri Lanka Section roundtable linking academia, industry and innovation.",
+        "og:url|https://triplehelix.ieee.lk/electronics.html",
+        "og:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+        "og:image:width|1200",
+        "og:image:height|630",
+        "og:image:alt|Triple Helix Sri Lanka 2026 – IEEE Sri Lanka Section Industry–Academia–Government Roundtable",
+        "twitter:card|summary_large_image",
+        "twitter:title|Electronics & Smart Manufacturing Track | Triple Helix Sri Lanka 2026",
+        "twitter:description|Electronics and Smart Manufacturing track of Triple Helix Sri Lanka 2026, the IEEE Sri Lanka Section roundtable linking academia, industry and innovation.",
+        "twitter:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg"
+      ],
+      "links": [
+        "canonical|https://triplehelix.ieee.lk/electronics.html",
+        "icon|/favicon.ico",
+        "icon|/res/images/logo/favicon-32.png",
+        "icon|/res/images/logo/favicon-48.png",
+        "icon|/res/images/logo/favicon-96.png",
+        "icon|/res/images/logo/icon-192.png",
+        "apple-touch-icon|/res/images/logo/apple-touch-icon.png",
+        "manifest|/site.webmanifest",
+        "preconnect|https://fonts.googleapis.com",
+        "preconnect|https://fonts.gstatic.com",
+        "stylesheet|https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+        "stylesheet|css/style.css"
+      ]
     },
     "power-energy.html": {
       "text": [
@@ -903,7 +1017,45 @@
         "https://ieee.lk"
       ],
       "srcs": [],
-      "alts": []
+      "alts": [],
+      "title": [
+        "Power & Energy Track | Triple Helix Sri Lanka 2026"
+      ],
+      "metas": [
+        "charset|UTF-8",
+        "viewport|width=device-width, initial-scale=1.0",
+        "description|Power and Energy track of Triple Helix Sri Lanka 2026, the IEEE Sri Lanka Section Industry–Academia–Government Roundtable: from smart grids to skilled teams.",
+        "robots|index, follow, max-image-preview:large",
+        "theme-color|#0a101f",
+        "og:type|website",
+        "og:site_name|Triple Helix Sri Lanka",
+        "og:locale|en_US",
+        "og:title|Power & Energy Track | Triple Helix Sri Lanka 2026",
+        "og:description|Power and Energy track of Triple Helix Sri Lanka 2026, the IEEE Sri Lanka Section Industry–Academia–Government Roundtable: from smart grids to skilled teams.",
+        "og:url|https://triplehelix.ieee.lk/power-energy.html",
+        "og:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+        "og:image:width|1200",
+        "og:image:height|630",
+        "og:image:alt|Triple Helix Sri Lanka 2026 – IEEE Sri Lanka Section Industry–Academia–Government Roundtable",
+        "twitter:card|summary_large_image",
+        "twitter:title|Power & Energy Track | Triple Helix Sri Lanka 2026",
+        "twitter:description|Power and Energy track of Triple Helix Sri Lanka 2026, the IEEE Sri Lanka Section Industry–Academia–Government Roundtable: from smart grids to skilled teams.",
+        "twitter:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg"
+      ],
+      "links": [
+        "canonical|https://triplehelix.ieee.lk/power-energy.html",
+        "icon|/favicon.ico",
+        "icon|/res/images/logo/favicon-32.png",
+        "icon|/res/images/logo/favicon-48.png",
+        "icon|/res/images/logo/favicon-96.png",
+        "icon|/res/images/logo/icon-192.png",
+        "apple-touch-icon|/res/images/logo/apple-touch-icon.png",
+        "manifest|/site.webmanifest",
+        "preconnect|https://fonts.googleapis.com",
+        "preconnect|https://fonts.gstatic.com",
+        "stylesheet|https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+        "stylesheet|css/style.css"
+      ]
     },
     "telecommunications.html": {
       "text": [
@@ -1033,7 +1185,45 @@
         "https://ieee.lk"
       ],
       "srcs": [],
-      "alts": []
+      "alts": [],
+      "title": [
+        "Telecommunications Track | Triple Helix Sri Lanka"
+      ],
+      "metas": [
+        "charset|UTF-8",
+        "viewport|width=device-width, initial-scale=1.0",
+        "description|Telecommunications track of the IEEE Sri Lanka Industry–Academia–Government Roundtable (Triple Helix Sri Lanka): accelerating 5G from lab to life.",
+        "robots|index, follow, max-image-preview:large",
+        "theme-color|#0a101f",
+        "og:type|website",
+        "og:site_name|Triple Helix Sri Lanka",
+        "og:locale|en_US",
+        "og:title|Telecommunications Track | Triple Helix Sri Lanka",
+        "og:description|Telecommunications track of the IEEE Sri Lanka Industry–Academia–Government Roundtable (Triple Helix Sri Lanka): accelerating 5G from lab to life.",
+        "og:url|https://triplehelix.ieee.lk/telecommunications.html",
+        "og:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+        "og:image:width|1200",
+        "og:image:height|630",
+        "og:image:alt|Triple Helix Sri Lanka 2026 – IEEE Sri Lanka Section Industry–Academia–Government Roundtable",
+        "twitter:card|summary_large_image",
+        "twitter:title|Telecommunications Track | Triple Helix Sri Lanka",
+        "twitter:description|Telecommunications track of the IEEE Sri Lanka Industry–Academia–Government Roundtable (Triple Helix Sri Lanka): accelerating 5G from lab to life.",
+        "twitter:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg"
+      ],
+      "links": [
+        "canonical|https://triplehelix.ieee.lk/telecommunications.html",
+        "icon|/favicon.ico",
+        "icon|/res/images/logo/favicon-32.png",
+        "icon|/res/images/logo/favicon-48.png",
+        "icon|/res/images/logo/favicon-96.png",
+        "icon|/res/images/logo/icon-192.png",
+        "apple-touch-icon|/res/images/logo/apple-touch-icon.png",
+        "manifest|/site.webmanifest",
+        "preconnect|https://fonts.googleapis.com",
+        "preconnect|https://fonts.gstatic.com",
+        "stylesheet|https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+        "stylesheet|css/style.css"
+      ]
     },
     "biomed.html": {
       "text": [
@@ -1103,7 +1293,45 @@
         "https://ieee.lk"
       ],
       "srcs": [],
-      "alts": []
+      "alts": [],
+      "title": [
+        "Biomedical Engineering Track | Triple Helix Sri Lanka 2026"
+      ],
+      "metas": [
+        "charset|UTF-8",
+        "viewport|width=device-width, initial-scale=1.0",
+        "description|Biomedical Engineering track of Triple Helix Sri Lanka 2026, the newest dedicated track of the IEEE Sri Lanka Section Industry–Academia–Government Roundtable.",
+        "robots|index, follow, max-image-preview:large",
+        "theme-color|#0a101f",
+        "og:type|website",
+        "og:site_name|Triple Helix Sri Lanka",
+        "og:locale|en_US",
+        "og:title|Biomedical Engineering Track | Triple Helix Sri Lanka 2026",
+        "og:description|Biomedical Engineering track of Triple Helix Sri Lanka 2026, the newest dedicated track of the IEEE Sri Lanka Section Industry–Academia–Government Roundtable.",
+        "og:url|https://triplehelix.ieee.lk/biomed.html",
+        "og:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg",
+        "og:image:width|1200",
+        "og:image:height|630",
+        "og:image:alt|Triple Helix Sri Lanka 2026 – IEEE Sri Lanka Section Industry–Academia–Government Roundtable",
+        "twitter:card|summary_large_image",
+        "twitter:title|Biomedical Engineering Track | Triple Helix Sri Lanka 2026",
+        "twitter:description|Biomedical Engineering track of Triple Helix Sri Lanka 2026, the newest dedicated track of the IEEE Sri Lanka Section Industry–Academia–Government Roundtable.",
+        "twitter:image|https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg"
+      ],
+      "links": [
+        "canonical|https://triplehelix.ieee.lk/biomed.html",
+        "icon|/favicon.ico",
+        "icon|/res/images/logo/favicon-32.png",
+        "icon|/res/images/logo/favicon-48.png",
+        "icon|/res/images/logo/favicon-96.png",
+        "icon|/res/images/logo/icon-192.png",
+        "apple-touch-icon|/res/images/logo/apple-touch-icon.png",
+        "manifest|/site.webmanifest",
+        "preconnect|https://fonts.googleapis.com",
+        "preconnect|https://fonts.gstatic.com",
+        "stylesheet|https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+        "stylesheet|css/style.css"
+      ]
     }
   }
 }
