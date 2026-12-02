@@ -1,0 +1,79 @@
+[
+  {
+    "page": "index.html",
+    "kind": "text",
+    "value": "The IEEE Industry–Academia–Government Roundtable 2026 will present and launch the final consolidated report with high-level national stakeholders, driving policy-level discussion and strategic impact.",
+    "count": 1,
+    "reason": "Tense correction: the national IAG Roundtable 2026 has taken place, so stage 03 now reads \"presented and launched\" instead of \"will present and launch\". Confirmed with the user and recorded in the design spec; no other wording changed."
+  },
+  {
+    "page": "index.html",
+    "kind": "hrefs",
+    "value": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+    "count": 1,
+    "reason": "Font request replaced: Outfit 500/600 is added for display and Inter drops weights 700 and 800, which the design system never uses. Inter 400/500/600 and the same Google Fonts origin are unchanged."
+  },
+  {
+    "page": "index.html",
+    "kind": "hrefs",
+    "value": "#home",
+    "count": 3,
+    "reason": "Shared-chrome navigation: the brand lockup now links to index.html and the two Home links to index.html#home, so the same header and menu work from all six pages. Same destination, same section id, still one click from the nav."
+  },
+  {
+    "page": "index.html",
+    "kind": "hrefs",
+    "value": "#about",
+    "count": 2,
+    "reason": "Shared-chrome navigation now uses the page-qualified form index.html#about so the same header and menu work from all six pages. Same destination, same section id, still one click from the nav."
+  },
+  {
+    "page": "index.html",
+    "kind": "hrefs",
+    "value": "#tracks",
+    "count": 1,
+    "reason": "Shared-chrome navigation now uses the page-qualified form index.html#tracks so the same header and menu work from all six pages. Same destination, same section id, still one click from the nav."
+  },
+  {
+    "page": "index.html",
+    "kind": "hrefs",
+    "value": "#contact",
+    "count": 2,
+    "reason": "Shared-chrome navigation now uses the page-qualified form index.html#contact so the same header and menu work from all six pages. Same destination, same section id, still one click from the nav."
+  },
+  {
+    "page": "index.html",
+    "kind": "hrefs",
+    "value": "#journey",
+    "count": 1,
+    "reason": "Shared-chrome navigation now uses the page-qualified form index.html#journey so the same header and menu work from all six pages. Same destination, same section id, still one click from the nav."
+  },
+  {
+    "page": "index.html",
+    "kind": "hrefs",
+    "value": "#roundtable-2025",
+    "count": 1,
+    "reason": "Shared-chrome navigation now uses the page-qualified form index.html#roundtable-2025 so the same header and menu work from all six pages. Same destination, same section id, still one click from the nav."
+  },
+  {
+    "page": "index.html",
+    "kind": "hrefs",
+    "value": "#report",
+    "count": 1,
+    "reason": "Shared-chrome navigation now uses the page-qualified form index.html#report so the same header and menu work from all six pages. Same destination, same section id, still one click from the nav."
+  },
+  {
+    "page": "index.html",
+    "kind": "links",
+    "value": "stylesheet|https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+    "count": 1,
+    "reason": "Font request replaced: Outfit 500/600 is added for display and Inter drops weights 700 and 800, which the design system never uses. Inter 400/500/600 and the same Google Fonts origin are unchanged."
+  },
+  {
+    "page": "index.html",
+    "kind": "styleurls",
+    "value": "res/images/2025/rt25-02.jpg",
+    "count": 1,
+    "reason": "The hero photo moved from a CSS background layer to a real <img>, so it can be preloaded with fetchpriority=high and sized; the same file, res/images/2025/rt25-02.jpg, is still what the hero shows."
+  }
+]

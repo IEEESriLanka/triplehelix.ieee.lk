@@ -1,8 +1,38 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en" data-theme="light" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ONE script block: THEME_BOOT sets data-theme, REVEAL_BOOT sets js-on
+         before paint then removes it after 2.5s unless js/site.js clears
+         window.__revealTimer. Keep it first so nothing paints before it. -->
+<script>
+(function () {
+  var t = null;
+  try {
+    var s = window.localStorage.getItem('theme');
+    if (s === 'light' || s === 'night') t = s;
+  } catch (e) {}
+  if (!t) {
+    try {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'light';
+    } catch (e) {
+      t = 'light';
+    }
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js-on');
+  window.__revealTimer = setTimeout(function () {
+    window.__revealGaveUp = true;
+    root.classList.remove('js-on');
+  }, 2500);
+})();
+</script>
     <!-- SEO & social -->
     <title>Triple Helix Sri Lanka 2026 | IEEE Industry–Academia–Government Roundtable</title>
     <meta name="description" content="Triple Helix Sri Lanka 2026 by the IEEE Sri Lanka Section. Read the final outcome report from the Industry–Academia–Government track roundtables and share your feedback.">
@@ -76,397 +106,428 @@
     </script>
     <!-- /SEO & social -->
     
-    <!-- Tailwind CDN loading -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tailwind custom theme configuration -->
-    <script src="js/tailwinf.config.js"></script>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+
+    <!-- The hero photo is the largest paint on the page, so it is fetched
+         with the stylesheet rather than after it. -->
+    <link rel="preload" as="image" href="res/images/2025/rt25-02.jpg" fetchpriority="high">
+
+    <!-- css/style.css still carries the tab, card-glow and zoom-cursor rules
+         that chapters 05-08 depend on. Task 6 rebuilds those chapters and
+         removes this link with them. -->
     <link rel="stylesheet" href="css/style.css">
-    
-    <script src="js/script.js"></script>
+    <link rel="stylesheet" href="css/app.css">
+    <script type="module" src="js/site.js"></script>
 </head>
-<body class="bg-brand-dark text-gray-300 antialiased">
+<body>
 
-    <header class="bg-brand-dark/90 backdrop-blur-md sticky top-0 z-50 shadow-lg border-b border-brand-light/50">
-        <nav class="container mx-auto max-w-7xl px-6 py-4 flex justify-between items-center">
-            <a href="#home" class="text-xl font-bold text-white tracking-tight">
-                Triple Helix <span class="text-brand-accent-blue">Sri Lanka</span>
-            </a>
+<a href="#main" class="skip-link">Skip to content</a>
 
-            <div class="hidden lg:flex space-x-5 xl:space-x-6 items-center whitespace-nowrap">
-                <a href="#home" class="hidden xl:inline text-gray-300 hover:text-brand-accent-blue transition duration-300">Home</a>
-                <a href="#about" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">About</a>
-                <!-- <a href="#journey" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">2026 Journey</a> -->
-                <!-- <a href="#roundtable-2025" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Roundtable 2025</a> -->
+<header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" class="brand" aria-label="Triple Helix Sri Lanka, home">
+            <img class="logo-mark" src="res/images/logo/ieee-sl-logo-horizontal.png" width="3703" height="556" alt="IEEE Sri Lanka Section">
+            <span class="brand-rule" aria-hidden="true"></span>
+            <span class="brand-text">
+                <span class="brand-word">Triple Helix</span>
+                <span class="brand-sub">Sri Lanka</span>
+            </span>
+        </a>
 
-                <div class="relative group">
-                    <a href="#tracks" class="text-gray-300 hover:text-brand-accent-blue transition duration-300 inline-flex items-center space-x-1">
-                        <span>Tracks</span>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 group-hover:text-brand-accent-blue"></i>
-                    </a>
+        <div class="nav-desktop">
+            <a href="index.html#home" class="nav-link" aria-current="page">Home</a>
+            <a href="index.html#about" class="nav-link">About</a>
 
-                    <div class="absolute left-1/2 -translate-x-1/2 mt-0 w-64 rounded-md shadow-2xl z-20 hidden group-hover:block 
-                                bg-brand-medium border border-brand-light/50 backdrop-blur-sm overflow-hidden">
-                        
-                        <a href="electronics.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150 border-b border-brand-dark/50">
-                            Electronics and Smart Manufacturing
-                        </a>
-                        <a href="computing.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150 border-b border-brand-dark/50">
-                            Computing
-                        </a>
-                        <a href="telecommunications.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150">
-                            Telecommunications
-                        </a>
-                        <a href="power-energy.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150">
-                            Power and Energy
-                        </a>
-                        <a href="biomed.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150">
-                            Biomedical Engineering
-                        </a>
-                    </div>
+            <div class="nav-dropdown">
+                <a href="index.html#tracks" class="nav-link nav-link-icon">
+                    <span>Tracks</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </a>
+                <div class="nav-dropdown-panel">
+                    <a href="electronics.html">Electronics and Smart Manufacturing</a>
+                    <a href="computing.html">Computing</a>
+                    <a href="telecommunications.html">Telecommunications</a>
+                    <a href="power-energy.html">Power and Energy</a>
+                    <a href="biomed.html">Biomedical Engineering</a>
                 </div>
-                <a href="#contact" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Contact</a>
-                <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-accent-blue text-brand-accent-blue text-sm font-semibold hover:bg-brand-accent-blue hover:text-white transition duration-300">
-                    <i data-lucide="message-square-text" class="w-4 h-4"></i> Feedback
-                </a>
-                <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener"
-                   class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-accent-blue bg-brand-accent-blue text-white text-sm font-semibold shadow-lg shadow-brand-accent-blue/30 hover:bg-brand-accent-teal hover:border-brand-accent-teal transition duration-300">
-                    <i data-lucide="file-text" class="w-4 h-4"></i> Final Report
-                </a>
             </div>
 
-            <div class="lg:hidden">
-                <button id="mobile-menu-button" class="text-white focus:outline-none">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-                </button>
-            </div>
-        </nav>
-        
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-brand-dark/95 border-t border-brand-light/50 backdrop-blur-md shadow-lg">
-            <div class="flex flex-col space-y-2 px-6 py-4">
-                <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener"
-                   class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-brand-accent-blue text-white font-semibold hover:bg-brand-accent-teal transition duration-300">
-                    <i data-lucide="file-text" class="w-4 h-4"></i> Read the Final Report
-                </a>
-                <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center justify-center gap-2 px-4 py-2 mb-2 rounded-lg border border-brand-accent-blue text-brand-accent-blue font-semibold hover:bg-brand-accent-blue hover:text-white transition duration-300">
-                    <i data-lucide="message-square-text" class="w-4 h-4"></i> Give Feedback on the Report
-                </a>
-                <a href="#home" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Home</a>
-                <a href="#about" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">About</a>
-                <a href="#journey" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">2026 Journey</a>
-                <a href="#roundtable-2025" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Roundtable 2025</a>
+            <a href="index.html#contact" class="nav-link">Contact</a>
+        </div>
 
-                <details class="group">
-                    <summary class="flex justify-between items-center cursor-pointer text-gray-300 hover:text-brand-accent-blue transition duration-300">
-                        <span>Tracks</span>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 group-open:rotate-180 transition-transform"></i>
-                    </summary>
-                    <div class="mt-2 pl-4 space-y-2 text-sm">
-                        <a href="electronics.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Electronics & Smart Manufacturing</a>
-                        <a href="computing.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Computing</a>
-                        <a href="telecommunications.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Telecommunications</a>
-                        <a href="power-energy.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Power & Energy</a>
-                        <a href="biomed.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Biomedical Engineering</a>
-                    </div>
-                </details>
+        <div class="nav-actions">
+            <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-pill desktop-only">Feedback</a>
+            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-pill btn-pill-solid desktop-only">Final Report</a>
 
-                <a href="#report" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Final Report</a>
-                <a href="#contact" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Contact</a>
+            <!-- Hidden until js-ready (needs script). aria-pressed is true while night is showing. -->
+            <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Night theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+
+            <button type="button" id="mobile-menu-button" class="icon-btn menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile menu: shown to everyone without JS; collapsible with JS; hidden at 1024px and up. -->
+    <div id="mobile-menu" class="mobile-menu">
+        <div class="mobile-menu-inner">
+            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-pill btn-pill-solid">Read the Final Report</a>
+            <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-pill">Give Feedback on the Report</a>
+            <a href="index.html#home">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#journey">2026 Journey</a>
+            <a href="index.html#roundtable-2025">Roundtable 2025</a>
+            <details>
+                <summary>Tracks</summary>
+                <div>
+                    <a href="electronics.html">Electronics &amp; Smart Manufacturing</a>
+                    <a href="computing.html">Computing</a>
+                    <a href="telecommunications.html">Telecommunications</a>
+                    <a href="power-energy.html">Power &amp; Energy</a>
+                    <a href="biomed.html">Biomedical Engineering</a>
+                </div>
+            </details>
+            <a href="index.html#report">Final Report</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+    </div>
+</header>
+
+<main id="main">
+    <!-- ===================================================== -->
+    <!-- 01  HERO                                               -->
+    <!-- ===================================================== -->
+    <section id="home" class="chapter-hero">
+        <img class="hero-photo" src="res/images/2025/rt25-02.jpg" alt="" width="1600" height="1067" fetchpriority="high" decoding="async">
+        <span class="hero-veil" aria-hidden="true"></span>
+
+        <div class="wrap hero-inner">
+            <p class="hero-status"><b>New</b> 2026 Outcome Report released</p>
+            <p class="eyebrow hero-eyebrow">IEEE Sri Lanka Section</p>
+            <h1 class="display-hero hero-title">Triple Helix <span class="display-line text-accent">Sri Lanka</span></h1>
+            <p class="hero-sub">Industry-Academia-Government Roundtable</p>
+            <p class="hero-quote">"Catalyzing the Triple Helix Model of Innovation for the Digital Age of Sri Lanka"</p>
+
+            <!-- One primary action. The feedback form is the quiet second step. -->
+            <div class="hero-actions">
+                <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+                    Read the Final Report
+                </a>
+                <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-quiet">
+                    Share Your Feedback
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </a>
             </div>
         </div>
-    </header>
 
-    <main>
-        <section id="home" class="min-h-screen flex items-center justify-center text-center relative overflow-hidden">
-            <div class="absolute inset-0 z-0">
-                <div class="absolute inset-0 bg-brand-dark"></div>
-                <div class="absolute inset-0 bg-cover bg-center opacity-25" style="background-image: url('res/images/2025/rt25-02.jpg');"></div>
-                <div class="absolute inset-0 bg-gradient-to-b from-brand-dark via-brand-dark/70 to-brand-dark"></div>
-                <div class="absolute top-0 left-0 w-1/2 h-1/2 bg-brand-accent-blue/10 rounded-full filter blur-[150px] opacity-30"></div>
-                <div class="absolute bottom-0 right-0 w-1/2 h-1/2 bg-brand-accent-teal/10 rounded-full filter blur-[150px] opacity-30"></div>
-            </div>
-
-            <div class="container mx-auto px-6 py-24 z-10">
-                <a href="#report" class="inline-flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full border border-brand-accent-teal/50 bg-brand-accent-teal/10 text-sm text-gray-200 hover:border-brand-accent-teal transition duration-300">
-                    <span class="px-2 py-0.5 rounded-full bg-brand-accent-teal text-brand-dark text-xs font-bold uppercase">New</span>
-                    2026 Outcome Report released
-                    <i data-lucide="arrow-right" class="w-4 h-4 text-brand-accent-teal"></i>
+        <!-- Hero floor: 11px furniture, not a second row of buttons. -->
+        <div class="hero-rail">
+            <div class="wrap hero-rail-inner">
+                <a href="#report" class="hero-scroll" aria-label="Scroll to the 2026 outcome report">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
                 </a>
-                <p class="uppercase tracking-[0.25em] text-sm md:text-base text-brand-accent-teal font-semibold mb-6">
-                    IEEE Sri Lanka Section
-                </p>
-                <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-5 leading-tight">
-                    Triple Helix <span class="text-brand-accent-blue">Sri Lanka</span>
-                </h1>
-                <p class="text-2xl md:text-3xl font-semibold text-gray-100 mb-6">
-                    Industry-Academia-Government Roundtable
-                </p>
-                <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-3xl mx-auto italic">
-                    "Catalyzing the Triple Helix Model of Innovation for the Digital Age of Sri Lanka"
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-brand-accent-blue text-white font-semibold shadow-lg shadow-brand-accent-blue/30 hover:bg-brand-accent-teal transition duration-300">
-                        <i data-lucide="file-text" class="w-5 h-5"></i> Read the Final Report
-                    </a>
-                    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg border border-brand-accent-blue text-brand-accent-blue font-semibold hover:bg-brand-accent-blue hover:text-white transition duration-300">
-                        <i data-lucide="message-square-text" class="w-5 h-5"></i> Share Your Feedback
-                    </a>
-                </div>
-                <div class="flex flex-wrap gap-x-6 gap-y-2 justify-center mt-6 text-sm">
-                    <a href="#journey" class="inline-flex items-center gap-1 text-gray-400 hover:text-brand-accent-blue transition duration-300">
-                        Explore the 2026 Journey <i data-lucide="arrow-down" class="w-4 h-4"></i>
-                    </a>
-                    <a href="#roundtable-2025" class="inline-flex items-center gap-1 text-gray-400 hover:text-brand-accent-blue transition duration-300">
-                        IAG Roundtable 2025 <i data-lucide="arrow-down" class="w-4 h-4"></i>
-                    </a>
-                </div>
-                <!-- <div class="bg-brand-medium/50 backdrop-blur-sm border border-brand-light/50 rounded-lg p-6 max-w-2xl mx-auto inline-block shadow-xl">
-                    <div class="text-lg text-gray-200 space-y-3">
-                        <p class="flex items-center justify-center space-x-2">
-                            <i data-lucide="calendar" class="w-5 h-5 text-brand-accent-teal"></i>
-                            <span class="font-semibold text-white">Date:</span> &nbsp;24th November 2025
-                        </p>
-                        <p class="flex items-center justify-center space-x-2">
-                            <i data-lucide="map-pin" class="w-5 h-5 text-brand-accent-teal"></i>
-                            <span class="font-semibold text-white">Venue:</span> &nbsp;Waters Edge
-                        </p>
-                    </div>
-                </div> -->
+                <a href="#journey" class="rail-link">Explore the 2026 Journey
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                </a>
+                <a href="#roundtable-2025" class="rail-link">IAG Roundtable 2025
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                </a>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- ===================================================== -->
-        <!-- OUTCOME REPORT & FEEDBACK                              -->
-        <!-- ===================================================== -->
-        <section id="report" class="py-20 bg-brand-medium scroll-mt-16">
-            <div class="container mx-auto max-w-7xl px-6">
-                <div class="text-center mb-12">
-                    <p class="uppercase tracking-widest text-sm text-brand-accent-teal font-semibold mb-3">Triple Helix Sri Lanka 2026</p>
-                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Outcome Report &amp; Your Feedback</h2>
-                    <p class="text-lg text-gray-300 max-w-3xl mx-auto">
-                        The final report from this year's track roundtables is now available. Read it, then tell us whether its findings and recommendations reflect Sri Lanka's needs. Your input shapes the next steps.
-                    </p>
+    <!-- ===================================================== -->
+    <!-- 02  THE REPORT                                         -->
+    <!-- ===================================================== -->
+    <section id="report" class="chapter chapter-light">
+        <div class="wrap">
+            <div class="chapter-head reveal">
+                <p class="chapter-index">[ 02 ]</p>
+                <p class="eyebrow">Triple Helix Sri Lanka 2026</p>
+                <h2 class="display-chapter">Outcome Report &amp; Your Feedback</h2>
+                <p class="lede">
+                    The final report from this year's track roundtables is now available. Read it, then tell us whether its findings and recommendations reflect Sri Lanka's needs. Your input shapes the next steps.
+                </p>
+            </div>
+
+            <div class="cover-spread reveal">
+                <div>
+                    <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="cover-link">
+                        <img src="res/images/report-cover.jpg" alt="Cover of the Final Report: IEEE Triple Helix Sri Lanka 2026" width="1400" height="1980" loading="lazy" decoding="async">
+                    </a>
+                    <p class="cover-meta"><span>PDF</span> <span>1.9 MB</span> <span>Four tracks</span></p>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <!-- Step 1: Report -->
-                    <div class="relative overflow-hidden bg-gradient-to-br from-brand-accent-blue/20 via-brand-dark to-brand-accent-teal/10 p-6 sm:p-8 rounded-lg border-2 border-brand-accent-blue shadow-2xl shadow-brand-accent-blue/20 flex flex-col">
-                        <div class="flex items-center gap-3 mb-5">
-                            <span class="w-10 h-10 rounded-full bg-brand-accent-blue text-white font-bold flex items-center justify-center">1</span>
-                            <p class="text-brand-accent-blue font-bold">Read the report</p>
-                        </div>
-                        <div class="flex gap-4 items-start mb-6">
-                            <i data-lucide="file-text" class="w-12 h-12 text-brand-accent-teal flex-shrink-0"></i>
-                            <div>
-                                <h3 class="text-2xl font-semibold text-white mb-2">Final Report: IEEE Triple Helix Sri Lanka 2026</h3>
-                                <p class="text-gray-300">
-                                    Challenges, opportunities and recommendations from the Industry–Academia–Government roundtables across four sectors.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-2 mb-8">
-                            <span class="text-xs font-semibold px-3 py-1 rounded-full border border-brand-light text-gray-300">Computing</span>
-                            <span class="text-xs font-semibold px-3 py-1 rounded-full border border-brand-light text-gray-300">Electronics</span>
-                            <span class="text-xs font-semibold px-3 py-1 rounded-full border border-brand-light text-gray-300">Biomedical Engineering</span>
-                            <span class="text-xs font-semibold px-3 py-1 rounded-full border border-brand-light text-gray-300">Power &amp; Energy</span>
-                        </div>
-                        <div class="mt-auto flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
-                            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3.5 sm:py-4 rounded-lg bg-brand-accent-blue text-white text-base sm:text-lg font-semibold whitespace-nowrap shadow-lg shadow-brand-accent-blue/30 hover:bg-brand-accent-teal transition duration-300">
-                                <i data-lucide="book-open" class="w-5 h-5"></i> Read the Report <span class="hidden sm:inline text-xs font-normal opacity-80">(PDF, 1.9 MB)</span>
-                            </a>
-                            <a href="https://drive.google.com/file/d/1ZCr9_LjnJEN6ODx-PsG8o884ja-OKd1E/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 text-gray-400 hover:text-brand-accent-blue text-sm whitespace-nowrap transition duration-300">
-                                View on Google Drive <i data-lucide="external-link" class="w-4 h-4"></i>
-                            </a>
-                        </div>
+                <div>
+                    <p class="step-label"><b>1</b> Read the report</p>
+                    <h3 class="report-title">Final Report: IEEE Triple Helix Sri Lanka 2026</h3>
+                    <p class="lede">
+                        Challenges, opportunities and recommendations from the Industry–Academia–Government roundtables across four sectors.
+                    </p>
+
+                    <div class="chip-row">
+                        <span class="chip">Computing</span>
+                        <span class="chip">Electronics</span>
+                        <span class="chip">Biomedical Engineering</span>
+                        <span class="chip">Power &amp; Energy</span>
                     </div>
 
-                    <!-- Step 2: Feedback -->
-                    <div class="bg-brand-dark p-6 sm:p-8 rounded-lg border border-brand-light card-glow flex flex-col">
-                        <div class="flex items-center gap-3 mb-5">
-                            <span class="w-10 h-10 rounded-full bg-brand-accent-blue/15 text-brand-accent-blue font-bold flex items-center justify-center">2</span>
-                            <p class="text-brand-accent-blue font-bold">Share your feedback</p>
-                        </div>
-                        <h3 class="text-2xl font-semibold text-white mb-3">Help shape Sri Lanka's next steps</h3>
-                        <p class="text-gray-300 mb-5">
-                            Industry professionals, academics, government representatives and other stakeholders are invited to review the report and share their views.
-                        </p>
-                        <ul class="space-y-2 text-gray-300 mb-8">
-                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Rate how well the recommendations reflect national priorities</li>
-                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Suggest improvements to the findings</li>
-                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Propose priority topics for next year's roundtables</li>
-                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Join future Triple Helix discussions and working groups</li>
-                        </ul>
-                        <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="mt-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-brand-accent-blue text-brand-accent-blue font-semibold hover:bg-brand-accent-blue hover:text-white transition duration-300">
-                            <i data-lucide="message-square-text" class="w-5 h-5"></i> Share Your Feedback
+                    <div class="report-actions">
+                        <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+                            Read the Report <span class="btn-note">(PDF, 1.9 MB)</span>
+                        </a>
+                        <a href="https://drive.google.com/file/d/1ZCr9_LjnJEN6ODx-PsG8o884ja-OKd1E/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-quiet">
+                            View on Google Drive
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
                         </a>
                     </div>
                 </div>
             </div>
-        </section>
 
-        <section id="about" class="py-20 bg-brand-dark">
-            <div class="container mx-auto max-w-7xl px-6">
-                <div class="text-center mb-16">
-                    <p class="uppercase tracking-widest text-sm text-brand-accent-teal font-semibold mb-3">About the Initiative</p>
-                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Bridging Innovation: The Triple Helix Model in Action</h2>
-                    <p class="text-lg text-gray-300 max-w-3xl mx-auto mb-4">
-                        <b>Triple Helix Sri Lanka</b> is a national-level initiative led by the IEEE Sri Lanka Section to strengthen collaboration among <b>Industry, Academia, and Government</b>, addressing critical national challenges through innovation, knowledge-sharing, and policy-driven engagement.
-                    </p>
-                    <p class="text-lg text-gray-300 max-w-3xl mx-auto">
-                        It connects professionals, researchers, policymakers, universities, and industry stakeholders through structured discussions and collaborative activities, creating sustainable national impact.
-                    </p>
-                </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="bg-brand-medium p-8 rounded-lg shadow-2xl text-center border border-brand-light card-glow transform hover:-translate-y-2 transition-transform duration-300">
-                        <i data-lucide="factory" class="w-12 h-12 text-brand-accent-blue mx-auto mb-4"></i>
-                        <h3 class="text-2xl font-semibold text-white mb-3">Industry</h3>
-                        <p class="text-gray-300">
-                            Powering economic growth by turning research and innovation into real-world solutions and market value.
+            <!-- Feedback is the step after the report, not a rival to it. -->
+            <div class="followon reveal">
+                <div class="followon-grid">
+                    <div>
+                        <p class="step-label"><b>2</b> Share your feedback</p>
+                        <h3 class="report-title">Help shape Sri Lanka's next steps</h3>
+                        <p class="lede">
+                            Industry professionals, academics, government representatives and other stakeholders are invited to review the report and share their views.
                         </p>
+                        <div class="report-actions">
+                            <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-quiet">
+                                Share Your Feedback
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                            </a>
+                        </div>
                     </div>
-                    <div class="bg-brand-medium p-8 rounded-lg shadow-2xl text-center border border-brand-light card-glow transform hover:-translate-y-2 transition-transform duration-300">
-                         <i data-lucide="graduation-cap" class="w-12 h-12 text-brand-accent-teal mx-auto mb-4"></i>
-                        <h3 class="text-2xl font-semibold text-white mb-3">Academia</h3>
-                        <p class="text-gray-300">
-                            Advancing research, nurturing talent, and driving discovery to power next-generation technologies.
-                        </p>
-                    </div>
-                    <div class="bg-brand-medium p-8 rounded-lg shadow-2xl text-center border border-brand-light card-glow transform hover:-translate-y-2 transition-transform duration-300">
-                         <i data-lucide="landmark" class="w-12 h-12 text-yellow-400 mx-auto mb-4"></i>
-                        <h3 class="text-2xl font-semibold text-white mb-3">Government</h3>
-                        <p class="text-gray-300">
-                            Shaping policy, enabling investment, and aligning national priorities to build a strong and competitive innovation ecosystem.
-                        </p>
-                    </div>
-                </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12">
-                    <div class="bg-brand-medium/60 p-8 rounded-lg border border-brand-light">
-                        <h3 class="text-2xl font-semibold text-white mb-4 flex items-center gap-3">
-                            <i data-lucide="lightbulb" class="w-7 h-7 text-brand-accent-teal"></i> Why This Initiative Matters
-                        </h3>
-                        <p class="text-gray-300">
-                            Sri Lanka faces numerous technological, industrial, and policy-related challenges that need collaborative, multidisciplinary approaches. Triple Helix Sri Lanka creates a platform that bridges the gap between Industry, Academia, and Government while encouraging meaningful discussions and long-term partnerships.
-                        </p>
-                    </div>
-                    <div class="bg-brand-medium/60 p-8 rounded-lg border border-brand-light">
-                        <h3 class="text-2xl font-semibold text-white mb-4 flex items-center gap-3">
-                            <i data-lucide="target" class="w-7 h-7 text-brand-accent-blue"></i> Expected Outcomes
-                        </h3>
-                        <ul class="space-y-2 text-gray-300">
-                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Strengthened collaboration among key national sectors</li>
-                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Structured, domain-specific recommendations</li>
-                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>More industry–academia engagement opportunities</li>
-                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Contribution toward sustainable national development</li>
-                        </ul>
-                    </div>
+                    <ul class="tick-list">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Rate how well the recommendations reflect national priorities</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Suggest improvements to the findings</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Propose priority topics for next year's roundtables</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Join future Triple Helix discussions and working groups</span></li>
+                    </ul>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- ===================================================== -->
-        <!-- TRIPLE HELIX 2026: THREE-STAGE JOURNEY                 -->
-        <!-- ===================================================== -->
-        <section id="journey" class="py-20 bg-brand-medium">
-            <div class="container mx-auto max-w-7xl px-6">
-                <div class="text-center mb-14">
-                    <p class="uppercase tracking-widest text-sm text-brand-accent-teal font-semibold mb-3">Triple Helix 2026</p>
-                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">A Structured Three-Stage Journey</h2>
-                    <p class="text-lg text-gray-300 max-w-3xl mx-auto">
-                        From expert conversations to university roundtables to a national-level roundtable, each stage builds on the last to turn ideas into policy-ready recommendations.
+    <!-- ===================================================== -->
+    <!-- 03  WHAT THIS IS                                       -->
+    <!-- ===================================================== -->
+    <section id="about" class="chapter chapter-deep">
+        <div class="wrap">
+            <div class="chapter-head reveal">
+                <p class="chapter-index">[ 03 ]</p>
+                <p class="eyebrow">About the Initiative</p>
+                <h2 class="display-chapter">Bridging Innovation: The Triple Helix Model in Action</h2>
+                <p class="lede">
+                    <b>Triple Helix Sri Lanka</b> is a national-level initiative led by the IEEE Sri Lanka Section to strengthen collaboration among <b>Industry, Academia, and Government</b>, addressing critical national challenges through innovation, knowledge-sharing, and policy-driven engagement.
+                </p>
+                <p class="lede">
+                    It connects professionals, researchers, policymakers, universities, and industry stakeholders through structured discussions and collaborative activities, creating sustainable national impact.
+                </p>
+            </div>
+
+            <div class="col-grid reveal">
+                <div class="col-item">
+                    <p class="col-num">01</p>
+                    <h3 class="col-name">Industry</h3>
+                    <p class="col-body">
+                        Powering economic growth by turning research and innovation into real-world solutions and market value.
                     </p>
                 </div>
-
-                <!-- Stage overview -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
-                    <a href="#stage-podcast" class="block bg-brand-dark p-6 rounded-lg border border-brand-light hover:border-brand-accent-blue transition duration-300">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-brand-accent-blue font-bold">Stage 01</span>
-                            <!-- <span class="text-xs font-semibold px-2 py-1 rounded-full bg-emerald-500/15 text-emerald-400">Completed</span> -->
-                        </div>
-                        <i data-lucide="mic" class="w-8 h-8 text-brand-accent-teal mb-3"></i>
-                        <h3 class="text-xl font-semibold text-white mb-2">Expert Podcast</h3>
-                        <p class="text-gray-400 text-sm">Expert insights on the challenges and opportunities for Industry–Academia–Government collaboration.</p>
-                        <span class="inline-flex items-center gap-1 text-brand-accent-blue text-sm font-semibold mt-3"><i data-lucide="play-circle" class="w-4 h-4"></i> Watch the podcast</span>
-                    </a>
-                    <a href="#stage-roundtables" class="block bg-brand-dark p-6 rounded-lg border border-brand-light hover:border-brand-accent-blue transition duration-300">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-brand-accent-blue font-bold">Stage 02</span>
-                            <!-- <span class="text-xs font-semibold px-2 py-1 rounded-full bg-emerald-500/15 text-emerald-400">Completed</span> -->
-                        </div>
-                        <i data-lucide="users" class="w-8 h-8 text-brand-accent-teal mb-3"></i>
-                        <h3 class="text-xl font-semibold text-white mb-2">Track Roundtables</h3>
-                        <p class="text-gray-400 text-sm">Track-specific discussions held at universities with IEEE Student Branches and stakeholders.</p>
-                    </a>
-                    <a href="#stage-iag" class="block bg-brand-dark p-6 rounded-lg border border-brand-light hover:border-brand-accent-blue transition duration-300">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-brand-accent-blue font-bold">Stage 03</span>
-                            <!-- <span class="text-xs font-semibold px-2 py-1 rounded-full bg-yellow-400/15 text-yellow-300">Upcoming</span> -->
-                        </div>
-                        <i data-lucide="landmark" class="w-8 h-8 text-brand-accent-teal mb-3"></i>
-                        <h3 class="text-xl font-semibold text-white mb-2">IAG Roundtable 2026</h3>
-                        <p class="text-gray-400 text-sm">Launching the final consolidated outcome report with policymakers.</p>
-                        <span class="inline-flex items-center gap-1 text-emerald-400 text-sm font-semibold mt-3"><i data-lucide="check-circle-2" class="w-4 h-4"></i> Final report completed</span>
-                    </a>
+                <div class="col-item">
+                    <p class="col-num">02</p>
+                    <h3 class="col-name">Academia</h3>
+                    <p class="col-body">
+                        Advancing research, nurturing talent, and driving discovery to power next-generation technologies.
+                    </p>
                 </div>
-
-                <!-- Stage 01: Podcast -->
-                <div id="stage-podcast" class="mb-24 scroll-mt-24">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-10">
-                    <img src="res/images/2026/podcast.jpeg" alt="Triple Helix Sri Lanka Podcast recording" loading="lazy" data-lightbox
-                         class="w-full aspect-[4/3] object-cover rounded-lg shadow-2xl border border-brand-light">
-                    <div>
-                        <p class="text-brand-accent-blue font-bold mb-2">Stage 01 · Expert Podcast</p>
-                        <h3 class="text-3xl font-bold text-white mb-4">Triple Helix Sri Lanka Podcast</h3>
-                        <p class="text-gray-300 mb-6">
-                            The journey began with an expert podcast exploring how IEEE can support Industry, Academia, and Government collaboration in Sri Lanka, setting the direction for the track discussions that followed.
-                        </p>
-                        <ul class="space-y-2 text-gray-300">
-                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Share insights and professional experiences</li>
-                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Identify domain-specific challenges</li>
-                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Initiate discussion and idea generation</li>
-                            <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Support the development of track-wise reports</li>
-                        </ul>
-                    </div>
+                <div class="col-item">
+                    <p class="col-num">03</p>
+                    <h3 class="col-name">Government</h3>
+                    <p class="col-body">
+                        Shaping policy, enabling investment, and aligning national priorities to build a strong and competitive innovation ecosystem.
+                    </p>
                 </div>
+            </div>
 
-                    <!-- Podcast video -->
-                    <div class="bg-brand-dark rounded-lg border border-brand-light p-3 md:p-4 shadow-2xl">
-                        <!-- Click-to-play: js/script.js swaps this link for the YouTube player on click.
-                             (Without JS, or when the page is opened from disk, it opens the video on YouTube.) -->
-                        <div class="relative w-full aspect-video rounded-md overflow-hidden bg-black">
-                            <a href="https://www.youtube.com/watch?v=hnaqacdmXo4" target="_blank" rel="noopener"
-                               data-youtube="hnaqacdmXo4" data-youtube-title="Triple Helix Sri Lanka Podcast"
-                               class="group absolute inset-0 block" aria-label="Play video: Triple Helix Sri Lanka Podcast">
-                                <img src="https://i.ytimg.com/vi/hnaqacdmXo4/maxresdefault.jpg" alt="" loading="lazy"
-                                     onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/hnaqacdmXo4/hqdefault.jpg';"
-                                     class="w-full h-full object-cover transition duration-300 group-hover:scale-[1.02] group-hover:brightness-110">
-                                <span class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition duration-300"></span>
-                                <span class="absolute inset-0 flex items-center justify-center">
-                                    <span class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-red-600 group-hover:bg-red-500 shadow-2xl flex items-center justify-center transition duration-300 group-hover:scale-110">
-                                        <i data-lucide="play" class="w-8 h-8 md:w-10 md:h-10 text-white fill-white ml-1"></i>
-                                    </span>
+            <div class="split reveal">
+                <div>
+                    <h3>Why This Initiative Matters</h3>
+                    <p>
+                        Sri Lanka faces numerous technological, industrial, and policy-related challenges that need collaborative, multidisciplinary approaches. Triple Helix Sri Lanka creates a platform that bridges the gap between Industry, Academia, and Government while encouraging meaningful discussions and long-term partnerships.
+                    </p>
+                </div>
+                <div>
+                    <h3>Expected Outcomes</h3>
+                    <ul class="tick-list">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Strengthened collaboration among key national sectors</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Structured, domain-specific recommendations</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>More industry–academia engagement opportunities</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Contribution toward sustainable national development</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 04  HOW IT WAS MADE: the three-stage journey           -->
+    <!--     Pinned rail on the left, stage panels on the right -->
+    <!-- ===================================================== -->
+    <section id="journey" class="chapter chapter-light">
+        <div class="wrap">
+            <div class="chapter-head reveal">
+                <p class="chapter-index">[ 04 ]</p>
+                <p class="eyebrow">Triple Helix 2026</p>
+                <h2 class="display-chapter">A Structured Three-Stage Journey</h2>
+                <p class="lede">
+                    From expert conversations to university roundtables to a national-level roundtable, each stage builds on the last to turn ideas into policy-ready recommendations.
+                </p>
+            </div>
+
+            <div class="pinned" data-pinned>
+                <div class="pin-rail">
+                    <p class="pin-counter"><b data-pin-counter>01</b> / 03</p>
+                    <ol class="pin-list">
+                        <li class="pin-step" data-pin-step>
+                            <a href="#stage-podcast">
+                                <span class="pin-num">Stage 01</span>
+                                <span>
+                                    <span class="pin-name">Expert Podcast</span>
+                                    <span class="pin-note">Expert insights on the challenges and opportunities for Industry–Academia–Government collaboration.</span>
+                                    <span class="pin-go">Watch the podcast</span>
                                 </span>
                             </a>
-                        </div>
-                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mt-3 px-1">
-                            <p class="text-sm text-gray-400 flex items-center gap-2"><i data-lucide="mic" class="w-4 h-4 text-brand-accent-teal"></i> Watch the full Triple Helix Sri Lanka Podcast</p>
-                            <a href="https://www.youtube.com/watch?v=hnaqacdmXo4" target="_blank" rel="noopener noreferrer" class="text-brand-accent-blue hover:text-brand-accent-teal text-sm inline-flex items-center gap-1">
-                                Watch on YouTube <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </li>
+                        <li class="pin-step" data-pin-step>
+                            <a href="#stage-roundtables">
+                                <span class="pin-num">Stage 02</span>
+                                <span>
+                                    <span class="pin-name">Track Roundtables</span>
+                                    <span class="pin-note">Track-specific discussions held at universities with IEEE Student Branches and stakeholders.</span>
+                                </span>
                             </a>
-                        </div>
-                    </div>
+                        </li>
+                        <li class="pin-step" data-pin-step>
+                            <a href="#stage-iag">
+                                <span class="pin-num">Stage 03</span>
+                                <span>
+                                    <span class="pin-name">IAG Roundtable 2026</span>
+                                    <span class="pin-note">Launching the final consolidated outcome report with policymakers.</span>
+                                    <span class="pin-go">Final report completed</span>
+                                </span>
+                            </a>
+                        </li>
+                    </ol>
                 </div>
 
+                <div class="pin-panels">
+                    <!-- Stage 01 -->
+                    <article class="pin-panel" id="stage-podcast" data-pin-panel>
+                        <figure class="pin-figure">
+                            <img src="res/images/2026/podcast.jpeg" alt="Triple Helix Sri Lanka Podcast recording" width="1600" height="1200" loading="lazy" decoding="async" data-lightbox>
+                        </figure>
+                        <p class="eyebrow">Stage 01 · Expert Podcast</p>
+                        <h3 class="pin-title">Triple Helix Sri Lanka Podcast</h3>
+                        <p class="pin-body">
+                            The journey began with an expert podcast exploring how IEEE can support Industry, Academia, and Government collaboration in Sri Lanka, setting the direction for the track discussions that followed.
+                        </p>
+                        <ul class="tick-list">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Share insights and professional experiences</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Identify domain-specific challenges</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Initiate discussion and idea generation</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Support the development of track-wise reports</span></li>
+                        </ul>
+
+                        <!-- Click-to-play: js/site.js swaps this link for the YouTube
+                             player on click. Without JS, or when the page is opened
+                             from disk, it opens the video on YouTube. -->
+                        <div class="video-plate video-block">
+                            <a href="https://www.youtube.com/watch?v=hnaqacdmXo4" target="_blank" rel="noopener"
+                               data-youtube="hnaqacdmXo4" data-youtube-title="Triple Helix Sri Lanka Podcast"
+                               aria-label="Play video: Triple Helix Sri Lanka Podcast">
+                                <img src="https://i.ytimg.com/vi/hnaqacdmXo4/maxresdefault.jpg" alt="" loading="lazy" decoding="async"
+                                     onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/hnaqacdmXo4/hqdefault.jpg';">
+                                <span class="play-badge"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.5v15l13-7.5z"/></svg></span></span>
+                            </a>
+                        </div>
+                        <div class="video-caption">
+                            <p>Watch the full Triple Helix Sri Lanka Podcast</p>
+                            <a href="https://www.youtube.com/watch?v=hnaqacdmXo4" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+                        </div>
+                    </article>
+
+                    <!-- Stage 02. The four-tab 2026 gallery itself is the block below
+                         this chapter; Task 6 moves it into chapter 05. -->
+                    <article class="pin-panel" data-pin-panel>
+                        <figure class="pin-figure">
+                            <img src="res/images/2026/computing/computing-01.jpg" alt="Computing track roundtable participants group photo" width="1600" height="1067" loading="lazy" decoding="async" data-lightbox>
+                        </figure>
+                        <p class="eyebrow">Stage 02 · University Roundtables</p>
+                        <h3 class="pin-title">Track Roundtables</h3>
+                        <div class="report-actions">
+                            <a href="#stage-roundtables" class="btn-quiet">
+                                Photos from the four track roundtables
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Stage 03 -->
+                    <article class="pin-panel" id="stage-iag" data-pin-panel>
+                        <p class="eyebrow">Stage 03 · IAG RT 2026</p>
+                        <h3 class="pin-title">Industry–Academia–Government Roundtable 2026</h3>
+                        <p class="pin-body">
+                            The IEEE Industry–Academia–Government Roundtable 2026 presented and launched the final consolidated report with high-level national stakeholders, driving policy-level discussion and strategic impact.
+                        </p>
+                        <ul class="tick-list">
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>Present consolidated outcomes and reports</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg><span>Facilitate strategic discussions</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 7h18M7 7l-4 7h8zM17 7l-4 7h8z"/></svg><span>Encourage policy-level engagement</span></li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a2 2 0 0 1 0-2.8l.4-.4a2.8 2.8 0 0 1 4 0L22 8"/><path d="M21 3h-4.5a2 2 0 0 0-1.4.6L13 5.6"/><path d="M3 4h5.5a2 2 0 0 1 1.4.6l5.3 5.3a1 1 0 0 1 0 1.4l-1.4 1.4a1 1 0 0 1-1.4 0L8 8"/></svg><span>Promote long-term national collaboration</span></li>
+                        </ul>
+
+                        <div class="stage-note">
+                            <p class="stage-note-head">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.8 10A10 10 0 1 1 17 3.3"/><path d="m9 11 3 3L22 4"/></svg>
+                                Final report completed
+                            </p>
+                            <div class="stage-note-actions">
+                                <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-primary">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+                                    Read the Report
+                                </a>
+                                <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-quiet">
+                                    Share Your Feedback
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         Moved here unchanged from inside the old #journey section: the
+         four-tab 2026 roundtable gallery. Task 6 rebuilds it as part of
+         chapter 05 (Tracks), which is where this chapter about the tracks
+         belongs; the id travels with the content. Everything below this
+         comment is pre-rebuild markup that Task 6 owns.
+         ===================================================================== -->
+    <section class="chapter chapter-light">
+        <div class="wrap">
                 <!-- Stage 02: Track roundtables -->
                 <div id="stage-roundtables" class="mb-24 scroll-mt-24" data-tabs>
                     <div class="text-center mb-10">
@@ -556,43 +617,9 @@
                         </div>
                     </div>
                 </div>
+        </div>
+    </section>
 
-                <!-- Stage 03: IAG Roundtable 2026 -->
-                <div id="stage-iag" class="scroll-mt-24 bg-brand-dark/70 rounded-lg border border-brand-light/50 p-8 md:p-12">
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 items-center">
-                        <div class="lg:col-span-2">
-                            <div class="flex items-center gap-3 mb-2">
-                                <p class="text-brand-accent-blue font-bold">Stage 03 · IAG RT 2026</p>
-                                <!-- <span class="text-xs font-semibold px-2 py-1 rounded-full bg-yellow-400/15 text-yellow-300">Upcoming</span> -->
-                            </div>
-                            <h3 class="text-3xl font-bold text-white mb-4">Industry–Academia–Government Roundtable 2026</h3>
-                            <p class="text-gray-300">
-                                The IEEE Industry–Academia–Government Roundtable 2026 will present and launch the final consolidated report with high-level national stakeholders, driving policy-level discussion and strategic impact.
-                            </p>
-                            <div class="mt-6 p-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10">
-                                <p class="flex items-center gap-2 text-emerald-400 font-semibold mb-3">
-                                    <i data-lucide="check-circle-2" class="w-5 h-5"></i> Final report completed
-                                </p>
-                                <div class="flex flex-col sm:flex-row gap-3">
-                                    <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-brand-accent-blue text-white text-sm font-semibold hover:bg-brand-accent-teal transition duration-300">
-                                        <i data-lucide="file-text" class="w-4 h-4"></i> Read the Report
-                                    </a>
-                                    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-brand-accent-blue text-brand-accent-blue text-sm font-semibold hover:bg-brand-accent-blue hover:text-white transition duration-300">
-                                        <i data-lucide="message-square-text" class="w-4 h-4"></i> Share Your Feedback
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <ul class="space-y-3 text-gray-300">
-                            <li class="flex gap-2"><i data-lucide="file-text" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Present consolidated outcomes and reports</li>
-                            <li class="flex gap-2"><i data-lucide="messages-square" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Facilitate strategic discussions</li>
-                            <li class="flex gap-2"><i data-lucide="scale" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Encourage policy-level engagement</li>
-                            <li class="flex gap-2"><i data-lucide="handshake" class="w-5 h-5 text-brand-accent-teal flex-shrink-0 mt-0.5"></i>Promote long-term national collaboration</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
 
         <!-- ===================================================== -->
         <!-- IAG ROUNDTABLE 2025                                    -->
@@ -1032,42 +1059,36 @@
         </section>
     </main>
 
-    <!-- Floating feedback button (shown after scrolling past the hero) -->
-    <div id="feedback-fab" class="hidden fixed bottom-5 right-5 z-40 items-center gap-1 rounded-full bg-brand-dark border border-brand-accent-blue shadow-2xl shadow-black/40 pl-1">
-        <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 pl-4 pr-2 py-3 text-brand-accent-blue font-semibold text-sm hover:text-white transition">
-            <i data-lucide="message-square-text" class="w-5 h-5"></i> Give Feedback
-        </a>
-        <button type="button" data-fab-close class="p-2 mr-1 rounded-full text-gray-400 hover:text-white hover:bg-white/10" aria-label="Hide feedback button">
-            <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-    </div>
-
-    <footer class="bg-brand-dark py-8 border-t border-brand-light/50">
-        <div class="container mx-auto max-w-7xl px-6 text-center text-gray-400">
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div>
+            <p class="footer-tagline">Advancing Technology for Humanity</p>
             <p>&copy; 2026 IEEE Sri Lanka Section. All rights reserved.</p>
-            <p class="text-sm mt-2">
-                Advancing Technology for Humanity
-            </p>
-            <p class="text-sm mt-2">
-                Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer" class="text-brand-accent-blue hover:text-brand-accent-teal underline">IEEE Sri Lanka Section</a>
-            </p>
         </div>
-    </footer>
-
-    <!-- Photo lightbox (opened by clicking any gallery photo) -->
-    <div id="lightbox" class="hidden fixed inset-0 z-[60] bg-black/90 items-center justify-center p-4 flex-col" role="dialog" aria-modal="true" aria-label="Photo viewer">
-        <button type="button" class="absolute top-4 right-4 p-2 text-white/80 hover:text-white" aria-label="Close photo viewer">
-            <i data-lucide="x" class="w-8 h-8"></i>
-        </button>
-        <img src="" alt="" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl">
-        <p data-lightbox-caption class="text-gray-300 text-sm mt-4 text-center"></p>
+        <p>Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer">IEEE Sri Lanka Section</a></p>
     </div>
+</footer>
 
-    <script>
-        lucide.createIcons();
-    </script>
+<!-- Photo lightbox (opened by clicking any img[data-lightbox]) -->
+<div id="lightbox" class="hidden fixed inset-0 z-[60] bg-black/90 items-center justify-center p-4 flex-col" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" class="absolute top-4 right-4 p-2 text-white/80 hover:text-white" aria-label="Close photo viewer">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <img src="" alt="" class="max-w-full max-h-[85vh] object-contain rounded-lg">
+    <p data-lightbox-caption class="text-white/70 text-sm mt-4 text-center"></p>
+</div>
+
+<!-- Floating feedback button: shown after scrolling past #home, hidden while
+     #report is on screen, dismissible for the session. -->
+<div id="feedback-fab" class="hidden fixed bottom-5 right-5 z-40 items-center gap-1 rounded-full bg-raised text-ink border border-accent pl-1">
+    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer"
+       class="inline-flex items-center gap-2 pl-4 pr-2 py-3 text-accent font-semibold text-sm hover:text-ink transition">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Give Feedback
+    </a>
+    <button type="button" data-fab-close class="p-2 mr-1 rounded-full text-ink-muted hover:text-ink" aria-label="Hide feedback button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+</div>
+
 </body>
-
 </html>
-
