@@ -46,6 +46,10 @@ function init() {
         const setOpen = (open) => {
             menu.classList.toggle('is-open', open);
             btn.setAttribute('aria-expanded', open);
+            // The sheet is a fixed overlay under .js-ready, so the page
+            // behind it must not scroll. A class, not an inline style, so
+            // this never fights the lightbox's own body.style.overflow.
+            doc.documentElement.classList.toggle('menu-open', open);
         };
         setOpen(false);
         btn.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
@@ -75,6 +79,27 @@ function init() {
     // off and the menu simply stays visible, so no link is ever unreachable.
     // Everything below this point is non-critical to navigation.
     doc.documentElement.classList.add('js-ready');
+
+    // =======================================================
+    // 3b. FLOATING HEADER
+    // The bar's default styling IS the material (translucent + blur +
+    // scroll-edge gradient), so a page without this script still has a
+    // readable bar. Only on a page that opens with the dark hero does the
+    // bar get to float transparent: .header-dynamic unlocks that, and
+    // .is-top is on while the hero is still passing under the bar.
+    // =======================================================
+    const header = doc.querySelector('.site-header');
+    const heroSection = doc.querySelector('.chapter-hero');
+    if (header && heroSection) {
+        doc.documentElement.classList.add('header-dynamic');
+        const syncHeader = () => {
+            // Transparent only while the hero still covers the bar's own band.
+            header.classList.toggle('is-top', heroSection.getBoundingClientRect().bottom > header.offsetHeight + 8);
+        };
+        syncHeader();
+        window.addEventListener('scroll', syncHeader, { passive: true });
+        window.addEventListener('resize', syncHeader);
+    }
 
     // =======================================================
     // 4. CAROUSELS
