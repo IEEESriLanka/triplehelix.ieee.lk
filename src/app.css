@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Night is a data-theme on <html>; the boot script (a later task) sets it. */
+@custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));
+
+/* static: emit every token even when no utility uses it yet, so the night
+   overrides below always have a matching light default. */
+@theme static {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #FAFAF9;
+  --color-raised: #FFFFFF;
+  --color-ink: #0A0A0A;
+  --color-ink-muted: #55606E;
+  --color-rule: #E2E5E9;
+  --color-accent: #00629B;
+  --color-deep: #00385E;
+}
+
+[data-theme="night"] {
+  color-scheme: dark;
+  --color-paper: #080C14;
+  --color-raised: #0F1724;
+  --color-ink: #F4F6F8;
+  --color-ink-muted: #9BA7B6;
+  --color-rule: #1C2736;
+  --color-accent: #00A3E0;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+}
+
+/* Display type: Outfit at 500 (600 via font-semibold), never for running text. */
+@layer components {
+  .display-hero,
+  .display-chapter,
+  .display-sub {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .display-hero {
+    font-size: clamp(68px, 10vw, 128px);
+  }
+
+  /* The hero passes 90px at a 900px viewport; tighten from there. */
+  @media (min-width: 900px) {
+    .display-hero {
+      letter-spacing: -0.038em;
+    }
+  }
+
+  .display-chapter {
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 1.02;
+  }
+
+  .display-sub {
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.1;
+  }
+
+  /* Running text measure, about 68 characters. */
+  .measure {
+    max-width: 68ch;
+  }
+}
