@@ -1,8 +1,38 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en" data-theme="light" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ONE script block: THEME_BOOT sets data-theme, REVEAL_BOOT sets js-on
+         before paint then removes it after 2.5s unless js/site.js clears
+         window.__revealTimer. Keep it first so nothing paints before it. -->
+<script>
+(function () {
+  var t = null;
+  try {
+    var s = window.localStorage.getItem('theme');
+    if (s === 'light' || s === 'night') t = s;
+  } catch (e) {}
+  if (!t) {
+    try {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'light';
+    } catch (e) {
+      t = 'light';
+    }
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js-on');
+  window.__revealTimer = setTimeout(function () {
+    window.__revealGaveUp = true;
+    root.classList.remove('js-on');
+  }, 2500);
+})();
+</script>
     <!-- SEO & social -->
     <title>Computing Track | Triple Helix Sri Lanka 2026</title>
     <meta name="description" content="Computing track of Triple Helix Sri Lanka 2026, the IEEE Sri Lanka Section Industry–Academia–Government Roundtable: bridging academia and industry through digital synergy.">
@@ -31,314 +61,379 @@
     <meta name="twitter:description" content="Computing track of Triple Helix Sri Lanka 2026, the IEEE Sri Lanka Section Industry–Academia–Government Roundtable: bridging academia and industry through digital synergy.">
     <meta name="twitter:image" content="https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg">
     <!-- /SEO & social -->
-    
-    <!-- Tailwind CDN loading -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tailwind custom theme configuration -->
-    <script src="js/tailwinf.config.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+    <script type="module" src="js/site.js"></script>
 </head>
-<body class="bg-brand-dark text-gray-300 antialiased">
+<body>
 
-    <header class="bg-brand-dark/90 backdrop-blur-md sticky top-0 z-50 shadow-lg border-b border-brand-light/50">
-        <nav class="container mx-auto max-w-7xl px-6 py-4 flex justify-between items-center">
-            <a href="index.html" class="text-xl font-bold text-white tracking-tight">
-                Triple Helix <span class="text-brand-accent-blue">Sri Lanka</span>
-            </a>
-            <div class="hidden md:flex space-x-6 items-center">
-                <a href="index.html#home" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Home</a>
-                <div class="relative group">
-                    <a href="index.html#tracks" class="text-brand-accent-blue transition duration-300 inline-flex items-center space-x-1">
-                        <span>Tracks</span>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-brand-accent-blue group-hover:text-brand-accent-blue"></i>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- Three things only: the lockup, the theme toggle, the menu button. The bar
+     floats transparent over the hero and materialises once the page scrolls
+     (js/site.js adds .header-dynamic and toggles .is-top). With no script the
+     bar is the materialised version from the start, so it is never an
+     unreadable transparent strip over light content. -->
+<header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" class="brand" aria-label="Triple Helix Sri Lanka, home">
+            <img class="logo-mark" src="res/images/logo/ieee-sl-logo-horizontal.png" width="3703" height="556" alt="IEEE Sri Lanka Section">
+            <span class="brand-rule" aria-hidden="true"></span>
+            <span class="brand-text">
+                <span class="brand-word">Triple Helix</span>
+                <span class="brand-sub">Sri Lanka</span>
+            </span>
+        </a>
+
+        <div class="nav-actions">
+            <!-- Hidden until js-ready (needs script). aria-pressed is true while night is showing. -->
+            <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Night theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+
+            <button type="button" id="mobile-menu-button" class="icon-btn menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu">
+                <span class="menu-btn-bars" aria-hidden="true"><span></span><span></span></span>
+                <span class="menu-btn-label" aria-hidden="true">Menu</span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<!-- Menu sheet: shown to everyone without JS (plain block flow); with JS it
+     collapses and opens as an overlay from the menu button, at every width. -->
+<div id="mobile-menu" class="mobile-menu">
+    <div class="mobile-menu-inner">
+        <div class="menu-actions">
+            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-pill btn-pill-solid">Read the Final Report</a>
+            <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-pill">Give Feedback on the Report</a>
+        </div>
+
+        <div class="menu-cols">
+            <div class="menu-col">
+                <p class="menu-head">Triple Helix</p>
+                <a href="index.html#home">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#journey">2026 Journey</a>
+                <a href="index.html#roundtable-2025">Roundtable 2025</a>
+                <a href="index.html#report">Final Report</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+            <div class="menu-col">
+                <a class="menu-head menu-head-link" href="index.html#tracks">Tracks</a>
+                <a href="electronics.html">Electronics &amp; Smart Manufacturing</a>
+                <a href="computing.html" aria-current="page">Computing</a>
+                <a href="telecommunications.html">Telecommunications</a>
+                <a href="power-energy.html">Power &amp; Energy</a>
+                <a href="biomed.html">Biomedical Engineering</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main id="main">
+    <!-- Opener: the track's name, then the 2026 report as the one primary action. -->
+    <section id="track-details" class="chapter chapter-deep">
+        <span class="deep-glow" aria-hidden="true"></span>
+        <div class="wrap">
+            <a href="index.html#tracks" class="rail-link reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 19l-7-7 7-7"/></svg> All tracks</a>
+
+            <div class="chapter-head mt-10 reveal">
+                <p class="chapter-index">[ Track 02 / 05 ]</p>
+                <p class="eyebrow">Triple Helix Sri Lanka</p>
+                <h1 class="display-hero text-[clamp(1.75rem,8vw,5.5rem)] max-w-[18ch] break-words hyphens-auto">Computing Track</h1>
+                <p class="lede text-ink">Bridging Academia and Industry through Digital Synergy</p>
+            </div>
+
+            <div class="mt-2 pt-8 border-t border-rule reveal">
+                <p class="measure text-ink"><span class="font-semibold">The Triple Helix Sri Lanka 2026 final report is out.</span> Read it and share your feedback.</p>
+                <div class="report-actions mt-6">
+                    <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+                        Read the Report <span class="btn-note">(2026, PDF, 1.9 MB)</span>
                     </a>
-                    <div class="absolute left-1/2 -translate-x-1/2 mt-0 w-64 rounded-md shadow-2xl z-20 hidden group-hover:block 
-                                bg-brand-medium border border-brand-light/50 backdrop-blur-sm overflow-hidden">
-                        <a href="electronics.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150 border-b border-brand-dark/50">
-                            Electronics and Smart Manufacturing
-                        </a>
-                        <a href="#track-details" class="block px-4 py-3 text-sm text-brand-accent-blue bg-brand-light transition duration-150 border-b border-brand-dark/50">
-                            Computing
-                        </a>
-                        <a href="power-energy.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150">
-                            Power and Energy
-                        </a>
-                        <a href="telecommunications.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150">
-                            Telecommunications
-                        </a>
-                        <a href="biomed.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150">
-                            Biomedical Engineering
-                        </a>
-                    </div>
+                    <a href="https://drive.google.com/drive/folders/1ejK6s82bJX9XwZi_JZZU6JoBK9e7AbCC?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-quiet">
+                        View on Google Drive
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                    </a>
+                    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-quiet">
+                        Share Your Feedback
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </a>
                 </div>
-                <a href="index.html#agenda" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Program</a>
-                <a href="index.html#contact" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Contact</a>
-                
-                <a href="https://drive.google.com/file/d/1tBEUuG_5ZCPmpTQt3VJMpWWV-VPZub0K/view?usp=drive_link" target="_blank"
-                   class="inline-block px-4 py-2 text-sm font-semibold rounded-md shadow-lg 
-                          bg-brand-accent-blue text-white 
-                          hover:bg-brand-accent-teal transition duration-300 transform hover:scale-105 ml-4">
-                    Download Report
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 reveal">
+                <p class="step-label">Previous edition</p>
+                <a href="https://drive.google.com/file/d/1tBEUuG_5ZCPmpTQt3VJMpWWV-VPZub0K/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-quiet">
+                    Download Report <span class="btn-note">the 2025 report, on Google Drive</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
                 </a>
             </div>
-            <div class="md:hidden">
-                <button id="mobile-menu-button" class="text-white focus:outline-none">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-                </button>
+        </div>
+    </section>
+
+    <!-- 01 Overview and 02 Key Discussion Points: one light chapter. -->
+    <section id="overview" class="chapter chapter-light">
+        <div class="wrap">
+            <div class="head-pair items-start reveal">
+                <div class="chapter-head chapter-head-tight">
+                    <p class="chapter-index">[ 01 ]</p>
+                    <p class="eyebrow">The track</p>
+                    <h2 class="display-chapter">Overview</h2>
+                </div>
+                <div class="head-pair-body">
+                    <p class="lede text-ink">The Computing Track focuses on creating a unified platform that connects universities, industries, and government to drive innovation and employability. It highlights the need to move beyond informal collaborations toward structured, tech-driven partnerships that transform student ideas into real-world solutions. By aligning curriculum with industry needs, promoting soft-skill development, and encouraging mentorship and innovation, this track envisions a future where Sri Lanka’s graduates are not just job-ready, but innovation-ready, leading the nation’s digital transformation.</p>
+                </div>
+            </div>
+
+            <div id="discussion" class="chapter-head mt-16 md:mt-24 reveal">
+                <p class="chapter-index">[ 02 ]</p>
+                <p class="eyebrow">From the roundtable</p>
+                <h2 class="display-chapter">Key Discussion Points</h2>
+            </div>
+            <ol class="border-t border-rule reveal">
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">01</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Collaboration & Industry Readiness</h3>
+                    <p class="text-ink-muted measure">Academic–industry links are mostly informal. A national digital platform is needed to streamline collaborations, align internships, and turn student ideas into real innovations.</p>
+                </li>
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">02</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Academic & Skill Development</h3>
+                    <p class="text-ink-muted measure">Students repeat similar projects and lack full-system knowledge. Universities must close the gap between teaching and industry needs, especially in data and cloud technologies.</p>
+                </li>
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">03</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Curriculum & Policy</h3>
+                    <p class="text-ink-muted measure">Strengthen core subjects, integrate industry projects, and update curricula faster with micro-certifications and flexible, skill-based learning paths.</p>
+                </li>
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">04</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Soft Skills & Growth</h3>
+                    <p class="text-ink-muted measure">Focus on communication, teamwork, creativity, and leadership. Encourage innovation and recognize industry mentors who guide students.</p>
+                </li>
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">05</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Research & Innovation</h3>
+                    <p class="text-ink-muted measure">Boost research funding, reduce patent costs, and involve SMEs and startups to drive long-term innovation and hands-on learning.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 03 Action Items -->
+    <section id="action-items" class="chapter chapter-deep">
+        <span class="deep-glow" aria-hidden="true"></span>
+        <div class="wrap">
+            <div class="chapter-head reveal">
+                <p class="chapter-index">[ 03 ]</p>
+                <p class="eyebrow">Recommendations</p>
+                <h2 class="display-chapter">Action Items</h2>
+            </div>
+            <div class="grid gap-x-12 gap-y-10 md:grid-cols-2 xl:grid-cols-3 reveal">
+                <div class="pt-6 border-t border-rule">
+                    <p class="col-num">01</p>
+                    <h3 class="mt-4 font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">For Universities</h3>
+                    <ul class="tick-list mt-5">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Create a national platform for internships and projects.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Add soft skills and cloud-based projects to courses.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Use GitHub and practical tests for fair project evaluation.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Emphasize problem-solving and adaptability over rote learning.</span></li>
+                    </ul>
+                </div>
+                <div class="pt-6 border-t border-rule">
+                    <p class="col-num">02</p>
+                    <h3 class="mt-4 font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">For Industry</h3>
+                    <ul class="tick-list mt-5">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Share real-world challenges through hackathons and projects.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Offer certifications to close skill gaps.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Mentor startups and student innovators.</span></li>
+                    </ul>
+                </div>
+                <div class="pt-6 border-t border-rule">
+                    <p class="col-num">03</p>
+                    <h3 class="mt-4 font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">For Policymakers</h3>
+                    <ul class="tick-list mt-5">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Involve young experts and industry leaders in curriculum updates.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Provide research grants and innovation incentives.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Build programs to retain top local talent.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 Contributing organisations: every chip from the old page, unchanged. -->
+    <section id="organisations" class="chapter chapter-light">
+        <div class="wrap">
+            <div class="chapter-head reveal">
+                <p class="chapter-index">[ 04 ]</p>
+                <p class="eyebrow">Contributors</p>
+                <h2 class="display-chapter">Who Took Part in 2024</h2>
+            </div>
+            <div class="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+                <div class="reveal">
+                    <h3 class="pt-6 border-t border-rule font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">2024 Contributing Organizations</h3>
+                    <ul class="chip-row">
+                        <li class="chip">ICTA</li>
+                        <li class="chip">EDB</li>
+                        <li class="chip">IET (Sri Lanka)</li>
+                        <li class="chip">SLANSHEI</li>
+                        <li class="chip">SLAAI</li>
+                        <li class="chip">SLASSCOM</li>
+                        <li class="chip">BCS (Sri Lanka Section)</li>
+                        <li class="chip">CSSL</li>
+                        <li class="chip">ISC2 Colombo Chapter</li>
+                        <li class="chip">ISACA Sri Lanka Chapter</li>
+                        <li class="chip">TechCERT</li>
+                        <li class="chip">TRACE Sri Lanka</li>
+                        <li class="chip">WSO2</li>
+                        <li class="chip">LSEG</li>
+                        <li class="chip">Codegen</li>
+                        <li class="chip">IFS</li>
+                        <li class="chip">MillenniumIT ESP</li>
+                        <li class="chip">Virtusa</li>
+                        <li class="chip">N*able</li>
+                        <li class="chip">Syntax Genie</li>
+                        <li class="chip">Sysco Labs</li>
+                        <li class="chip">99x</li>
+                        <li class="chip">SimCentric</li>
+                        <li class="chip">Creative Software</li>
+                        <li class="chip">Nagarro</li>
+                        <li class="chip">ADL (Axiata Digital Labs)</li>
+                        <li class="chip">Wiley</li>
+                        <li class="chip">Xyicon</li>
+                        <li class="chip">Atlas Labs</li>
+                        <li class="chip">Xeptagon</li>
+                        <li class="chip">PayHere (Bhasha)</li>
+                        <li class="chip">Fortude</li>
+                        <li class="chip">PickMe</li>
+                        <li class="chip">Zebra Technologies</li>
+                        <li class="chip">Talliance</li>
+                        <li class="chip">The Makers Global</li>
+                        <li class="chip">Generation ALPHA</li>
+                        <li class="chip">Aakarsha Global Pvt Ltd</li>
+                        <li class="chip">Insighture</li>
+                        <li class="chip">HCL Technologies</li>
+                        <li class="chip">BISTEC Global</li>
+                        <li class="chip">hSenid Business Solutions</li>
+                        <li class="chip">GTN Technologies</li>
+                        <li class="chip">Gapstar</li>
+                        <li class="chip">Rootcode Labs</li>
+                        <li class="chip">Loons Lab</li>
+                        <li class="chip">Arimac</li>
+                        <li class="chip">Ironone / BoardPAC</li>
+                        <li class="chip">Surge Global</li>
+                        <li class="chip">Multiplier</li>
+                        <li class="chip">eLearning.lk</li>
+                        <li class="chip">ZorroSign</li>
+                        <li class="chip">Nimbus Cloud Lanka</li>
+                        <li class="chip">John Keells Holdings</li>
+                        <li class="chip">JRC Software</li>
+                        <li class="chip">Orioton Labs</li>
+                        <li class="chip">Wavenet</li>
+                        <li class="chip">DirectFN / Mubasher</li>
+                        <li class="chip">Cambio</li>
+                        <li class="chip">Eyepax</li>
+                        <li class="chip">Epic Lanka</li>
+                        <li class="chip">Tiqri</li>
+                        <li class="chip">POTENZA</li>
+                        <li class="chip">Kainovation Technologies</li>
+                    </ul>
+                </div>
+                <div class="reveal">
+                    <h3 class="pt-6 border-t border-rule font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">2024 Contributing Universities and Academic Institutions</h3>
+                    <ul class="chip-row">
+                        <li class="chip">APIIT</li>
+                        <li class="chip">CINEC Campus</li>
+                        <li class="chip">Eastern University Sri Lanka</li>
+                        <li class="chip">ESOFT Metro Campus</li>
+                        <li class="chip">Gampaha Wickramarachchi University of Indigenous Medicine</li>
+                        <li class="chip">General Sir John Kotelawala Defence University</li>
+                        <li class="chip">Horizon Campus</li>
+                        <li class="chip">ICBT Campus</li>
+                        <li class="chip">Informatics Institute of Technology</li>
+                        <li class="chip">National Institute of Business Management</li>
+                        <li class="chip">National Institute of Education (NIE)</li>
+                        <li class="chip">NSBM Green University</li>
+                        <li class="chip">Ocean University of Sri Lanka</li>
+                        <li class="chip">Rajarata University of Sri Lanka</li>
+                        <li class="chip">Sabaragamuwa University of Sri Lanka</li>
+                        <li class="chip">South Eastern University of Sri Lanka</li>
+                        <li class="chip">Sri Lanka Institute of Information Technology</li>
+                        <li class="chip">Sri Lanka Technological Campus</li>
+                        <li class="chip">Sri Palee Campus</li>
+                        <li class="chip">Trincomalee Campus</li>
+                        <li class="chip">University of Colombo</li>
+                        <li class="chip">University of Colombo School of Computing</li>
+                        <li class="chip">University of Jaffna</li>
+                        <li class="chip">University of Kelaniya</li>
+                        <li class="chip">University of Ruhuna</li>
+                        <li class="chip">University of Sri Jayewardenepura</li>
+                        <li class="chip">University of the Visual & Performing Arts</li>
+                        <li class="chip">University of Vavuniya</li>
+                        <li class="chip">University of Vocational Technology</li>
+                        <li class="chip">Uva Wellassa University</li>
+                        <li class="chip">Wayamba University of Sri Lanka</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="footer-lead">
+            <p class="footer-tagline">Advancing Technology for Humanity</p>
+            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-quiet">
+                Read the 2026 Final Report
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer">
+            <div class="footer-col">
+                <p class="footer-head">Index</p>
+                <ol class="footer-list">
+                    <li><span class="footer-num">01</span><a href="index.html#home">Home</a></li>
+                    <li><span class="footer-num">02</span><a href="index.html#report">Final Report</a></li>
+                    <li><span class="footer-num">03</span><a href="index.html#about">About</a></li>
+                    <li><span class="footer-num">04</span><a href="index.html#journey">2026 Journey</a></li>
+                    <li><span class="footer-num">05</span><a href="index.html#tracks">Tracks</a></li>
+                    <li><span class="footer-num">06</span><a href="index.html#roundtable-2025">Roundtable 2025</a></li>
+                    <li><span class="footer-num">07</span><a href="index.html#contact">Contact</a></li>
+                    <li><span class="footer-num">08</span><a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer">Feedback</a></li>
+                </ol>
+            </div>
+            <div class="footer-col">
+                <p class="footer-head">Tracks</p>
+                <ul class="footer-list footer-list-plain">
+                    <li><a href="electronics.html">Electronics and Smart Manufacturing</a></li>
+                    <li><a href="computing.html">Computing</a></li>
+                    <li><a href="telecommunications.html">Telecommunications</a></li>
+                    <li><a href="power-energy.html">Power and Energy</a></li>
+                    <li><a href="biomed.html">Biomedical Engineering</a></li>
+                </ul>
             </div>
         </nav>
-        
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 border-t border-brand-light/50 backdrop-blur-md shadow-lg">
-            <div class="flex flex-col space-y-2 px-6 py-4">
-                <a href="index.html" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Home</a>
-                
-                <details class="group">
-                    <summary class="flex justify-between items-center cursor-pointer text-gray-300 hover:text-brand-accent-blue transition duration-300">
-                        <span>Tracks</span>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 group-open:rotate-180 transition-transform"></i>
-                    </summary>
-                    <div class="mt-2 pl-4 space-y-2 text-sm">
-                        <a href="electronics.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Electronics & Smart Manufacturing</a>
-                        <a href="computing.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Computing</a>
-                        <a href="#power-energy.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Power & Energy</a>
-                        <a href="telecommunications.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Telecommunications</a>
-                    </div>
-                </details>
+    </div>
 
-                <a href="#agenda" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Program</a>
-                <a href="#contact" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Contact</a>
-            </div>
-        </div>
-    </header>
-
-    <main class="py-16" id="track-details">
-        <div class="container mx-auto max-w-7xl px-6">
-            <!-- Report & feedback banner -->
-            <div class="mb-12 p-4 md:p-5 rounded-lg border border-brand-accent-blue/50 bg-brand-accent-blue/10 flex flex-col md:flex-row items-center justify-between gap-4">
-                <p class="text-gray-200 flex items-center gap-3 text-center md:text-left">
-                    <i data-lucide="file-text" class="w-6 h-6 text-brand-accent-teal flex-shrink-0 hidden sm:block"></i>
-                    <span><span class="font-semibold text-white">The Triple Helix Sri Lanka 2026 final report is out.</span> Read it and share your feedback.</span>
-                </p>
-                <div class="flex flex-col sm:flex-row gap-3 flex-shrink-0">
-                    <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-brand-accent-blue text-white text-sm font-semibold hover:bg-brand-accent-teal transition duration-300">
-                        <i data-lucide="book-open" class="w-4 h-4"></i> Read the Report
-                    </a>
-                    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-brand-accent-blue text-brand-accent-blue text-sm font-semibold hover:bg-brand-accent-blue hover:text-white transition duration-300">
-                        <i data-lucide="message-square-text" class="w-4 h-4"></i> Share Your Feedback
-                    </a>
-                </div>
-            </div>
-            
-            <div class="text-center mb-12">
-                <i data-lucide="code-2" class="w-12 h-12 text-brand-accent-teal mx-auto mb-4"></i>
-                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-2 break-words">
-                    Computing Track
-                </h1>
-                <h2 class="text-2xl font-semibold text-gray-300">
-                    Bridging Academia and Industry through Digital Synergy
-                </h2>
-            </div>
-            
-            <div class="bg-brand-medium p-8 rounded-lg shadow-2xl border border-brand-light mb-12">
-                <h3 class="text-3xl font-bold text-brand-accent-blue mb-4">Overview</h3>
-                <p class="text-lg text-gray-300 leading-relaxed">
-                    The Computing Track focuses on creating a unified platform that connects universities, industries, and government to drive innovation and employability. It highlights the need to move beyond informal collaborations toward structured, tech-driven partnerships that transform student ideas into real-world solutions. By aligning curriculum with industry needs, promoting soft-skill development, and encouraging mentorship and innovation, this track envisions a future where Sri Lanka’s graduates are not just job-ready, but innovation-ready, leading the nation’s digital transformation.
-                </p>
-            </div>
-
-            <div class="space-y-12">
-                
-                <div class="bg-brand-medium p-8 rounded-lg shadow-2xl border border-brand-light">
-                    <h3 class="text-3xl font-bold text-white mb-6 border-b border-brand-accent-teal pb-2">Key Discussion Points</h3>
-                    
-                    <div class="space-y-6">
-                        
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">Collaboration & Industry Readiness</h4>
-                            <p class="text-gray-300 text-sm">Academic–industry links are mostly informal. A national digital platform is needed to streamline collaborations, align internships, and turn student ideas into real innovations.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">Academic & Skill Development</h4>
-                            <p class="text-gray-300 text-sm">Students repeat similar projects and lack full-system knowledge. Universities must close the gap between teaching and industry needs, especially in data and cloud technologies.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">Curriculum & Policy</h4>
-                            <p class="text-gray-300 text-sm">Strengthen core subjects, integrate industry projects, and update curricula faster with micro-certifications and flexible, skill-based learning paths.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">Soft Skills & Growth</h4>
-                            <p class="text-gray-300 text-sm">Focus on communication, teamwork, creativity, and leadership. Encourage innovation and recognize industry mentors who guide students.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">Research & Innovation</h4>
-                            <p class="text-gray-300 text-sm">Boost research funding, reduce patent costs, and involve SMEs and startups to drive long-term innovation and hands-on learning.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="text-3xl font-bold text-white mb-6 border-b border-brand-accent-teal pb-2">Action Items</h3>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 bg-brand-dark/50 p-6 rounded-lg border border-brand-light">
-                        <div class="space-y-4">
-                            <h4 class="text-xl font-bold text-brand-accent-blue mb-3 border-b border-brand-light pb-2">For Universities</h4>
-                            <ul class="space-y-2 text-gray-300 list-disc list-inside text-sm pl-2">
-                                <li>Create a national platform for internships and projects.</li>
-                                <li>Add soft skills and cloud-based projects to courses.</li>
-                                <li>Use GitHub and practical tests for fair project evaluation.</li>
-                                <li>Emphasize problem-solving and adaptability over rote learning.</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="space-y-4">
-                            <h4 class="text-xl font-bold text-brand-accent-blue mb-3 border-b border-brand-light pb-2">For Industry</h4>
-                            <ul class="space-y-2 text-gray-300 list-disc list-inside text-sm pl-2">
-                                <li>Share real-world challenges through hackathons and projects.</li>
-                                <li>Offer certifications to close skill gaps.</li>
-                                <li>Mentor startups and student innovators.</li>
-                            </ul>
-                        </div>
-
-                        <div class="space-y-4">
-                            <h4 class="text-xl font-bold text-brand-accent-blue mb-3 border-b border-brand-light pb-2">For Policymakers</h4>
-                            <ul class="space-y-2 text-gray-300 list-disc list-inside text-sm pl-2">
-                                <li>Involve young experts and industry leaders in curriculum updates.</li>
-                                <li>Provide research grants and innovation incentives.</li>
-                                <li>Build programs to retain top local talent.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                    
-                <div class="lg:col-span-3">
-                    <h3 class="text-3xl font-bold text-white mb-4 border-b border-brand-light pb-2">2024 Contributing Organizations</h3>
-                    <div class="flex flex-wrap gap-2 text-sm">
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">ICTA</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">EDB</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">IET (Sri Lanka)</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">SLANSHEI</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">SLAAI</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">SLASSCOM</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">BCS (Sri Lanka Section)</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">CSSL</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">ISC2 Colombo Chapter</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">ISACA Sri Lanka Chapter</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">TechCERT</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">TRACE Sri Lanka</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">WSO2</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">LSEG</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Codegen</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">IFS</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">MillenniumIT ESP</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Virtusa</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">N*able</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Syntax Genie</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Sysco Labs</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">99x</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">SimCentric</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Creative Software</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Nagarro</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">ADL (Axiata Digital Labs)</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Wiley</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Xyicon</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Atlas Labs</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Xeptagon</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">PayHere (Bhasha)</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Fortude</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">PickMe</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Zebra Technologies</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Talliance</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">The Makers Global</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Generation ALPHA</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Aakarsha Global Pvt Ltd</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Insighture</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">HCL Technologies</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">BISTEC Global</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">hSenid Business Solutions</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">GTN Technologies</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Gapstar</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Rootcode Labs</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Loons Lab</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Arimac</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Ironone / BoardPAC</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Surge Global</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Multiplier</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">eLearning.lk</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">ZorroSign</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Nimbus Cloud Lanka</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">John Keells Holdings</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">JRC Software</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Orioton Labs</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Wavenet</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">DirectFN / Mubasher</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Cambio</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Eyepax</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Epic Lanka</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Tiqri</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">POTENZA</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Kainovation Technologies</span>
-                    </div>
-                    <br>
-                    <h3 class="text-3xl font-bold text-white mb-4 border-b border-brand-light pb-2">2024 Contributing Universities and Academic Institutions</h3>
-                    <div class="flex flex-wrap gap-2 text-sm">
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">APIIT</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">CINEC Campus</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Eastern University Sri Lanka</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">ESOFT Metro Campus</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Gampaha Wickramarachchi University of Indigenous Medicine</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">General Sir John Kotelawala Defence University</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Horizon Campus</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">ICBT Campus</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Informatics Institute of Technology</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">National Institute of Business Management</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">National Institute of Education (NIE)</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">NSBM Green University</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Ocean University of Sri Lanka</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Rajarata University of Sri Lanka</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Sabaragamuwa University of Sri Lanka</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">South Eastern University of Sri Lanka</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Sri Lanka Institute of Information Technology</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Sri Lanka Technological Campus</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Sri Palee Campus</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Trincomalee Campus</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Colombo</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Colombo School of Computing</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Jaffna</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Kelaniya</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Ruhuna</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Sri Jayewardenepura</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of the Visual & Performing Arts</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Vavuniya</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Vocational Technology</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Uva Wellassa University</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Wayamba University of Sri Lanka</span>
-                    </div>
-                </div>
-
-            </div>
-            </div>
-    </main>
-    
-    <footer class="bg-brand-dark py-8 border-t border-brand-light/50">
-        <div class="container mx-auto max-w-7xl px-6 text-center text-gray-400">
+    <div class="footer-base">
+        <div class="footer-base-inner">
             <p>&copy; 2026 IEEE Sri Lanka Section. All rights reserved.</p>
-            <p class="text-sm mt-2">
-                Advancing Technology for Humanity
-            </p>
-            <p class="text-sm mt-2">
-                Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer" class="text-brand-accent-blue hover:text-brand-accent-teal underline">IEEE Sri Lanka Section</a>
-            </p>
+            <p>Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer">IEEE Sri Lanka Section</a></p>
+            <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Night theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
         </div>
-    </footer>
-    <script>
-        lucide.createIcons();
-    </script>
+    </div>
+</footer>
+
 </body>
 </html>

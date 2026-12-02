@@ -103,5 +103,313 @@
     "value": "res/images/2025/rt25-02.jpg",
     "count": 1,
     "reason": "The hero photo moved from a CSS background layer to a real <img>, so it can be preloaded with fetchpriority=high and sized; the same file, res/images/2025/rt25-02.jpg, is still what the hero shows."
+  },
+  {
+    "page": "computing.html",
+    "kind": "text",
+    "value": "Program",
+    "count": 2,
+    "reason": "The old header and mobile menu each had a \"Program\" link (to index.html#agenda and #agenda). The agenda section is commented out of index.html, so both pointed at nothing, and the programme has finished. The shared chrome carries no Program link; every live destination is still in the menu sheet and the footer index."
+  },
+  {
+    "page": "computing.html",
+    "kind": "hrefs",
+    "value": "index.html#agenda",
+    "count": 1,
+    "reason": "The old header and mobile menu each had a \"Program\" link (to index.html#agenda and #agenda). The agenda section is commented out of index.html, so both pointed at nothing, and the programme has finished. The shared chrome carries no Program link; every live destination is still in the menu sheet and the footer index."
+  },
+  {
+    "page": "computing.html",
+    "kind": "hrefs",
+    "value": "#agenda",
+    "count": 1,
+    "reason": "The old header and mobile menu each had a \"Program\" link (to index.html#agenda and #agenda). The agenda section is commented out of index.html, so both pointed at nothing, and the programme has finished. The shared chrome carries no Program link; every live destination is still in the menu sheet and the footer index."
+  },
+  {
+    "page": "computing.html",
+    "kind": "hrefs",
+    "value": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+    "count": 1,
+    "reason": "Font request replaced by the shared chrome: Outfit 500/600 is added for display and Inter drops weights 700 and 800, which the design system never uses. Inter 400/500/600 and the same Google Fonts origin are unchanged. Same waiver as index.html."
+  },
+  {
+    "page": "computing.html",
+    "kind": "links",
+    "value": "stylesheet|https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+    "count": 1,
+    "reason": "Font request replaced by the shared chrome: Outfit 500/600 is added for display and Inter drops weights 700 and 800, which the design system never uses. Inter 400/500/600 and the same Google Fonts origin are unchanged. Same waiver as index.html."
+  },
+  {
+    "page": "computing.html",
+    "kind": "hrefs",
+    "value": "css/style.css",
+    "count": 1,
+    "reason": "The page no longer loads css/style.css. Its rules served the old Tailwind CDN template (card glows, tab styling) and nothing on the rebuilt page uses them; the page is styled by the committed css/app.css instead. index.html still loads css/style.css, so the file itself stays."
+  },
+  {
+    "page": "computing.html",
+    "kind": "links",
+    "value": "stylesheet|css/style.css",
+    "count": 1,
+    "reason": "The page no longer loads css/style.css. Its rules served the old Tailwind CDN template (card glows, tab styling) and nothing on the rebuilt page uses them; the page is styled by the committed css/app.css instead. index.html still loads css/style.css, so the file itself stays."
+  },
+  {
+    "page": "computing.html",
+    "kind": "hrefs",
+    "value": "index.html",
+    "count": 1,
+    "reason": "The old mobile menu's \"Home\" linked to index.html; the shared menu's Home links to index.html#home, the top of the same page. The brand lockup still links to index.html."
+  },
+  {
+    "page": "computing.html",
+    "kind": "hrefs",
+    "value": "#track-details",
+    "count": 1,
+    "reason": "The old Tracks dropdown linked the current track to #track-details on itself. The shared menu links each track by its page and marks this one with aria-current=\"page\"; the id track-details is kept on the page opener, so any external #track-details link still lands."
+  },
+  {
+    "page": "computing.html",
+    "kind": "hrefs",
+    "value": "#power-energy.html",
+    "count": 1,
+    "reason": "A broken link in the old mobile menu: a fragment, not the page. The shared menu and footer link power-energy.html itself."
+  },
+  {
+    "page": "computing.html",
+    "kind": "hrefs",
+    "value": "#contact",
+    "count": 1,
+    "reason": "The old mobile menu linked #contact, a fragment that does not exist on a track page. The shared menu and footer link index.html#contact, where the contact section is."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "text",
+    "value": "Program",
+    "count": 2,
+    "reason": "The old header and mobile menu each had a \"Program\" link (to index.html#agenda and #agenda). The agenda section is commented out of index.html, so both pointed at nothing, and the programme has finished. The shared chrome carries no Program link; every live destination is still in the menu sheet and the footer index."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "hrefs",
+    "value": "index.html#agenda",
+    "count": 1,
+    "reason": "The old header and mobile menu each had a \"Program\" link (to index.html#agenda and #agenda). The agenda section is commented out of index.html, so both pointed at nothing, and the programme has finished. The shared chrome carries no Program link; every live destination is still in the menu sheet and the footer index."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "hrefs",
+    "value": "#agenda",
+    "count": 1,
+    "reason": "The old header and mobile menu each had a \"Program\" link (to index.html#agenda and #agenda). The agenda section is commented out of index.html, so both pointed at nothing, and the programme has finished. The shared chrome carries no Program link; every live destination is still in the menu sheet and the footer index."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "hrefs",
+    "value": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+    "count": 1,
+    "reason": "Font request replaced by the shared chrome: Outfit 500/600 is added for display and Inter drops weights 700 and 800, which the design system never uses. Inter 400/500/600 and the same Google Fonts origin are unchanged. Same waiver as index.html."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "links",
+    "value": "stylesheet|https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+    "count": 1,
+    "reason": "Font request replaced by the shared chrome: Outfit 500/600 is added for display and Inter drops weights 700 and 800, which the design system never uses. Inter 400/500/600 and the same Google Fonts origin are unchanged. Same waiver as index.html."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "hrefs",
+    "value": "css/style.css",
+    "count": 1,
+    "reason": "The page no longer loads css/style.css. Its rules served the old Tailwind CDN template (card glows, tab styling) and nothing on the rebuilt page uses them; the page is styled by the committed css/app.css instead. index.html still loads css/style.css, so the file itself stays."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "links",
+    "value": "stylesheet|css/style.css",
+    "count": 1,
+    "reason": "The page no longer loads css/style.css. Its rules served the old Tailwind CDN template (card glows, tab styling) and nothing on the rebuilt page uses them; the page is styled by the committed css/app.css instead. index.html still loads css/style.css, so the file itself stays."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "hrefs",
+    "value": "index.html",
+    "count": 1,
+    "reason": "The old mobile menu's \"Home\" linked to index.html; the shared menu's Home links to index.html#home, the top of the same page. The brand lockup still links to index.html."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "hrefs",
+    "value": "#track-details",
+    "count": 1,
+    "reason": "The old Tracks dropdown linked the current track to #track-details on itself. The shared menu links each track by its page and marks this one with aria-current=\"page\"; the id track-details is kept on the page opener, so any external #track-details link still lands."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "hrefs",
+    "value": "#power-energy.html",
+    "count": 1,
+    "reason": "A broken link in the old mobile menu: a fragment, not the page. The shared menu and footer link power-energy.html itself."
+  },
+  {
+    "page": "electronics.html",
+    "kind": "hrefs",
+    "value": "#contact",
+    "count": 1,
+    "reason": "The old mobile menu linked #contact, a fragment that does not exist on a track page. The shared menu and footer link index.html#contact, where the contact section is."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "text",
+    "value": "Program",
+    "count": 2,
+    "reason": "The old header and mobile menu each had a \"Program\" link (to index.html#agenda and #agenda). The agenda section is commented out of index.html, so both pointed at nothing, and the programme has finished. The shared chrome carries no Program link; every live destination is still in the menu sheet and the footer index."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "hrefs",
+    "value": "index.html#agenda",
+    "count": 1,
+    "reason": "The old header and mobile menu each had a \"Program\" link (to index.html#agenda and #agenda). The agenda section is commented out of index.html, so both pointed at nothing, and the programme has finished. The shared chrome carries no Program link; every live destination is still in the menu sheet and the footer index."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "hrefs",
+    "value": "#agenda",
+    "count": 1,
+    "reason": "The old header and mobile menu each had a \"Program\" link (to index.html#agenda and #agenda). The agenda section is commented out of index.html, so both pointed at nothing, and the programme has finished. The shared chrome carries no Program link; every live destination is still in the menu sheet and the footer index."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "hrefs",
+    "value": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+    "count": 1,
+    "reason": "Font request replaced by the shared chrome: Outfit 500/600 is added for display and Inter drops weights 700 and 800, which the design system never uses. Inter 400/500/600 and the same Google Fonts origin are unchanged. Same waiver as index.html."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "links",
+    "value": "stylesheet|https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+    "count": 1,
+    "reason": "Font request replaced by the shared chrome: Outfit 500/600 is added for display and Inter drops weights 700 and 800, which the design system never uses. Inter 400/500/600 and the same Google Fonts origin are unchanged. Same waiver as index.html."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "hrefs",
+    "value": "css/style.css",
+    "count": 1,
+    "reason": "The page no longer loads css/style.css. Its rules served the old Tailwind CDN template (card glows, tab styling) and nothing on the rebuilt page uses them; the page is styled by the committed css/app.css instead. index.html still loads css/style.css, so the file itself stays."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "links",
+    "value": "stylesheet|css/style.css",
+    "count": 1,
+    "reason": "The page no longer loads css/style.css. Its rules served the old Tailwind CDN template (card glows, tab styling) and nothing on the rebuilt page uses them; the page is styled by the committed css/app.css instead. index.html still loads css/style.css, so the file itself stays."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "hrefs",
+    "value": "index.html",
+    "count": 1,
+    "reason": "The old mobile menu's \"Home\" linked to index.html; the shared menu's Home links to index.html#home, the top of the same page. The brand lockup still links to index.html."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "hrefs",
+    "value": "#track-details",
+    "count": 1,
+    "reason": "The old Tracks dropdown linked the current track to #track-details on itself. The shared menu links each track by its page and marks this one with aria-current=\"page\"; the id track-details is kept on the page opener, so any external #track-details link still lands."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "hrefs",
+    "value": "#power-energy.html",
+    "count": 1,
+    "reason": "A broken link in the old mobile menu: a fragment, not the page. The shared menu and footer link power-energy.html itself."
+  },
+  {
+    "page": "power-energy.html",
+    "kind": "hrefs",
+    "value": "#contact",
+    "count": 1,
+    "reason": "The old mobile menu linked #contact, a fragment that does not exist on a track page. The shared menu and footer link index.html#contact, where the contact section is."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "text",
+    "value": "Program",
+    "count": 2,
+    "reason": "The old header and mobile menu each had a \"Program\" link (to index.html#agenda and #agenda). The agenda section is commented out of index.html, so both pointed at nothing, and the programme has finished. The shared chrome carries no Program link; every live destination is still in the menu sheet and the footer index."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "hrefs",
+    "value": "index.html#agenda",
+    "count": 1,
+    "reason": "The old header and mobile menu each had a \"Program\" link (to index.html#agenda and #agenda). The agenda section is commented out of index.html, so both pointed at nothing, and the programme has finished. The shared chrome carries no Program link; every live destination is still in the menu sheet and the footer index."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "hrefs",
+    "value": "#agenda",
+    "count": 1,
+    "reason": "The old header and mobile menu each had a \"Program\" link (to index.html#agenda and #agenda). The agenda section is commented out of index.html, so both pointed at nothing, and the programme has finished. The shared chrome carries no Program link; every live destination is still in the menu sheet and the footer index."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "hrefs",
+    "value": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+    "count": 1,
+    "reason": "Font request replaced by the shared chrome: Outfit 500/600 is added for display and Inter drops weights 700 and 800, which the design system never uses. Inter 400/500/600 and the same Google Fonts origin are unchanged. Same waiver as index.html."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "links",
+    "value": "stylesheet|https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+    "count": 1,
+    "reason": "Font request replaced by the shared chrome: Outfit 500/600 is added for display and Inter drops weights 700 and 800, which the design system never uses. Inter 400/500/600 and the same Google Fonts origin are unchanged. Same waiver as index.html."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "hrefs",
+    "value": "css/style.css",
+    "count": 1,
+    "reason": "The page no longer loads css/style.css. Its rules served the old Tailwind CDN template (card glows, tab styling) and nothing on the rebuilt page uses them; the page is styled by the committed css/app.css instead. index.html still loads css/style.css, so the file itself stays."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "links",
+    "value": "stylesheet|css/style.css",
+    "count": 1,
+    "reason": "The page no longer loads css/style.css. Its rules served the old Tailwind CDN template (card glows, tab styling) and nothing on the rebuilt page uses them; the page is styled by the committed css/app.css instead. index.html still loads css/style.css, so the file itself stays."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "hrefs",
+    "value": "index.html",
+    "count": 1,
+    "reason": "The old mobile menu's \"Home\" linked to index.html; the shared menu's Home links to index.html#home, the top of the same page. The brand lockup still links to index.html."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "hrefs",
+    "value": "#track-details",
+    "count": 1,
+    "reason": "The old Tracks dropdown linked the current track to #track-details on itself. The shared menu links each track by its page and marks this one with aria-current=\"page\"; the id track-details is kept on the page opener, so any external #track-details link still lands."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "hrefs",
+    "value": "#power-energy.html",
+    "count": 1,
+    "reason": "A broken link in the old mobile menu: a fragment, not the page. The shared menu and footer link power-energy.html itself."
+  },
+  {
+    "page": "telecommunications.html",
+    "kind": "hrefs",
+    "value": "#contact",
+    "count": 1,
+    "reason": "The old mobile menu linked #contact, a fragment that does not exist on a track page. The shared menu and footer link index.html#contact, where the contact section is."
   }
 ]
