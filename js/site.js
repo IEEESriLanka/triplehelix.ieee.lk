@@ -90,7 +90,12 @@ function init() {
     // =======================================================
     const header = doc.querySelector('.site-header');
     const heroSection = doc.querySelector('.chapter-hero');
-    if (header && heroSection) {
+    // CSS pulls the hero up under the bar (it needs :has()). Only if that
+    // really happened is a transparent bar safe: otherwise the page ground,
+    // not the photograph, would be behind it, and white ink would vanish.
+    const heroUnderBar = !!(header && heroSection) &&
+        heroSection.getBoundingClientRect().top + window.scrollY < header.offsetHeight / 2;
+    if (heroUnderBar) {
         doc.documentElement.classList.add('header-dynamic');
         const syncHeader = () => {
             // Transparent only while the hero still covers the bar's own band.
@@ -219,6 +224,9 @@ function init() {
     if (fab) {
         const hero = doc.getElementById('home');
         const reportSection = doc.getElementById('report');
+        // The footer carries its own theme toggle in the same corner, and
+        // its own Feedback and report links, so the button steps aside there.
+        const footer = doc.querySelector('.site-footer');
         const storageKey = 'feedbackFabDismissed';
         let dismissed = false;
         try { dismissed = sessionStorage.getItem(storageKey) === '1'; } catch (e) { /* storage blocked */ }
@@ -231,7 +239,7 @@ function init() {
 
         const updateFab = () => {
             const pastHero = hero ? hero.getBoundingClientRect().bottom < 0 : window.scrollY > 400;
-            const show = !dismissed && pastHero && !inView(reportSection);
+            const show = !dismissed && pastHero && !inView(reportSection) && !inView(footer);
             fab.classList.toggle('hidden', !show);
             fab.classList.toggle('flex', show);
         };

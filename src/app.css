@@ -110,7 +110,7 @@
      while the bar floats over the dark hero. It returns to IEEE Blue the
      moment the light-theme bar materialises. */
   [data-theme=night] .logo-mark,
-  .header-dynamic .site-header.is-top .logo-mark {
+  .header-dynamic:not(.menu-open) .site-header.is-top .logo-mark {
     filter: brightness(0) invert(100%);
   }
 }
@@ -184,6 +184,23 @@
      no script the material is simply always on, so the bar is never an
      unreadable transparent strip over light content.
      ---------------------------------------------------------------- */
+  /* The bar's height is a token rather than an outcome of padding, because
+     the hero pulls itself up by exactly this much to run under the bar. */
+  :root {
+    --header-h: 4.125rem;
+  }
+
+  @media (min-width: 900px) {
+    :root {
+      --header-h: 4.5rem;
+    }
+  }
+
+  /* Light material is thick: white at 92% with a gentle saturation lift, so
+     it reads as clean frosted white whatever passes beneath it (the navy of
+     chapter 03, the dark edge of the hero). At 72% it took on that colour
+     and went dusty blue or muddy grey. Night keeps its thinner, more
+     saturated material, where dark over dark is forgiving. */
   .site-header {
     position: sticky;
     top: 0;
@@ -193,10 +210,31 @@
     --chrome-ink: var(--color-ink);
     --chrome-muted: var(--color-ink-muted);
     --chrome-rule: var(--color-rule);
+    background-color: color-mix(in srgb, var(--color-raised) 92%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.15);
+    backdrop-filter: blur(20px) saturate(1.15);
+    transition: background-color 280ms ease, -webkit-backdrop-filter 280ms ease, backdrop-filter 280ms ease;
+  }
+
+  [data-theme="night"] .site-header {
     background-color: color-mix(in srgb, var(--color-paper) 72%, transparent);
     -webkit-backdrop-filter: blur(20px) saturate(1.7);
     backdrop-filter: blur(20px) saturate(1.7);
-    transition: background-color 280ms ease, -webkit-backdrop-filter 280ms ease, backdrop-filter 280ms ease;
+  }
+
+  /* On a page that opens with the dark hero the bar takes no room of its
+     own: the hero runs up underneath it, so a transparent bar really does
+     have the photograph behind it. Without :has() support this rule drops
+     out, the hero sits below the bar, and js/site.js sees that and never
+     makes the bar transparent. */
+  :root:has(.chapter-hero) .site-header {
+    margin-bottom: calc(-1 * var(--header-h));
+  }
+
+  /* Without script the menu is a block in flow straight after the bar, so
+     on a hero page it would slide up under the bar too. Pad it clear. */
+  :root:not(.js-ready):has(.chapter-hero) .mobile-menu {
+    padding-top: var(--header-h);
   }
 
   /* Scroll edge, not a divider: the material fades out over 24px so
@@ -209,11 +247,18 @@
     top: 100%;
     height: 1.5rem;
     pointer-events: none;
-    background: linear-gradient(to bottom, color-mix(in srgb, var(--color-paper) 58%, transparent), transparent);
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--color-raised) 80%, transparent), transparent);
     transition: opacity 280ms ease;
   }
 
-  .header-dynamic .site-header.is-top {
+  [data-theme="night"] .site-header::after {
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--color-paper) 58%, transparent), transparent);
+  }
+
+  /* Over the hero, and only while the menu is shut: no material, white ink.
+     The state follows what is actually behind the bar, so an open menu
+     sheet (light in the light theme) takes it out of this state. */
+  .header-dynamic:not(.menu-open) .site-header.is-top {
     background-color: transparent;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -222,7 +267,21 @@
     --chrome-rule: rgba(255, 255, 255, 0.3);
   }
 
-  .header-dynamic .site-header.is-top::after {
+  .header-dynamic:not(.menu-open) .site-header.is-top::after {
+    opacity: 0;
+  }
+
+  /* Menu open: the sheet under the bar IS the material, so the bar drops
+     its own rather than stacking a second translucent layer on the first,
+     and keeps the page's ink (IEEE Blue logo, dark controls in light). */
+  .menu-open .site-header,
+  [data-theme="night"].menu-open .site-header {
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .menu-open .site-header::after {
     opacity: 0;
   }
 
@@ -232,8 +291,9 @@
     justify-content: space-between;
     gap: 1rem;
     max-width: 80rem;
+    height: var(--header-h);
     margin-inline: auto;
-    padding: 0.8125rem 1.5rem;
+    padding: 0 1.5rem;
   }
 
   /* Lockup: IEEE mark, hairline, then the programme wordmark. Everything
@@ -290,7 +350,7 @@
      mark is never what shrinks; the wordmark degrades around it.
      Widths are the sum of logo + divider + wordmark + the two controls +
      gutters, checked from 320px up:
-       <400   logo 22px (147 wide), mark alone, 18px gutters   -> 287
+       <400   logo 22px (147 wide), mark alone                  -> 299
        400-479 logo 24px (160 wide), mark alone                 -> 312
        480-559 wordmark returns at 14.4px                       -> 453
        560-639 logo 30px (200 wide), wordmark 18px              -> 527
@@ -314,13 +374,11 @@
     }
   }
 
+  /* The gutters stay at 1.5rem here, the same as .wrap, so the logo shares
+     its left edge with the hero's stamp and headline at every width. */
   @media (max-width: 399.98px) {
     .brand {
       --logo-h: 1.375rem;
-    }
-
-    .site-nav {
-      padding-inline: 1.125rem;
     }
   }
 
@@ -333,10 +391,6 @@
   @media (min-width: 900px) {
     .brand {
       --logo-h: 2.125rem;
-    }
-
-    .site-nav {
-      padding-block: 1rem;
     }
   }
 
@@ -509,6 +563,14 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     border-top: 0;
+    /* Light: near-opaque white, so the sheet is white rather than whatever
+       grey the page behind it averages to. Night keeps the thinner one. */
+    background: color-mix(in srgb, var(--color-raised) 96%, transparent);
+    -webkit-backdrop-filter: blur(32px) saturate(1.15);
+    backdrop-filter: blur(32px) saturate(1.15);
+  }
+
+  [data-theme="night"].js-ready .mobile-menu {
     background: color-mix(in srgb, var(--color-paper) 86%, transparent);
     -webkit-backdrop-filter: blur(32px) saturate(1.5);
     backdrop-filter: blur(32px) saturate(1.5);
@@ -742,13 +804,149 @@
     margin-left: auto;
   }
 
+  /* ---------- Floating feedback button ----------
+     An elevated layer, not a chip in the page: its own material, a lift
+     shadow, and a footprint small enough to sit in the right gutter on a
+     wide screen. Display is left to the hidden/flex utilities site.js
+     toggles. */
+  .fab {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 40;
+    align-items: center;
+  }
+
+  @media (min-width: 640px) {
+    .fab {
+      right: 1.25rem;
+      bottom: 1.25rem;
+    }
+  }
+
+  .fab-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 30%, var(--color-rule));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-raised) 90%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    box-shadow:
+      0 1px 2px rgba(0, 30, 60, 0.12),
+      0 12px 28px -10px rgba(0, 30, 60, 0.45);
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .fab-link svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .fab-link:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 1px 2px rgba(0, 30, 60, 0.14),
+      0 16px 34px -10px rgba(0, 30, 60, 0.55);
+  }
+
+  .fab-link:active {
+    transform: scale(0.94);
+  }
+
+  /* The label lives beside the circle, out of the footprint at rest. It is
+     near-opaque rather than blurred: the circle is already a backdrop
+     root, so a nested backdrop-filter would have nothing to sample. */
+  .fab-label {
+    position: absolute;
+    right: calc(100% + 0.625rem);
+    top: 50%;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-raised) 97%, transparent);
+    box-shadow: 0 8px 22px -10px rgba(0, 30, 60, 0.4);
+    color: var(--color-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(6px, -50%);
+    transition: opacity 160ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .fab-link:hover .fab-label,
+  .fab-link:focus-visible .fab-label {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(0, -50%);
+  }
+
+  /* Dismiss sits on the circle's corner, where the round button has no
+     hit area of its own, with a hit target larger than the 22px it draws. */
+  .fab-close {
+    position: absolute;
+    top: -0.375rem;
+    left: -0.375rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: var(--color-raised);
+    box-shadow: 0 2px 6px -1px rgba(0, 30, 60, 0.28);
+    color: var(--color-ink-muted);
+    cursor: pointer;
+  }
+
+  .fab-close::after {
+    content: "";
+    position: absolute;
+    inset: -0.4375rem;
+    border-radius: 999px;
+  }
+
+  .fab-close svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  .fab-close:hover {
+    color: var(--color-ink);
+  }
+
+  [data-theme="night"] .fab-link {
+    border-color: color-mix(in srgb, var(--color-accent) 42%, transparent);
+    background: color-mix(in srgb, var(--color-raised) 84%, transparent);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 14px 32px -12px rgba(0, 0, 0, 0.8);
+  }
+
+  [data-theme="night"] .fab-label,
+  [data-theme="night"] .fab-close {
+    box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.8);
+  }
+
   /* One visible focus treatment for every chrome control. */
   .brand:focus-visible,
   .btn-pill:focus-visible,
   .icon-btn:focus-visible,
   .menu-col a:focus-visible,
   .footer-list a:focus-visible,
-  .site-footer a:focus-visible {
+  .site-footer a:focus-visible,
+  .fab-link:focus-visible,
+  .fab-close:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
@@ -801,8 +999,22 @@
   }
 
   .icon-btn:active,
-  .menu-col a:not(.menu-head):active {
+  .menu-col a:not(.menu-head):active,
+  .fab-link:hover,
+  .fab-link:active {
     transform: none;
+  }
+
+  /* The label still appears, by opacity only. */
+  .fab-link {
+    transition: none;
+  }
+
+  .fab-label,
+  .fab-link:hover .fab-label,
+  .fab-link:focus-visible .fab-label {
+    transform: translate(0, -50%);
+    transition: opacity 160ms ease;
   }
 
   @keyframes sheet-in {
@@ -816,29 +1028,61 @@
   }
 }
 
-/* Reduced transparency: solid surfaces, no blur, in both themes. */
+/* Reduced transparency: solid surfaces, no blur, in both themes. These
+   blocks are unlayered, so they outrank every layered state rule; each
+   bar state therefore gets its own solid colour here, matched to its ink. */
 @media (prefers-reduced-transparency: reduce) {
   .site-header,
-  .js-ready .mobile-menu {
+  .js-ready .mobile-menu,
+  [data-theme="night"] .site-header,
+  [data-theme="night"].js-ready .mobile-menu {
     background-color: var(--color-paper);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 
-  .header-dynamic .site-header.is-top {
-    background-color: rgba(4, 16, 28, 0.96);
+  /* White ink over the hero: a solid dark bar, never paper. */
+  .header-dynamic:not(.menu-open) .site-header.is-top {
+    background-color: #04101C;
   }
 
   .site-header::after {
     display: none;
   }
+
+  .fab-link,
+  .fab-label {
+    background: var(--color-raised);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
-/* Higher contrast asked for: firmer rules and full-strength ink. */
+/* Higher contrast asked for: solid surfaces, firmer rules, full ink. */
 @media (prefers-contrast: more) {
-  .site-header {
+  .site-header,
+  [data-theme="night"] .site-header {
     background-color: var(--color-paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     border-bottom: 1px solid var(--color-ink-muted);
+  }
+
+  /* White ink over the hero needs a dark bar under it here too. */
+  .header-dynamic:not(.menu-open) .site-header.is-top {
+    background-color: #04101C;
+    border-bottom-color: rgba(255, 255, 255, 0.55);
+  }
+
+  .js-ready .mobile-menu,
+  [data-theme="night"].js-ready .mobile-menu {
+    background-color: var(--color-paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .site-header::after {
+    display: none;
   }
 
   .brand-sub,
@@ -846,6 +1090,11 @@
   .footer-head,
   .footer-num {
     color: var(--color-ink);
+  }
+
+  .fab-link,
+  .fab-close {
+    border-color: var(--color-ink);
   }
 }
 
@@ -867,9 +1116,11 @@
      stacked above it. */
   .chapter {
     position: relative;
-    /* No overflow clipping here: #journey's rail is position: sticky and a
-       scroll container on an ancestor would stop it sticking. The glow
-       layer below is inset: 0, so it cannot spill anyway. */
+    /* Horizontal clip for the decorative layers that bleed on purpose (the
+       report cover's bed of light reaches 16% past its frame). clip, never
+       hidden: #journey's rail is position: sticky, and a scroll container
+       on an ancestor would stop it sticking. clip creates none. */
+    overflow-x: clip;
     padding-block: clamp(3.25rem, 5.6vw, 5.5rem);
     /* The header is sticky, so an anchor jump must clear it. */
     scroll-margin-top: 5rem;
@@ -1235,6 +1486,7 @@
     grid-template-rows: auto 1fr auto;
     min-height: 100vh;
     min-height: 100svh;
+    /* hidden is only the fallback; see the @supports block below. */
     overflow: hidden;
     background: #04101C;
     --color-paper: #04101C;
@@ -1244,6 +1496,14 @@
     --color-accent: #8FD6F7;
     --color-deep: #002744;
     color: #FFFFFF;
+  }
+
+  /* clip, not hidden: it clips the helix, which deliberately bleeds past
+     the right edge, without making the hero a scroll container. */
+  @supports (overflow: clip) {
+    .chapter-hero {
+      overflow: clip;
+    }
   }
 
   .hero-photo {
@@ -1301,20 +1561,39 @@
     height: 100%;
   }
 
-  /* Wide enough to clear the headline, so from here it stops being a wash
-     behind the type and becomes a column of its own on the right. */
+  /* From 900px it moves to the right-hand side, but the headline sits on
+     the content edge and its first line still reaches into this space
+     until about 1280px, so it stays quiet here. */
   @media (min-width: 900px) {
     .hero-helix {
       right: -2%;
       width: min(42%, 30rem);
+      opacity: 0.36;
+    }
+  }
+
+  /* From 1280px the headline ends before the strands begin: now it is a
+     column of its own and can be brighter. */
+  @media (min-width: 1280px) {
+    .hero-helix {
       opacity: 0.6;
     }
   }
 
+  /* The rows are grid items, and a grid item with auto inline margins
+     shrinks to its content and centres. That is what put the stamp in the
+     middle of the page and the headline at x=296 instead of on the content
+     edge. Full width, capped by .wrap's max-width, puts the stamp, the
+     headline, the rail and the lockup in the bar on one left edge. */
+  .chapter-hero > .wrap {
+    width: 100%;
+  }
+
+  /* The bar now floats over this row, so it clears the bar explicitly. */
   .hero-top {
     position: relative;
     z-index: 1;
-    padding-top: clamp(5.25rem, 11vh, 7.5rem);
+    padding-top: calc(var(--header-h) + clamp(1.25rem, 4vh, 2.75rem));
   }
 
   /* Programme stamp: the site's name, demoted to furniture now that the
@@ -1364,7 +1643,7 @@
     z-index: 1;
     display: flex;
     align-items: center;
-    padding-block: clamp(2rem, 5vh, 3.5rem);
+    padding-block: clamp(1.5rem, 4vh, 3rem);
   }
 
   /* Wide enough that the longest headline line never wraps: at the 108px
