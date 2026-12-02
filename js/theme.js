@@ -48,6 +48,7 @@ export const REVEAL_BOOT = `(function () {
   var root = document.documentElement;
   root.classList.add('js-on');
   window.__revealTimer = setTimeout(function () {
+    window.__revealGaveUp = true;
     root.classList.remove('js-on');
   }, 2500);
 })();`;

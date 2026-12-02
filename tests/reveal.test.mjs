@@ -45,14 +45,50 @@ test('site.js marks the document before any reveal styling applies', async () =>
   assert.match(first, /classList\.add\('js-on'\)/, 'js-on must be the first statement');
 });
 
+// Bodies of every @media block whose condition matches `cond`, found by
+// balancing braces so nesting depth and minification do not matter.
+function mediaBlocks(css, cond) {
+  const out = [];
+  const re = /@media([^{]*)\{/g;
+  let m;
+  while ((m = re.exec(css))) {
+    if (!cond.test(m[1])) continue;
+    let depth = 1;
+    let i = re.lastIndex;
+    while (i < css.length && depth) {
+      if (css[i] === '{') depth++;
+      else if (css[i] === '}') depth--;
+      i++;
+    }
+    out.push(css.slice(re.lastIndex, i - 1));
+  }
+  return out;
+}
+
+function forcesRevealVisible(body) {
+  return rules(body).some(
+    (r) => r.selectors.includes('.js-on .reveal') && /opacity\s*:\s*1/.test(r.body) && /transform\s*:\s*none/.test(r.body),
+  );
+}
+
 test('reveal is disabled under reduced motion', async () => {
   const css = await readFile('css/app.css', 'utf8');
-  const at = css.search(/@media[^{]*prefers-reduced-motion:\s*reduce\)?\s*\{/);
-  assert.notEqual(at, -1);
-  const block = css.slice(at, css.indexOf('}}', at) + 2);
-  assert.match(block, /\.js-on \.reveal/);
-  assert.match(block, /opacity\s*:\s*1/);
-  assert.match(block, /transform\s*:\s*none/);
+  const blocks = mediaBlocks(css, /prefers-reduced-motion:\s*reduce/);
+  assert.ok(blocks.some(forcesRevealVisible), 'reduced motion must force reveals visible');
+});
+
+test('reveal is forced visible when printing or saving as PDF', async () => {
+  const css = await readFile('css/app.css', 'utf8');
+  const blocks = mediaBlocks(css, /(^|[\s,(])print([\s,)]|$)/);
+  assert.ok(blocks.some(forcesRevealVisible), 'print must force reveals visible');
+});
+
+test('controls that need script only appear once site.js is ready', async () => {
+  const css = await readFile('css/app.css', 'utf8');
+  const all = rules(css);
+  for (const cls of ['.theme-toggle', '.menu-btn']) {
+    assert.ok(all.some((r) => r.selectors.includes(`.js-ready ${cls}`) && /display\s*:\s*inline-flex/.test(r.body)), `${cls} needs a .js-ready show rule`);
+  }
 });
 
 // ---- behaviour of js/site.js against a small fake DOM ----
@@ -87,7 +123,7 @@ function el(extra = {}) {
 }
 
 let n = 0;
-async function load({ reveals = [], io = true, reduced = false, themeBtn = null, theme = 'light', pre = null } = {}) {
+async function load({ reveals = [], io = true, reduced = false, themeBtn = null, theme = 'light', pre = null, ids = {}, ioThrows = false } = {}) {
   const html = pre ? pre.html : el();
   html.dataset.theme = theme;
   const observed = [];
@@ -97,7 +133,7 @@ async function load({ reveals = [], io = true, reduced = false, themeBtn = null,
     documentElement: html,
     body: el(),
     addEventListener() {},
-    getElementById: () => null,
+    getElementById: (id) => ids[id] || null,
     querySelector: () => null,
     querySelectorAll: (sel) => {
       if (sel === '.reveal') return reveals;
@@ -116,7 +152,7 @@ async function load({ reveals = [], io = true, reduced = false, themeBtn = null,
   });
   if (io) {
     globalThis.IntersectionObserver = class {
-      constructor(cb) { ioCallback = cb; }
+      constructor(cb) { if (ioThrows) throw new Error('boom'); ioCallback = cb; }
       observe(t) { observed.push(t); }
       unobserve(t) { observed.splice(observed.indexOf(t), 1); }
     };
@@ -206,6 +242,38 @@ test('when site.js initialises first, js-on survives past the timer', async () =
 test('the boot timer is long enough for a slow connection but short enough to rescue the page', () => {
   const ms = Number(/\}, (\d+)\)/.exec(REVEAL_BOOT)[1]);
   assert.ok(ms >= 2000 && ms <= 3000, `timer is ${ms}ms`);
+});
+
+test('a throw while wiring reveals does not cancel the timer, so content is rescued', async () => {
+  const pre = bootReveal();
+  await assert.rejects(load({ pre, reveals: [el()], ioThrows: true }));
+  assert.equal(pre.sched.pending(), 1, 'timer must still be armed');
+  pre.sched.fireAll();
+  assert.ok(!pre.html.classes.has('js-on'));
+});
+
+test('site.js arriving after the timer fired does not hide visible content again', async () => {
+  const pre = bootReveal();
+  pre.sched.fireAll();
+  assert.ok(!pre.html.classes.has('js-on'));
+  await load({ pre });
+  assert.ok(!pre.html.classes.has('js-on'), 'js-on must not come back');
+  assert.ok(pre.html.classes.has('js-ready'), 'controls still come alive');
+});
+
+test('mobile menu closes on any link, including index.html#section links', async () => {
+  const link = el();
+  link.getAttribute = () => 'index.html#about';
+  const menu = el();
+  menu.querySelectorAll = (sel) => (sel === 'a' ? [link] : []);
+  const btn = el();
+  await load({ ids: { 'mobile-menu': menu, 'mobile-menu-button': btn } });
+  btn.fire('click');
+  assert.ok(menu.classes.has('is-open'));
+  assert.equal(btn.attrs['aria-expanded'], 'true');
+  link.fire('click');
+  assert.ok(!menu.classes.has('is-open'));
+  assert.equal(btn.attrs['aria-expanded'], 'false');
 });
 
 test('the handover snippet inlines both boot strings verbatim, in one block', async () => {
