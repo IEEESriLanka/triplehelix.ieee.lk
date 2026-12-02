@@ -31,13 +31,13 @@ test('built css defines both theme scopes for every palette token', async () => 
     has(css, new RegExp(`${token}\\s*:`), `${token} missing`);
   }
   has(css, /#00629B/i, 'light accent missing');
-  has(css, /#00A3E0/i, 'night accent missing');
+  has(css, /#6FC7FF/i, 'night accent missing');
 });
 
 test('light palette lives in the theme root and night overrides in [data-theme="night"]', async () => {
   const css = await readFile('css/app.css', 'utf8');
-  const light = { paper: '#FAFAF9', raised: '#FFFFFF', ink: '#0A0A0A', 'ink-muted': '#55606E', rule: '#E2E5E9', accent: '#00629B', deep: '#00385E' };
-  const night = { paper: '#080C14', raised: '#0F1724', ink: '#F4F6F8', 'ink-muted': '#9BA7B6', rule: '#1C2736', accent: '#00A3E0' };
+  const light = { paper: '#FAFAF9', raised: '#FFFFFF', ink: '#0A0A0A', 'ink-muted': '#55606E', rule: '#E2E5E9', accent: '#00629B', deep: '#06103A' };
+  const night = { paper: '#00051B', raised: '#0A1844', ink: '#F4F6F8', 'ink-muted': '#A9B9DA', rule: '#1C2C5C', accent: '#6FC7FF' };
   const root = block(css, ':root,:host');
   for (const [k, v] of Object.entries(light)) {
     has(root, new RegExp(`--color-${k}:\\s*${hex(v)}(?![0-9a-f])`, 'i'), `light ${k}`);

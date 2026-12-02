@@ -417,7 +417,7 @@ test('in the load window the hero-page bar carries white ink only on a dark mate
     return required.every((c) => loadWindow.has(c)) && !forbidden.some((c) => loadWindow.has(c));
   }));
   assert.ok(whiteInk.length, 'the load window has its own bar state');
-  for (const r of whiteInk) assert.match(r.body, /background-color\s*:\s*#04101c/i, 'white ink needs the dark material under it');
+  for (const r of whiteInk) assert.match(r.body, /background-color\s*:\s*#00051b/i, 'white ink needs the dark material under it (the cover ground)');
 });
 
 // ---- Lightbox: no source-less image in markup, no empty src, ever ----
@@ -516,4 +516,17 @@ test('the handover snippet inlines both boot strings verbatim, in one block', as
 test('site.js carries no Lucide dependency', async () => {
   const js = await readFile('js/site.js', 'utf8');
   assert.doesNotMatch(js, /lucide/i);
+});
+
+test('every bar rule keyed to the homepage hero also covers a track page dark band', async () => {
+  const css = await readFile('css/app.css', 'utf8');
+  const sels = rules(css).flatMap((r) => r.selectors);
+  const hero = sels.filter((s) => s.includes(':has(.chapter-hero)'));
+  assert.ok(hero.length >= 7, 'the hero bar rules exist');
+  for (const s of hero) {
+    const twin = s.replace(':has(.chapter-hero)', ':has(#track-details)');
+    assert.ok(sels.includes(twin), `missing track-page twin for ${s}`);
+  }
+  const js = await readFile('js/site.js', 'utf8');
+  assert.match(js, /querySelector\('\.chapter-hero, #track-details'\)/, 'site.js floats the bar over either band');
 });

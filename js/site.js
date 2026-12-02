@@ -91,12 +91,13 @@ function init() {
     // 3b. FLOATING HEADER
     // The bar's default styling IS the material (translucent + blur +
     // scroll-edge gradient), so a page without this script still has a
-    // readable bar. Only on a page that opens with the dark hero does the
-    // bar get to float transparent: .header-dynamic unlocks that, and
-    // .is-top is on while the hero is still passing under the bar.
+    // readable bar. Only on a page that opens with a dark band (the
+    // homepage hero, or a track page's #track-details) does the bar get to
+    // float transparent: .header-dynamic unlocks that, and .is-top is on
+    // while the band is still passing under the bar.
     // =======================================================
     const header = doc.querySelector('.site-header');
-    const heroSection = doc.querySelector('.chapter-hero');
+    const heroSection = doc.querySelector('.chapter-hero, #track-details');
     // CSS pulls the hero up under the bar (it needs :has()). Only if that
     // really happened is a transparent bar safe: otherwise the page ground,
     // not the photograph, would be behind it, and white ink would vanish.

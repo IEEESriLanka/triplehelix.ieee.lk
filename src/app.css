@@ -19,17 +19,23 @@
   --color-ink-muted: #55606E;
   --color-rule: #E2E5E9;
   --color-accent: #00629B;
-  --color-deep: #00385E;
+  /* Near-black royal navy, the report cover's own ground (#00051B) lifted
+     just enough that a full chapter reads as the cover rather than as a
+     black void. White measures 18.4:1 on it. */
+  --color-deep: #06103A;
 }
 
+/* Night is the cover's world: the page ground is the cover's #00051B, the
+   raised panels a royal navy above it, and the accent the cover's
+   "SRI LANKA" sky blue #6FC7FF (10.9:1 on the page, 9.2:1 on a panel). */
 [data-theme="night"] {
   color-scheme: dark;
-  --color-paper: #080C14;
-  --color-raised: #0F1724;
+  --color-paper: #00051B;
+  --color-raised: #0A1844;
   --color-ink: #F4F6F8;
-  --color-ink-muted: #9BA7B6;
-  --color-rule: #1C2736;
-  --color-accent: #00A3E0;
+  --color-ink-muted: #A9B9DA;
+  --color-rule: #1C2C5C;
+  --color-accent: #6FC7FF;
 }
 
 @layer base {
@@ -111,7 +117,8 @@
      moment the light-theme bar materialises. */
   [data-theme=night] .logo-mark,
   .header-dynamic:not(.menu-open) .site-header.is-top .logo-mark,
-  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header .logo-mark {
+  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header .logo-mark,
+  :root.js-on:not(.header-dynamic):has(#track-details) .site-header .logo-mark {
     filter: brightness(0) invert(100%);
   }
 }
@@ -223,19 +230,22 @@
     backdrop-filter: blur(20px) saturate(1.7);
   }
 
-  /* On a page that opens with the dark hero the bar takes no room of its
-     own: the hero runs up underneath it, so a transparent bar really does
-     have the photograph behind it. Without :has() support this rule drops
+  /* On a page that opens with a dark band (the homepage hero, or a track
+     page's #track-details) the bar takes no room of its own: the band
+     runs up underneath it, so a transparent bar really does have the dark
+     ground behind it. Without :has() support this rule drops
      out, the hero sits below the bar, and js/site.js sees that and never
      makes the bar transparent. */
-  :root:has(.chapter-hero) .site-header {
+  :root:has(.chapter-hero) .site-header,
+  :root:has(#track-details) .site-header {
     margin-bottom: calc(-1 * var(--header-h));
   }
 
   /* Without either script flag the menu is a block in flow straight after
      the bar, so on a hero page it would slide up under the bar too. Pad it
      clear. (With js-on or js-ready it is a fixed overlay, out of flow.) */
-  :root:not(.js-on):not(.js-ready):has(.chapter-hero) .mobile-menu {
+  :root:not(.js-on):not(.js-ready):has(.chapter-hero) .mobile-menu,
+  :root:not(.js-on):not(.js-ready):has(#track-details) .mobile-menu {
     padding-top: var(--header-h);
   }
 
@@ -281,14 +291,16 @@
      replaces it, and over paper white on it still measures about 7:1. The
      light material here would flash a white strip across the photograph on
      every load. */
-  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header {
-    background-color: rgba(4, 16, 28, 0.7);
+  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header,
+  :root.js-on:not(.header-dynamic):has(#track-details) .site-header {
+    background-color: rgba(0, 5, 27, 0.7);
     --chrome-ink: #FFFFFF;
     --chrome-muted: rgba(255, 255, 255, 0.74);
     --chrome-rule: rgba(255, 255, 255, 0.3);
   }
 
-  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header::after {
+  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header::after,
+  :root.js-on:not(.header-dynamic):has(#track-details) .site-header::after {
     opacity: 0;
   }
 
@@ -880,8 +892,8 @@
     -webkit-backdrop-filter: blur(16px) saturate(1.2);
     backdrop-filter: blur(16px) saturate(1.2);
     box-shadow:
-      0 1px 2px rgba(0, 30, 60, 0.12),
-      0 12px 28px -10px rgba(0, 30, 60, 0.45);
+      0 1px 2px rgba(0, 12, 60, 0.12),
+      0 12px 28px -10px rgba(0, 12, 60, 0.45);
     color: var(--color-accent);
     text-decoration: none;
     transition: transform 160ms ease, box-shadow 160ms ease;
@@ -895,8 +907,8 @@
   .fab-link:hover {
     transform: translateY(-1px);
     box-shadow:
-      0 1px 2px rgba(0, 30, 60, 0.14),
-      0 16px 34px -10px rgba(0, 30, 60, 0.55);
+      0 1px 2px rgba(0, 12, 60, 0.14),
+      0 16px 34px -10px rgba(0, 12, 60, 0.55);
   }
 
   .fab-link:active {
@@ -914,7 +926,7 @@
     border: 1px solid var(--color-rule);
     border-radius: 999px;
     background: color-mix(in srgb, var(--color-raised) 97%, transparent);
-    box-shadow: 0 8px 22px -10px rgba(0, 30, 60, 0.4);
+    box-shadow: 0 8px 22px -10px rgba(0, 12, 60, 0.4);
     color: var(--color-ink);
     font-size: 0.8125rem;
     font-weight: 600;
@@ -947,7 +959,7 @@
     border: 1px solid var(--color-rule);
     border-radius: 999px;
     background: var(--color-raised);
-    box-shadow: 0 2px 6px -1px rgba(0, 30, 60, 0.28);
+    box-shadow: 0 2px 6px -1px rgba(0, 12, 60, 0.28);
     color: var(--color-ink-muted);
     cursor: pointer;
   }
@@ -1089,8 +1101,9 @@
   /* White ink over the hero (and in the load window): a solid dark bar,
      never paper. */
   .header-dynamic:not(.menu-open) .site-header.is-top,
-  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header {
-    background-color: #04101C;
+  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header,
+  :root.js-on:not(.header-dynamic):has(#track-details) .site-header {
+    background-color: #00051B;
   }
 
   .site-header::after {
@@ -1118,8 +1131,9 @@
   /* White ink over the hero (and in the load window) needs a dark bar
      under it here too. */
   .header-dynamic:not(.menu-open) .site-header.is-top,
-  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header {
-    background-color: #04101C;
+  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header,
+  :root.js-on:not(.header-dynamic):has(#track-details) .site-header {
+    background-color: #00051B;
     border-bottom-color: rgba(255, 255, 255, 0.55);
   }
 
@@ -1186,16 +1200,26 @@
   }
 
   .chapter-deep {
-    background-color: #00385E;
-    /* Local token overrides: everything inside reads against the navy. */
-    --color-paper: #00385E;
-    --color-raised: #004A7A;
+    background-color: var(--color-deep);
+    /* Local token overrides: everything inside reads against the cover's
+       near-black navy. Measured on #06103A: ink 18.4:1, muted 10.6:1,
+       accent 9.9:1. */
+    --color-paper: #06103A;
+    --color-raised: #10225A;
     --color-ink: #FFFFFF;
-    --color-ink-muted: #A8C6DC;
-    --color-rule: #1C5580;
-    --color-accent: #8FD6F7;
-    --color-deep: #002744;
+    --color-ink-muted: #B3C6E6;
+    --color-rule: #1E3370;
+    --color-accent: #6FC7FF;
+    --color-deep: #00051B;
     color: #FFFFFF;
+  }
+
+  /* A track page opens with this deep band, and the bar floats over it
+     the way it floats over the homepage hero, so its content starts below
+     the bar rather than under it. Only the top changes: the band keeps
+     the chapter rhythm, not the hero's full height. */
+  #track-details {
+    padding-top: calc(var(--header-h) + clamp(2.25rem, 4.6vw, 4.5rem));
   }
 
   .wrap {
@@ -1211,15 +1235,17 @@
     z-index: 1;
   }
 
-  /* Restrained radial light so the navy is a lit ground, not a flat field.
-     One soft source, top-left, plus a cooler one bottom-right. */
+  /* Radial light so the navy is a lit ground, not a flat field: the
+     cover's royal #134182, one source top-left and a softer one
+     bottom-right. At its brightest it lifts the ground to about #0E2D65,
+     where the muted ink still holds 7.7:1 and the accent 7.1:1. */
   .deep-glow {
     position: absolute;
     inset: 0;
     pointer-events: none;
     background:
-      radial-gradient(42rem 30rem at 12% -10%, rgba(143, 214, 247, 0.16), transparent 70%),
-      radial-gradient(38rem 26rem at 96% 108%, rgba(0, 163, 224, 0.13), transparent 72%);
+      radial-gradient(42rem 30rem at 12% -10%, rgba(19, 65, 130, 0.62), transparent 70%),
+      radial-gradient(38rem 26rem at 96% 108%, rgba(19, 65, 130, 0.42), transparent 72%);
   }
 
   /* Chapter opener: index, eyebrow, display line, lede. */
@@ -1378,16 +1404,26 @@
 
   /* ---------- Actions ---------- */
 
-  /* The one primary action on the page: the report. */
+  /* The one primary action on the page: the report. It is the report
+     cover's solid royal "FINAL REPORT" pill, #0C49A0 with the cover's
+     near-white label #E7F4FE (7.6:1), the same on the homepage and on
+     every track page. */
   .btn-primary {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem;
-    padding: 1.0625rem 1.75rem;
-    border: 1px solid var(--color-accent);
-    border-radius: 2px;
-    background: var(--color-accent);
-    color: var(--color-paper);
+    justify-content: center;
+    gap: 0.125rem 0.75rem;
+    padding: 1rem 1.75rem;
+    border: 1px solid #0C49A0;
+    /* A full pill at one line; on a phone, where the size note wraps to a
+       second line, the same radius keeps it a rounded pill, not a blob. */
+    border-radius: 1.75rem;
+    background: #0C49A0;
+    color: #E7F4FE;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 10px 26px -14px rgba(12, 73, 160, 0.8);
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 1.0625rem;
@@ -1398,9 +1434,26 @@
 
   .btn-primary:hover,
   .btn-primary:focus-visible {
-    background: var(--color-deep);
-    border-color: var(--color-deep);
+    background: #1257B8;
+    border-color: #1257B8;
     color: #FFFFFF;
+  }
+
+  /* On the near-black grounds a lighter royal edge keeps the pill's shape
+     legible (#2F6FD6 measures 4.3:1 against the night page). */
+  [data-theme="night"] .btn-primary,
+  .chapter-deep .btn-primary,
+  .chapter-hero .btn-primary {
+    border-color: #2F6FD6;
+  }
+
+  [data-theme="night"] .btn-primary:hover,
+  [data-theme="night"] .btn-primary:focus-visible,
+  .chapter-deep .btn-primary:hover,
+  .chapter-deep .btn-primary:focus-visible,
+  .chapter-hero .btn-primary:hover,
+  .chapter-hero .btn-primary:focus-visible {
+    border-color: #6FA3EC;
   }
 
   /* Instant feedback on pointer-down, not on release. */
@@ -1420,6 +1473,7 @@
   }
 
   .btn-note {
+    white-space: nowrap;
     font-family: var(--font-sans);
     font-size: 0.8125rem;
     font-weight: 400;
@@ -1887,12 +1941,14 @@
     height: 86%;
     pointer-events: none;
     /* Lighter on paper, where a strong blue bloom would read as dirt, and
-       stronger on the night ground, where it is the only light source. */
-    background: radial-gradient(58% 50% at 50% 50%, color-mix(in srgb, var(--color-accent) 17%, transparent), transparent 72%);
+       stronger on the night ground, where it is the only light source.
+       Both are the cover's royal family rather than the accent, so the
+       bloom matches the cover it sits behind; night keeps its 34%. */
+    background: radial-gradient(58% 50% at 50% 50%, rgba(19, 65, 130, 0.17), transparent 72%);
   }
 
   [data-theme="night"] .cover-frame::before {
-    background: radial-gradient(58% 50% at 50% 50%, color-mix(in srgb, var(--color-accent) 34%, transparent), transparent 72%);
+    background: radial-gradient(58% 50% at 50% 50%, color-mix(in srgb, #2F6FD6 34%, transparent), transparent 72%);
   }
 
   .cover-link {
@@ -1933,7 +1989,7 @@
   }
 
   [data-theme="night"] .cover-link {
-    background: #16202F;
+    background: #0E1D4D;
   }
 
   .cover-meta {
@@ -2367,7 +2423,7 @@
     height: 4.5rem;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.92);
-    color: #00263F;
+    color: #06103A;
     transition: transform 320ms ease;
   }
 
