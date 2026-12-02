@@ -1,0 +1,153 @@
+<!--
+  DOCUMENTATION, NOT A SERVED PAGE. Reference for the shared chrome that every
+  page copies verbatim. Nothing links to this file and tests/ never build it.
+
+  Each page needs, in this order:
+    1. The <head> boilerplate (section A): theme boot script FIRST so the
+       data-theme attribute is set before first paint, then fonts, then
+       css/app.css, then js/site.js.
+    2. A skip link and the header (section B) as the first things in <body>.
+    3. <main id="main"> wrapping the page content.
+    4. The footer (section C) after </main>.
+
+  Rules the chrome relies on:
+    - Reveal: put class="reveal" on any block that should fade up. The hidden
+      state exists ONLY under .js-on, which js/site.js adds to <html> as its
+      first statement. Without JS everything stays visible. Never write CSS
+      that hides bare .reveal.
+    - Theme: data-theme on <html>, exactly "light" or "night". The toggle is
+      the button with data-theme-toggle; js/site.js wires it and keeps
+      aria-pressed in sync (true while night is showing).
+    - Mobile menu: #mobile-menu-button and #mobile-menu are looked up by id.
+      Without JS the menu is simply visible.
+    - Fonts: Outfit 500 and 600 only (display, never running text), Inter for
+      body. Never weight 800. Never @import fonts in CSS.
+    - Navigation links use index.html#section so they work from every page.
+      On index.html itself a bare #section also works.
+    - Mark the current page link with aria-current="page" (accent colour).
+    - Tailwind scans ../*.html and ../js only. Chrome styling lives in
+      src/app.css as component classes (.site-header, .brand, .nav-link, ...),
+      so it never depends on utilities appearing in a page.
+    - After any change to src/app.css run: npm run build  (css/app.css is a
+      committed artefact; npm run check fails when it is stale).
+    - Icons are inline SVG (stroke currentColor). Lucide is removed.
+-->
+
+<!-- ============================ A. HEAD BOILERPLATE ============================ -->
+<!-- Put inside <head>, after meta charset/viewport, before the stylesheet. -->
+<script>
+(function () {
+  var t = null;
+  try {
+    var s = window.localStorage.getItem('theme');
+    if (s === 'light' || s === 'night') t = s;
+  } catch (e) {}
+  if (!t) {
+    try {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'light';
+    } catch (e) {
+      t = 'light';
+    }
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/site.js"></script>
+
+
+<!-- ================================ B. HEADER ================================ -->
+<!-- First thing inside <body>. -->
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" class="brand" aria-label="Triple Helix Sri Lanka, home">
+            <img class="logo-mark" src="res/images/logo/ieee-sl-logo-horizontal.png" width="3703" height="556" alt="IEEE Sri Lanka Section">
+            <span class="brand-rule" aria-hidden="true"></span>
+            <span class="brand-text">
+                <span class="brand-word">Triple Helix</span>
+                <span class="brand-sub">Sri Lanka</span>
+            </span>
+        </a>
+
+        <div class="nav-desktop">
+            <a href="index.html#home" class="nav-link">Home</a>
+            <a href="index.html#about" class="nav-link">About</a>
+
+            <div class="nav-dropdown">
+                <a href="index.html#tracks" class="nav-link nav-link-icon">
+                    <span>Tracks</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </a>
+                <div class="nav-dropdown-panel">
+                    <a href="electronics.html">Electronics and Smart Manufacturing</a>
+                    <a href="computing.html">Computing</a>
+                    <a href="telecommunications.html">Telecommunications</a>
+                    <a href="power-energy.html">Power and Energy</a>
+                    <a href="biomed.html">Biomedical Engineering</a>
+                </div>
+            </div>
+
+            <a href="index.html#contact" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-pill desktop-only">Feedback</a>
+            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-pill btn-pill-solid desktop-only">Final Report</a>
+
+            <!-- Hidden until JS runs (needs script). aria-pressed is true while night is showing. -->
+            <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Night theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+
+            <button type="button" id="mobile-menu-button" class="icon-btn menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile menu: shown to everyone without JS; collapsible with JS; hidden at 1024px and up. -->
+    <div id="mobile-menu" class="mobile-menu">
+        <div class="mobile-menu-inner">
+            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-pill btn-pill-solid">Read the Final Report</a>
+            <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-pill">Give Feedback on the Report</a>
+            <a href="index.html#home">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#journey">2026 Journey</a>
+            <a href="index.html#roundtable-2025">Roundtable 2025</a>
+            <details>
+                <summary>Tracks</summary>
+                <div>
+                    <a href="electronics.html">Electronics &amp; Smart Manufacturing</a>
+                    <a href="computing.html">Computing</a>
+                    <a href="telecommunications.html">Telecommunications</a>
+                    <a href="power-energy.html">Power &amp; Energy</a>
+                    <a href="biomed.html">Biomedical Engineering</a>
+                </div>
+            </details>
+            <a href="index.html#report">Final Report</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+    </div>
+</header>
+
+<!-- Page content goes in <main id="main"> ... </main> -->
+
+
+<!-- ================================ C. FOOTER ================================ -->
+<!-- After </main>. The text is the site's existing footer copy, unchanged. -->
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div>
+            <p class="footer-tagline">Advancing Technology for Humanity</p>
+            <p>&copy; 2026 IEEE Sri Lanka Section. All rights reserved.</p>
+        </div>
+        <p>Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer">IEEE Sri Lanka Section</a></p>
+    </div>
+</footer>
