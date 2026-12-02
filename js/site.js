@@ -173,10 +173,13 @@ function init() {
         const lbImg = lightbox.querySelector('img');
         const lbCaption = lightbox.querySelector('[data-lightbox-caption]');
 
+        // The viewer's <img> ships with no src at all. Closing removes the
+        // attribute again rather than setting src = '', which would put back
+        // the empty src that can make a browser request the page itself.
         const close = () => {
             lightbox.classList.add('hidden');
             lightbox.classList.remove('flex');
-            lbImg.src = '';
+            lbImg.removeAttribute('src');
             doc.body.style.overflow = '';
         };
 

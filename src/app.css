@@ -1886,13 +1886,15 @@
     top: -12%;
     height: 86%;
     pointer-events: none;
-    /* Lighter on paper, where a strong blue bloom would read as dirt, and
-       stronger on the night ground, where it is the only light source. */
+    /* Light on paper, where a strong blue bloom would read as dirt. */
     background: radial-gradient(58% 50% at 50% 50%, color-mix(in srgb, var(--color-accent) 17%, transparent), transparent 72%);
   }
 
+  /* Night: 20%, in line with .hero-glow. At 34% the light-blue accent on a
+     dark ground became a bright coloured halo instead of light under a
+     card; this keeps it a lift, not a bloom. */
   [data-theme="night"] .cover-frame::before {
-    background: radial-gradient(58% 50% at 50% 50%, color-mix(in srgb, var(--color-accent) 34%, transparent), transparent 72%);
+    background: radial-gradient(58% 50% at 50% 50%, color-mix(in srgb, var(--color-accent) 20%, transparent), transparent 72%);
   }
 
   .cover-link {

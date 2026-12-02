@@ -124,7 +124,7 @@ function el(extra = {}) {
 }
 
 let n = 0;
-async function load({ reveals = [], io = true, reduced = false, themeBtn = null, theme = 'light', pre = null, ids = {}, ioThrows = false, carousels = [] } = {}) {
+async function load({ reveals = [], io = true, reduced = false, themeBtn = null, theme = 'light', pre = null, ids = {}, ioThrows = false, carousels = [], images = [] } = {}) {
   const html = pre ? pre.html : el();
   html.dataset.theme = theme;
   const observed = [];
@@ -132,13 +132,14 @@ async function load({ reveals = [], io = true, reduced = false, themeBtn = null,
   const doc = {
     readyState: 'complete',
     documentElement: html,
-    body: el(),
+    body: el({ style: {} }),
     addEventListener() {},
     getElementById: (id) => ids[id] || null,
     querySelector: () => null,
     querySelectorAll: (sel) => {
       if (sel === '.reveal') return reveals;
       if (sel === '[data-carousel]') return carousels;
+      if (sel === 'img[data-lightbox]') return images;
       if (sel === '[data-theme-toggle]') return themeBtn ? [themeBtn] : [];
       return [];
     },
@@ -416,6 +417,43 @@ test('in the load window the hero-page bar carries white ink only on a dark mate
   }));
   assert.ok(whiteInk.length, 'the load window has its own bar state');
   for (const r of whiteInk) assert.match(r.body, /background-color\s*:\s*#04101c/i, 'white ink needs the dark material under it');
+});
+
+// ---- Lightbox: no empty src, ever ----
+// An empty src can make a browser request the page itself, so the viewer's
+// <img> ships with no src attribute and gives it back up on close.
+
+test('the lightbox image ships with no src attribute, in the page and in the snippet', async () => {
+  for (const file of ['index.html', 'docs/chrome-snippets.html']) {
+    const src = await readFile(file, 'utf8');
+    const box = /<div id="lightbox"[\s\S]*?<\/div>/.exec(src)?.[0];
+    assert.ok(box, `${file} has the lightbox`);
+    const img = /<img\b[^>]*>/.exec(box)?.[0];
+    assert.ok(img, `${file} lightbox has its <img>`);
+    assert.doesNotMatch(img, /\ssrc\s*=/, `${file}: no src attribute, not even an empty one`);
+  }
+});
+
+test('the lightbox opens on the clicked photo and removes src again on close', async () => {
+  const lbImg = el();
+  lbImg.removeAttribute = (k) => { if (k === 'src') delete lbImg.src; };
+  const caption = el();
+  const lightbox = el();
+  lightbox.classList.add('hidden');
+  lightbox.querySelector = (sel) => (sel === 'img' ? lbImg : sel === '[data-lightbox-caption]' ? caption : null);
+  const photo = el({ src: 'res/images/2025/rt25-01.jpg', alt: 'Opening address at the IAG Roundtable 2025' });
+  await load({ ids: { lightbox }, images: [photo] });
+  assert.ok(!('src' in lbImg), 'nothing is set before a photo is opened');
+
+  photo.fire('click');
+  assert.equal(lbImg.src, 'res/images/2025/rt25-01.jpg', 'shows the clicked photo');
+  assert.equal(lbImg.alt, 'Opening address at the IAG Roundtable 2025');
+  assert.equal(caption.textContent, 'Opening address at the IAG Roundtable 2025');
+  assert.ok(!lightbox.classes.has('hidden') && lightbox.classes.has('flex'), 'the viewer is open');
+
+  lightbox.fire('click', { target: lightbox });
+  assert.ok(lightbox.classes.has('hidden') && !lightbox.classes.has('flex'), 'the viewer is closed');
+  assert.ok(!('src' in lbImg), 'closing removes src rather than setting it to an empty string');
 });
 
 test('the icon-only feedback button carries an explicit accessible name', async () => {

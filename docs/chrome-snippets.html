@@ -264,7 +264,9 @@
     <button type="button" class="absolute top-4 right-4 p-2 text-white/80 hover:text-white" aria-label="Close photo viewer">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
-    <img src="" alt="" class="max-w-full max-h-[85vh] object-contain rounded-lg">
+    <!-- No src until opened: an empty src can make a browser request the
+         page itself. js/site.js sets it on open and removes it on close. -->
+    <img alt="" class="max-w-full max-h-[85vh] object-contain rounded-lg">
     <p data-lightbox-caption class="text-white/70 text-sm mt-4 text-center"></p>
 </div>
 
