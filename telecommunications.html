@@ -1,8 +1,38 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en" data-theme="light" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ONE script block: THEME_BOOT sets data-theme, REVEAL_BOOT sets js-on
+         before paint then removes it after 2.5s unless js/site.js clears
+         window.__revealTimer. Keep it first so nothing paints before it. -->
+<script>
+(function () {
+  var t = null;
+  try {
+    var s = window.localStorage.getItem('theme');
+    if (s === 'light' || s === 'night') t = s;
+  } catch (e) {}
+  if (!t) {
+    try {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'light';
+    } catch (e) {
+      t = 'light';
+    }
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js-on');
+  window.__revealTimer = setTimeout(function () {
+    window.__revealGaveUp = true;
+    root.classList.remove('js-on');
+  }, 2500);
+})();
+</script>
     <!-- SEO & social -->
     <title>Telecommunications Track | Triple Helix Sri Lanka</title>
     <meta name="description" content="Telecommunications track of the IEEE Sri Lanka Industry–Academia–Government Roundtable (Triple Helix Sri Lanka): accelerating 5G from lab to life.">
@@ -31,254 +61,332 @@
     <meta name="twitter:description" content="Telecommunications track of the IEEE Sri Lanka Industry–Academia–Government Roundtable (Triple Helix Sri Lanka): accelerating 5G from lab to life.">
     <meta name="twitter:image" content="https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg">
     <!-- /SEO & social -->
-    
-    <!-- Tailwind CDN loading -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tailwind custom theme configuration -->
 
-    <script src="js/tailwinf.config.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+    <script type="module" src="js/site.js"></script>
 </head>
-<body class="bg-brand-dark text-gray-300 antialiased">
+<body>
 
-    <header class="bg-brand-dark/90 backdrop-blur-md sticky top-0 z-50 shadow-lg border-b border-brand-light/50">
-        <nav class="container mx-auto max-w-7xl px-6 py-4 flex justify-between items-center">
-            <a href="index.html" class="text-xl font-bold text-white tracking-tight">
-                Triple Helix <span class="text-brand-accent-blue">Sri Lanka</span>
-            </a>
-            <div class="hidden md:flex space-x-6 items-center">
-                <a href="index.html#home" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Home</a>
-                <div class="relative group">
-                    <a href="index.html#tracks" class="text-brand-accent-blue transition duration-300 inline-flex items-center space-x-1">
-                        <span>Tracks</span>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-brand-accent-blue group-hover:text-brand-accent-blue"></i>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- Three things only: the lockup, the theme toggle, the menu button. The bar
+     floats transparent over the hero and materialises once the page scrolls
+     (js/site.js adds .header-dynamic and toggles .is-top). With no script the
+     bar is the materialised version from the start, so it is never an
+     unreadable transparent strip over light content. -->
+<header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" class="brand" aria-label="Triple Helix Sri Lanka, home">
+            <img class="logo-mark" src="res/images/logo/ieee-sl-logo-horizontal.png" width="3703" height="556" alt="IEEE Sri Lanka Section">
+            <span class="brand-rule" aria-hidden="true"></span>
+            <span class="brand-text">
+                <span class="brand-word">Triple Helix</span>
+                <span class="brand-sub">Sri Lanka</span>
+            </span>
+        </a>
+
+        <div class="nav-actions">
+            <!-- Hidden until js-ready (needs script). aria-pressed is true while night is showing. -->
+            <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Night theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+
+            <button type="button" id="mobile-menu-button" class="icon-btn menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu">
+                <span class="menu-btn-bars" aria-hidden="true"><span></span><span></span></span>
+                <span class="menu-btn-label" aria-hidden="true">Menu</span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<!-- Menu sheet: shown to everyone without JS (plain block flow); with JS it
+     collapses and opens as an overlay from the menu button, at every width. -->
+<div id="mobile-menu" class="mobile-menu">
+    <div class="mobile-menu-inner">
+        <div class="menu-actions">
+            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-pill btn-pill-solid">Read the Final Report</a>
+            <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-pill">Give Feedback on the Report</a>
+        </div>
+
+        <div class="menu-cols">
+            <div class="menu-col">
+                <p class="menu-head">Triple Helix</p>
+                <a href="index.html#home">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#journey">2026 Journey</a>
+                <a href="index.html#roundtable-2025">Roundtable 2025</a>
+                <a href="index.html#report">Final Report</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+            <div class="menu-col">
+                <a class="menu-head menu-head-link" href="index.html#tracks">Tracks</a>
+                <a href="electronics.html">Electronics &amp; Smart Manufacturing</a>
+                <a href="computing.html">Computing</a>
+                <a href="telecommunications.html" aria-current="page">Telecommunications</a>
+                <a href="power-energy.html">Power &amp; Energy</a>
+                <a href="biomed.html">Biomedical Engineering</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main id="main">
+    <!-- Opener: the track's name, then the 2026 report as the one primary action. -->
+    <section id="track-details" class="chapter chapter-deep">
+        <span class="deep-glow" aria-hidden="true"></span>
+        <div class="wrap">
+            <a href="index.html#tracks" class="rail-link reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 19l-7-7 7-7"/></svg> All tracks</a>
+
+            <div class="chapter-head mt-10 reveal">
+                <p class="chapter-index">[ Track 03 / 05 ]</p>
+                <p class="eyebrow">Triple Helix Sri Lanka</p>
+                <h1 class="display-hero text-[clamp(1.75rem,8vw,5.5rem)] max-w-[18ch] break-words hyphens-auto">Telecommunications Track</h1>
+                <p class="lede text-ink">Accelerating 5G from Lab to Life</p>
+            </div>
+
+            <div class="mt-2 pt-8 border-t border-rule reveal">
+                <p class="measure text-ink"><span class="font-semibold">The Triple Helix Sri Lanka 2026 final report is out.</span> Read it and share your feedback.</p>
+                <div class="report-actions mt-6">
+                    <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+                        Read the Report <span class="btn-note">(2026, PDF, 1.9 MB)</span>
                     </a>
-                    <div class="absolute left-1/2 -translate-x-1/2 mt-0 w-64 rounded-md shadow-2xl z-20 hidden group-hover:block 
-                                bg-brand-medium border border-brand-light/50 backdrop-blur-sm overflow-hidden">
-                        <a href="electronics.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150 border-b border-brand-dark/50">
-                            Electronics and Smart Manufacturing
-                        </a>
-                        <a href="computing.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150 border-b border-brand-dark/50">
-                            Computing
-                        </a>
-                        <a href="power-energy.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150">
-                            Power and Energy
-                        </a>
-                        <a href="#track-details" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150">
-                            Telecommunications
-                        </a>
-                        <a href="biomed.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150">
-                            Biomedical Engineering
-                        </a>
-                    </div>
+                    <a href="https://drive.google.com/drive/folders/1ejK6s82bJX9XwZi_JZZU6JoBK9e7AbCC?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-quiet">
+                        View on Google Drive
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                    </a>
+                    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-quiet">
+                        Share Your Feedback
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </a>
                 </div>
-                <a href="index.html#agenda" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Program</a>
-                <a href="index.html#contact" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Contact</a>
-                
-                <a href="https://drive.google.com/file/d/1tBEUuG_5ZCPmpTQt3VJMpWWV-VPZub0K/view?usp=drive_link" target="_blank"
-                   class="inline-block px-4 py-2 text-sm font-semibold rounded-md shadow-lg 
-                          bg-brand-accent-blue text-white 
-                          hover:bg-brand-accent-teal transition duration-300 transform hover:scale-105 ml-4">
-                    Download Report
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 reveal">
+                <p class="step-label">Previous edition</p>
+                <a href="https://drive.google.com/file/d/1tBEUuG_5ZCPmpTQt3VJMpWWV-VPZub0K/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-quiet">
+                    Download Report <span class="btn-note">the 2025 report, on Google Drive</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
                 </a>
             </div>
-            <div class="md:hidden">
-                <button id="mobile-menu-button" class="text-white focus:outline-none">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-                </button>
+        </div>
+    </section>
+
+    <!-- 01 Overview and 02 Key Discussion Points: one light chapter. -->
+    <section id="overview" class="chapter chapter-light">
+        <div class="wrap">
+            <div class="head-pair items-start reveal">
+                <div class="chapter-head chapter-head-tight">
+                    <p class="chapter-index">[ 01 ]</p>
+                    <p class="eyebrow">The track</p>
+                    <h2 class="display-chapter">Overview</h2>
+                </div>
+                <div class="head-pair-body">
+                    <p class="lede text-ink">This track focuses on unlocking the real value of 5G by pairing targeted R&D with practical, industry-ready adoption. It calls for phased transitions from legacy networks, clearer investment roadmaps, and public awareness of 5G’s real-world benefits. Growth depends on expanding B2B solutions into everyday use cases, aligning upgrades with existing infrastructure, and deepening industry–academia collaboration so university research becomes deployable innovation. Dedicated 5G labs, open-source student projects, and structured funding channels can convert prototypes into products. By adopting proven international models, where industry co-defines research topics, alongside upgraded university facilities and a culture of self-learning, the country can build a skilled workforce and position itself as a regional leader in telecommunications.</p>
+                </div>
+            </div>
+
+            <div id="discussion" class="chapter-head mt-16 md:mt-24 reveal">
+                <p class="chapter-index">[ 02 ]</p>
+                <p class="eyebrow">From the roundtable</p>
+                <h2 class="display-chapter">Key Discussion Points</h2>
+            </div>
+            <ol class="border-t border-rule reveal">
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">01</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">5G Research & Adoption</h3>
+                    <p class="text-ink-muted measure">5G offers immense potential, but unlocking it requires strong R&D support and smart migration from outdated 2G and 3G systems. Phased investment plans and public awareness are key to driving adoption and innovation across industries.</p>
+                </li>
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">02</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Telecommunication Industry Direction</h3>
+                    <p class="text-ink-muted measure">Expanding beyond traditional B2B operations, the sector must embrace everyday applications and government-led digitization to accelerate growth. Achieving global broadband standards will depend on sustainable infrastructure upgrades aligned with local capabilities.</p>
+                </li>
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">03</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Industry–Academia Collaboration</h3>
+                    <p class="text-ink-muted measure">Stronger ties between universities and industry are essential to turn academic research into real-world innovation. Encouraging an entrepreneurial research culture and bridging the skills gap will help students become industry-ready innovators.</p>
+                </li>
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">04</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Research Labs & Student Projects</h3>
+                    <p class="text-ink-muted measure">Creating dedicated 5G labs and promoting open-source, industry-driven student projects can spark major breakthroughs. Even small investments in student research can generate high-impact results when guided by structured funding.</p>
+                </li>
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">05</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">International Best Practices</h3>
+                    <p class="text-ink-muted measure">Adopting models where companies assign research topics to universities can align academic work with industry challenges, ensuring graduates gain hands-on experience and relevant, practical skills.</p>
+                </li>
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">06</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">University Infrastructure & Learning Culture</h3>
+                    <p class="text-ink-muted measure">Modernizing university labs with 5G tools and promoting self-learning through online resources will prepare students for evolving telecom challenges, fostering a skilled and future-ready workforce.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 03 Action Items -->
+    <section id="action-items" class="chapter chapter-deep">
+        <span class="deep-glow" aria-hidden="true"></span>
+        <div class="wrap">
+            <div class="chapter-head reveal">
+                <p class="chapter-index">[ 03 ]</p>
+                <p class="eyebrow">Recommendations</p>
+                <h2 class="display-chapter">Action Items</h2>
+            </div>
+            <div class="grid gap-x-12 gap-y-10 md:grid-cols-2 xl:grid-cols-3 reveal">
+                <div class="pt-6 border-t border-rule">
+                    <p class="col-num">01</p>
+                    <h3 class="mt-4 font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">Accelerate 5G Transition</h3>
+                    <ul class="tick-list mt-5">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Define phased legacy (2G/3G) sunset and investment plans.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Run public awareness campaigns on tangible 5G benefits and use cases.</span></li>
+                    </ul>
+                </div>
+                <div class="pt-6 border-t border-rule">
+                    <p class="col-num">02</p>
+                    <h3 class="mt-4 font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">Grow Markets & Demand</h3>
+                    <ul class="tick-list mt-5">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Extend B2B capabilities into everyday applications (consumer, public services, SMEs).</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Fast-track government digitization to stimulate 5G-enabled services.</span></li>
+                    </ul>
+                </div>
+                <div class="pt-6 border-t border-rule">
+                    <p class="col-num">03</p>
+                    <h3 class="mt-4 font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">Make Research Deployable</h3>
+                    <ul class="tick-list mt-5">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Establish dedicated 5G research labs and shared testbeds.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Frame student projects as open-source, industry-attractive initiatives with defined funding pathways.</span></li>
+                    </ul>
+                </div>
+                <div class="pt-6 border-t border-rule">
+                    <p class="col-num">04</p>
+                    <h3 class="mt-4 font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">Tighten Industry–Academia Links</h3>
+                    <ul class="tick-list mt-5">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Adopt models where companies co-assign research topics and co-supervise projects.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Create internship/apprenticeship pipelines tied to those projects.</span></li>
+                    </ul>
+                </div>
+                <div class="pt-6 border-t border-rule">
+                    <p class="col-num">05</p>
+                    <h3 class="mt-4 font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">Upgrade Academic Capacity & Plan for Sustainable Scale</h3>
+                    <ul class="tick-list mt-5">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Equip university labs with current 5G hardware, tools, and measurement gear.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Curate self-learning tracks (online resources, sandboxes, challenges) mapped to industry needs.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Balance infrastructure upgrades with modular, adaptable use-case development.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Track progress toward global broadband standards with clear milestones and KPIs.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 Contributing organisations: every chip from the old page, unchanged. -->
+    <section id="organisations" class="chapter chapter-light">
+        <div class="wrap">
+            <div class="chapter-head reveal">
+                <p class="chapter-index">[ 04 ]</p>
+                <p class="eyebrow">Contributors</p>
+                <h2 class="display-chapter">Who Took Part in 2024</h2>
+            </div>
+            <div class="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+                <div class="reveal">
+                    <h3 class="pt-6 border-t border-rule font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">2024 Contributing Organizations</h3>
+                    <ul class="chip-row">
+                        <li class="chip">IESL (Institution of Engineers Sri Lanka – Telecommunication Section)</li>
+                        <li class="chip">FITIS (Federation of Information Technology Industry Sri Lanka)</li>
+                        <li class="chip">LKNOG (Lanka Network Operators Group)</li>
+                        <li class="chip">LEARN (Lanka Education & Research Network)</li>
+                        <li class="chip">Internet Society Sri Lanka Chapter</li>
+                        <li class="chip">Sri Lanka Telecom (SLT)</li>
+                        <li class="chip">Mobitel</li>
+                        <li class="chip">Dialog Axiata</li>
+                        <li class="chip">Hutchison Telecommunications Lanka</li>
+                        <li class="chip">Airtel Lanka</li>
+                        <li class="chip">Huawei Technologies Lanka Co. (Pvt) Ltd</li>
+                        <li class="chip">EDOTCO Sri Lanka</li>
+                        <li class="chip">WinSYS Networks</li>
+                        <li class="chip">Lankacom</li>
+                        <li class="chip">OREL IT</li>
+                        <li class="chip">APNIC</li>
+                        <li class="chip">ICANN</li>
+                        <li class="chip">Airport & Aviation Sri Lanka</li>
+                        <li class="chip">Rupavahini Corporation</li>
+                    </ul>
+                </div>
+                <div class="reveal">
+                    <h3 class="pt-6 border-t border-rule font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">2024 Contributing Universities and Academic Institutions</h3>
+                    <ul class="chip-row">
+                        <li class="chip">General Sir John Kotelawala Defence University</li>
+                        <li class="chip">South Eastern University of Sri Lanka</li>
+                        <li class="chip">Sri Lanka Institute of Information Technology</li>
+                        <li class="chip">Sri Lanka Technological Campus</li>
+                        <li class="chip">University of Jaffna</li>
+                        <li class="chip">University of Moratuwa</li>
+                        <li class="chip">University of Peradeniya</li>
+                        <li class="chip">University of Ruhuna</li>
+                        <li class="chip">University of Sri Jayewardenepura</li>
+                        <li class="chip">Wayamba University of Sri Lanka</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="footer-lead">
+            <p class="footer-tagline">Advancing Technology for Humanity</p>
+            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-quiet">
+                Read the 2026 Final Report
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer">
+            <div class="footer-col">
+                <p class="footer-head">Index</p>
+                <ol class="footer-list">
+                    <li><span class="footer-num">01</span><a href="index.html#home">Home</a></li>
+                    <li><span class="footer-num">02</span><a href="index.html#report">Final Report</a></li>
+                    <li><span class="footer-num">03</span><a href="index.html#about">About</a></li>
+                    <li><span class="footer-num">04</span><a href="index.html#journey">2026 Journey</a></li>
+                    <li><span class="footer-num">05</span><a href="index.html#tracks">Tracks</a></li>
+                    <li><span class="footer-num">06</span><a href="index.html#roundtable-2025">Roundtable 2025</a></li>
+                    <li><span class="footer-num">07</span><a href="index.html#contact">Contact</a></li>
+                    <li><span class="footer-num">08</span><a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer">Feedback</a></li>
+                </ol>
+            </div>
+            <div class="footer-col">
+                <p class="footer-head">Tracks</p>
+                <ul class="footer-list footer-list-plain">
+                    <li><a href="electronics.html">Electronics and Smart Manufacturing</a></li>
+                    <li><a href="computing.html">Computing</a></li>
+                    <li><a href="telecommunications.html">Telecommunications</a></li>
+                    <li><a href="power-energy.html">Power and Energy</a></li>
+                    <li><a href="biomed.html">Biomedical Engineering</a></li>
+                </ul>
             </div>
         </nav>
-        
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 border-t border-brand-light/50 backdrop-blur-md shadow-lg">
-            <div class="flex flex-col space-y-2 px-6 py-4">
-                <a href="index.html" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Home</a>
-                
-                <details class="group">
-                    <summary class="flex justify-between items-center cursor-pointer text-gray-300 hover:text-brand-accent-blue transition duration-300">
-                        <span>Tracks</span>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 group-open:rotate-180 transition-transform"></i>
-                    </summary>
-                    <div class="mt-2 pl-4 space-y-2 text-sm">
-                        <a href="electronics.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Electronics & Smart Manufacturing</a>
-                        <a href="computing.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Computing</a>
-                        <a href="#power-energy.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Power & Energy</a>
-                        <a href="telecommunications.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Telecommunications</a>
-                    </div>
-                </details>
+    </div>
 
-                <a href="#agenda" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Program</a>
-                <a href="#contact" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Contact</a>
-            </div>
-        </div>
-    </header>
-
-    <main class="py-16" id="track-details">
-        <div class="container mx-auto max-w-7xl px-6">
-            
-            <div class="text-center mb-12">
-                <i data-lucide="satellite" class="w-12 h-12 text-brand-accent-teal mx-auto mb-4"></i>
-                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-2 break-words">
-                    Telecommunications Track
-                </h1>
-                <h2 class="text-2xl font-semibold text-gray-300">
-                    Accelerating 5G from Lab to Life
-                </h2>
-            </div>
-            
-            <div class="bg-brand-medium p-8 rounded-lg shadow-2xl border border-brand-light mb-12">
-                <h3 class="text-3xl font-bold text-brand-accent-blue mb-4">Overview</h3>
-                <p class="text-lg text-gray-300 leading-relaxed">
-                    This track focuses on unlocking the real value of 5G by pairing targeted R&D with practical, industry-ready adoption. It calls for phased transitions from legacy networks, clearer investment roadmaps, and public awareness of 5G’s real-world benefits. Growth depends on expanding B2B solutions into everyday use cases, aligning upgrades with existing infrastructure, and deepening industry–academia collaboration so university research becomes deployable innovation. Dedicated 5G labs, open-source student projects, and structured funding channels can convert prototypes into products. By adopting proven international models, where industry co-defines research topics, alongside upgraded university facilities and a culture of self-learning, the country can build a skilled workforce and position itself as a regional leader in telecommunications.
-                </p>
-            </div>
-
-            <div class="space-y-12">
-                
-                <div class="bg-brand-medium p-8 rounded-lg shadow-2xl border border-brand-light">
-                    <h3 class="text-3xl font-bold text-white mb-6 border-b border-brand-accent-teal pb-2">Key Discussion Points</h3>
-                    
-                    <div class="space-y-6">
-                        
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">5G Research & Adoption</h4>
-                            <p class="text-gray-300 text-sm">5G offers immense potential, but unlocking it requires strong R&D support and smart migration from outdated 2G and 3G systems. Phased investment plans and public awareness are key to driving adoption and innovation across industries.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">Telecommunication Industry Direction</h4>
-                            <p class="text-gray-300 text-sm">Expanding beyond traditional B2B operations, the sector must embrace everyday applications and government-led digitization to accelerate growth. Achieving global broadband standards will depend on sustainable infrastructure upgrades aligned with local capabilities.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">Industry–Academia Collaboration</h4>
-                            <p class="text-gray-300 text-sm">Stronger ties between universities and industry are essential to turn academic research into real-world innovation. Encouraging an entrepreneurial research culture and bridging the skills gap will help students become industry-ready innovators.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">Research Labs & Student Projects</h4>
-                            <p class="text-gray-300 text-sm">Creating dedicated 5G labs and promoting open-source, industry-driven student projects can spark major breakthroughs. Even small investments in student research can generate high-impact results when guided by structured funding.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">International Best Practices</h4>
-                            <p class="text-gray-300 text-sm">Adopting models where companies assign research topics to universities can align academic work with industry challenges, ensuring graduates gain hands-on experience and relevant, practical skills.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">University Infrastructure & Learning Culture</h4>
-                            <p class="text-gray-300 text-sm">Modernizing university labs with 5G tools and promoting self-learning through online resources will prepare students for evolving telecom challenges, fostering a skilled and future-ready workforce.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="text-3xl font-bold text-white mb-6 border-b border-brand-accent-teal pb-2">Action Items</h3>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-brand-dark/50 p-6 rounded-lg border border-brand-light">
-                        
-                        <div class="space-y-4">
-                            <h4 class="text-xl font-bold text-brand-accent-blue mb-3 border-b border-brand-light pb-2">Accelerate 5G Transition</h4>
-                            <ul class="space-y-2 text-gray-300 list-disc list-inside text-sm pl-2">
-                                <li>Define phased legacy (2G/3G) sunset and investment plans.</li>
-                                <li>Run public awareness campaigns on tangible 5G benefits and use cases.</li>
-                            </ul>
-                            
-                            <h4 class="text-xl font-bold text-brand-accent-blue mb-3 border-b border-brand-light pb-2">Grow Markets & Demand</h4>
-                            <ul class="space-y-2 text-gray-300 list-disc list-inside text-sm pl-2">
-                                <li>Extend B2B capabilities into everyday applications (consumer, public services, SMEs).</li>
-                                <li>Fast-track government digitization to stimulate 5G-enabled services.</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="space-y-4">
-                            <h4 class="text-xl font-bold text-brand-accent-blue mb-3 border-b border-brand-light pb-2">Make Research Deployable</h4>
-                            <ul class="space-y-2 text-gray-300 list-disc list-inside text-sm pl-2">
-                                <li>Establish dedicated 5G research labs and shared testbeds.</li>
-                                <li>Frame student projects as open-source, industry-attractive initiatives with defined funding pathways.</li>
-                            </ul>
-                            
-                            <h4 class="text-xl font-bold text-brand-accent-blue mb-3 border-b border-brand-light pb-2">Tighten Industry–Academia Links</h4>
-                            <ul class="space-y-2 text-gray-300 list-disc list-inside text-sm pl-2">
-                                <li>Adopt models where companies co-assign research topics and co-supervise projects.</li>
-                                <li>Create internship/apprenticeship pipelines tied to those projects.</li>
-                            </ul>
-                        </div>
-
-                        <div class="space-y-4 md:col-span-2">
-                            <h4 class="text-xl font-bold text-brand-accent-blue mb-3 border-b border-brand-light pb-2">Upgrade Academic Capacity & Plan for Sustainable Scale</h4>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <ul class="space-y-2 text-gray-300 list-disc list-inside text-sm pl-2">
-                                    <li>Equip university labs with current 5G hardware, tools, and measurement gear.</li>
-                                    <li>Curate self-learning tracks (online resources, sandboxes, challenges) mapped to industry needs.</li>
-                                </ul>
-                                <ul class="space-y-2 text-gray-300 list-disc list-inside text-sm pl-2">
-                                    <li>Balance infrastructure upgrades with modular, adaptable use-case development.</li>
-                                    <li>Track progress toward global broadband standards with clear milestones and KPIs.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                    
-                <div class="lg:col-span-3">
-                    <h3 class="text-3xl font-bold text-white mb-4 border-b border-brand-light pb-2">2024 Contributing Organizations</h3>
-                    <div class="flex flex-wrap gap-2 text-sm">
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">IESL (Institution of Engineers Sri Lanka – Telecommunication Section)</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">FITIS (Federation of Information Technology Industry Sri Lanka)</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">LKNOG (Lanka Network Operators Group)</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">LEARN (Lanka Education & Research Network)</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Internet Society Sri Lanka Chapter</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Sri Lanka Telecom (SLT)</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Mobitel</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Dialog Axiata</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Hutchison Telecommunications Lanka</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Airtel Lanka</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Huawei Technologies Lanka Co. (Pvt) Ltd</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">EDOTCO Sri Lanka</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">WinSYS Networks</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Lankacom</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">OREL IT</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">APNIC</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">ICANN</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Airport & Aviation Sri Lanka</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Rupavahini Corporation</span>
-                    </div>
-                    
-                    <br>
-                    <h3 class="text-3xl font-bold text-white mb-4 border-b border-brand-light pb-2">2024 Contributing Universities and Academic Institutions</h3>
-                    <div class="flex flex-wrap gap-2 text-sm">
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">General Sir John Kotelawala Defence University</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">South Eastern University of Sri Lanka</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Sri Lanka Institute of Information Technology</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Sri Lanka Technological Campus</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Jaffna</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Moratuwa</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Peradeniya</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Ruhuna</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Sri Jayewardenepura</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Wayamba University of Sri Lanka</span>
-                    </div>                    
-                </div>
-
-            </div>
-            </div>
-    </main>
-    
-    <footer class="bg-brand-dark py-8 border-t border-brand-light/50">
-        <div class="container mx-auto max-w-7xl px-6 text-center text-gray-400">
+    <div class="footer-base">
+        <div class="footer-base-inner">
             <p>&copy; 2026 IEEE Sri Lanka Section. All rights reserved.</p>
-            <p class="text-sm mt-2">
-                Advancing Technology for Humanity
-            </p>
-            <p class="text-sm mt-2">
-                Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer" class="text-brand-accent-blue hover:text-brand-accent-teal underline">IEEE Sri Lanka Section</a>
-            </p>
+            <p>Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer">IEEE Sri Lanka Section</a></p>
+            <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Night theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
         </div>
-    </footer>
+    </div>
+</footer>
 
-    <script>
-        lucide.createIcons();
-    </script>
 </body>
 </html>

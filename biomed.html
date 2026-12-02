@@ -46,74 +46,74 @@
 
     <script src="js/script.js"></script>
 </head>
-<body class="bg-brand-dark text-gray-300 antialiased">
+<body class="bg-paper text-ink-muted antialiased">
 
-    <header class="bg-brand-dark/90 backdrop-blur-md sticky top-0 z-50 shadow-lg border-b border-brand-light/50">
+    <header class="bg-paper/90 backdrop-blur-md sticky top-0 z-50 shadow-lg border-b border-rule/50">
         <nav class="container mx-auto max-w-7xl px-6 py-4 flex justify-between items-center">
-            <a href="index.html" class="text-xl font-bold text-white tracking-tight">
-                Triple Helix <span class="text-brand-accent-blue">Sri Lanka</span>
+            <a href="index.html" class="text-xl font-bold text-ink tracking-tight">
+                Triple Helix <span class="text-accent">Sri Lanka</span>
             </a>
             
             <div class="hidden md:flex space-x-6 items-center">
-                <a href="index.html" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Home</a>
+                <a href="index.html" class="text-ink-muted hover:text-accent transition duration-300">Home</a>
                 
                 <div class="relative group">
-                    <a href="index.html#tracks" class="text-gray-300 hover:text-brand-accent-blue transition duration-300 inline-flex items-center space-x-1">
+                    <a href="index.html#tracks" class="text-ink-muted hover:text-accent transition duration-300 inline-flex items-center space-x-1">
                         <span>Tracks</span>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 group-hover:text-brand-accent-blue"></i>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-ink-muted group-hover:text-accent"></i>
                     </a>
 
                     <div class="absolute left-1/2 -translate-x-1/2 mt-0 w-64 rounded-md shadow-2xl z-20 hidden group-hover:block 
-                                bg-brand-medium border border-brand-light/50 backdrop-blur-sm overflow-hidden">
+                                bg-raised border border-rule/50 backdrop-blur-sm overflow-hidden">
                         
-                        <a href="electronics.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150 border-b border-brand-dark/50">
+                        <a href="electronics.html" class="block px-4 py-3 text-sm text-ink-muted hover:bg-raised hover:text-accent transition duration-150 border-b border-rule/50">
                             Electronics and Smart Manufacturing
                         </a>
-                        <a href="computing.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150 border-b border-brand-dark/50">
+                        <a href="computing.html" class="block px-4 py-3 text-sm text-ink-muted hover:bg-raised hover:text-accent transition duration-150 border-b border-rule/50">
                             Computing
                         </a>
-                        <a href="power-energy.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150">
+                        <a href="power-energy.html" class="block px-4 py-3 text-sm text-ink-muted hover:bg-raised hover:text-accent transition duration-150">
                             Power and Energy
                         </a>
-                        <a href="telecommunications.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150">
+                        <a href="telecommunications.html" class="block px-4 py-3 text-sm text-ink-muted hover:bg-raised hover:text-accent transition duration-150">
                             Telecommunications
                         </a>
-                        <a href="#track-details" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150">
+                        <a href="#track-details" class="block px-4 py-3 text-sm text-ink-muted hover:bg-raised hover:text-accent transition duration-150">
                             Biomedical Engineering
                         </a>
                     </div>
                 </div>
-                <a href="index.html#agenda" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Program</a>
-                <a href="index.html#contact" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Contact</a>
+                <a href="index.html#agenda" class="text-ink-muted hover:text-accent transition duration-300">Program</a>
+                <a href="index.html#contact" class="text-ink-muted hover:text-accent transition duration-300">Contact</a>
             </div>
             
             <div class="md:hidden">
-                <button id="mobile-menu-button" class="text-white focus:outline-none">
+                <button id="mobile-menu-button" class="text-ink focus:outline-none">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
                 </button>
             </div>
         </nav>
         
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 border-t border-brand-light/50 backdrop-blur-md shadow-lg">
+        <div id="mobile-menu" class="hidden md:hidden bg-paper/95 border-t border-rule/50 backdrop-blur-md shadow-lg">
             <div class="flex flex-col space-y-2 px-6 py-4">
-                <a href="#home" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Home</a>
+                <a href="#home" class="text-ink-muted hover:text-accent transition duration-300">Home</a>
                 
                 <details class="group">
-                    <summary class="flex justify-between items-center cursor-pointer text-gray-300 hover:text-brand-accent-blue transition duration-300">
+                    <summary class="flex justify-between items-center cursor-pointer text-ink-muted hover:text-accent transition duration-300">
                         <span>Tracks</span>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 group-open:rotate-180 transition-transform"></i>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-ink-muted group-open:rotate-180 transition-transform"></i>
                     </summary>
                     <div class="mt-2 pl-4 space-y-2 text-sm">
-                        <a href="electronics.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Electronics & Smart Manufacturing</a>
-                        <a href="computing.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Computing</a>
-                        <a href="#power-energy.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Power & Energy</a>
-                        <a href="telecommunications.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Telecommunications</a>
+                        <a href="electronics.html" class="block text-ink-muted hover:text-accent transition">Electronics & Smart Manufacturing</a>
+                        <a href="computing.html" class="block text-ink-muted hover:text-accent transition">Computing</a>
+                        <a href="#power-energy.html" class="block text-ink-muted hover:text-accent transition">Power & Energy</a>
+                        <a href="telecommunications.html" class="block text-ink-muted hover:text-accent transition">Telecommunications</a>
                     </div>
                 </details>
 
-                <a href="#agenda" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Program</a>
-                <a href="#contact" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Contact</a>
+                <a href="#agenda" class="text-ink-muted hover:text-accent transition duration-300">Program</a>
+                <a href="#contact" class="text-ink-muted hover:text-accent transition duration-300">Contact</a>
             </div>
         </div>
     </header>
@@ -121,44 +121,44 @@
     <main class="py-16" id="track-details">
         <div class="container mx-auto max-w-7xl px-6">
             <!-- Report & feedback banner -->
-            <div class="mb-12 p-4 md:p-5 rounded-lg border border-brand-accent-blue/50 bg-brand-accent-blue/10 flex flex-col md:flex-row items-center justify-between gap-4">
-                <p class="text-gray-200 flex items-center gap-3 text-center md:text-left">
-                    <i data-lucide="file-text" class="w-6 h-6 text-brand-accent-teal flex-shrink-0 hidden sm:block"></i>
-                    <span><span class="font-semibold text-white">The Triple Helix Sri Lanka 2026 final report is out.</span> Read it and share your feedback.</span>
+            <div class="mb-12 p-4 md:p-5 rounded-lg border border-accent/50 bg-accent/10 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-ink flex items-center gap-3 text-center md:text-left">
+                    <i data-lucide="file-text" class="w-6 h-6 text-accent flex-shrink-0 hidden sm:block"></i>
+                    <span><span class="font-semibold text-ink">The Triple Helix Sri Lanka 2026 final report is out.</span> Read it and share your feedback.</span>
                 </p>
                 <div class="flex flex-col sm:flex-row gap-3 flex-shrink-0">
-                    <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-brand-accent-blue text-white text-sm font-semibold hover:bg-brand-accent-teal transition duration-300">
+                    <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-accent text-ink text-sm font-semibold hover:bg-accent transition duration-300">
                         <i data-lucide="book-open" class="w-4 h-4"></i> Read the Report
                     </a>
-                    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-brand-accent-blue text-brand-accent-blue text-sm font-semibold hover:bg-brand-accent-blue hover:text-white transition duration-300">
+                    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-accent text-accent text-sm font-semibold hover:bg-accent hover:text-ink transition duration-300">
                         <i data-lucide="message-square-text" class="w-4 h-4"></i> Share Your Feedback
                     </a>
                 </div>
             </div>
             
             <div class="text-center mb-12">
-                <i data-lucide="circuit-board" class="w-12 h-12 text-brand-accent-teal mx-auto mb-4"></i>
-                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-2 break-words">
+                <i data-lucide="circuit-board" class="w-12 h-12 text-accent mx-auto mb-4"></i>
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-ink mb-2 break-words">
                     Biomedical Engineering Track
                 </h1>
             </div>
             
-            <div class="bg-brand-medium p-8 rounded-lg shadow-2xl border border-brand-light mb-12">
-                <p class="text-lg text-gray-300 leading-relaxed">
+            <div class="bg-raised p-8 rounded-lg shadow-2xl border border-rule mb-12">
+                <p class="text-lg text-ink-muted leading-relaxed">
                     The Biomedical Engineering is the latest specialized track added to the roundtable. Although this sector was not discussed as a separate track last year, it was a significant part of the discussion in Electronics Engineering sector. This year, we are excited to see what the Biomedical Engineering as a dedicated track will explore with its growing importance and impact in the field of engineering and technology. 
                 </p>
             </div>
         </div>
     </main>
 
-    <footer class="bg-brand-dark py-8 border-t border-brand-light/50">
-        <div class="container mx-auto max-w-7xl px-6 text-center text-gray-400">
+    <footer class="bg-paper py-8 border-t border-rule/50">
+        <div class="container mx-auto max-w-7xl px-6 text-center text-ink-muted">
             <p>&copy; 2026 IEEE Sri Lanka Section. All rights reserved.</p>
             <p class="text-sm mt-2">
                 Advancing Technology for Humanity
             </p>
             <p class="text-sm mt-2">
-                Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer" class="text-brand-accent-blue hover:text-brand-accent-teal underline">IEEE Sri Lanka Section</a>
+                Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-accent underline">IEEE Sri Lanka Section</a>
             </p>
         </div>
     </footer>

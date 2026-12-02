@@ -1,8 +1,38 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en" data-theme="light" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ONE script block: THEME_BOOT sets data-theme, REVEAL_BOOT sets js-on
+         before paint then removes it after 2.5s unless js/site.js clears
+         window.__revealTimer. Keep it first so nothing paints before it. -->
+<script>
+(function () {
+  var t = null;
+  try {
+    var s = window.localStorage.getItem('theme');
+    if (s === 'light' || s === 'night') t = s;
+  } catch (e) {}
+  if (!t) {
+    try {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'light';
+    } catch (e) {
+      t = 'light';
+    }
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js-on');
+  window.__revealTimer = setTimeout(function () {
+    window.__revealGaveUp = true;
+    root.classList.remove('js-on');
+  }, 2500);
+})();
+</script>
     <!-- SEO & social -->
     <title>Power &amp; Energy Track | Triple Helix Sri Lanka 2026</title>
     <meta name="description" content="Power and Energy track of Triple Helix Sri Lanka 2026, the IEEE Sri Lanka Section Industry–Academia–Government Roundtable: from smart grids to skilled teams.">
@@ -31,276 +61,313 @@
     <meta name="twitter:description" content="Power and Energy track of Triple Helix Sri Lanka 2026, the IEEE Sri Lanka Section Industry–Academia–Government Roundtable: from smart grids to skilled teams.">
     <meta name="twitter:image" content="https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg">
     <!-- /SEO & social -->
-    
-    <!-- Tailwind CDN loading -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tailwind custom theme configuration -->
-    <script src="js/tailwinf.config.js"></script>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+    <script type="module" src="js/site.js"></script>
 </head>
-<body class="bg-brand-dark text-gray-300 antialiased">
+<body>
 
-    <header class="bg-brand-dark/90 backdrop-blur-md sticky top-0 z-50 shadow-lg border-b border-brand-light/50">
-        <nav class="container mx-auto max-w-7xl px-6 py-4 flex justify-between items-center">
-            <a href="index.html" class="text-xl font-bold text-white tracking-tight">
-                Triple Helix <span class="text-brand-accent-blue">Sri Lanka</span>
-            </a>
-            <div class="hidden md:flex space-x-6 items-center">
-                <a href="index.html#home" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Home</a>
-                <div class="relative group">
-                    <a href="index.html#tracks" class="text-brand-accent-blue transition duration-300 inline-flex items-center space-x-1">
-                        <span>Tracks</span>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-brand-accent-blue group-hover:text-brand-accent-blue"></i>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- Three things only: the lockup, the theme toggle, the menu button. The bar
+     floats transparent over the hero and materialises once the page scrolls
+     (js/site.js adds .header-dynamic and toggles .is-top). With no script the
+     bar is the materialised version from the start, so it is never an
+     unreadable transparent strip over light content. -->
+<header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" class="brand" aria-label="Triple Helix Sri Lanka, home">
+            <img class="logo-mark" src="res/images/logo/ieee-sl-logo-horizontal.png" width="3703" height="556" alt="IEEE Sri Lanka Section">
+            <span class="brand-rule" aria-hidden="true"></span>
+            <span class="brand-text">
+                <span class="brand-word">Triple Helix</span>
+                <span class="brand-sub">Sri Lanka</span>
+            </span>
+        </a>
+
+        <div class="nav-actions">
+            <!-- Hidden until js-ready (needs script). aria-pressed is true while night is showing. -->
+            <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Night theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+
+            <button type="button" id="mobile-menu-button" class="icon-btn menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu">
+                <span class="menu-btn-bars" aria-hidden="true"><span></span><span></span></span>
+                <span class="menu-btn-label" aria-hidden="true">Menu</span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<!-- Menu sheet: shown to everyone without JS (plain block flow); with JS it
+     collapses and opens as an overlay from the menu button, at every width. -->
+<div id="mobile-menu" class="mobile-menu">
+    <div class="mobile-menu-inner">
+        <div class="menu-actions">
+            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-pill btn-pill-solid">Read the Final Report</a>
+            <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-pill">Give Feedback on the Report</a>
+        </div>
+
+        <div class="menu-cols">
+            <div class="menu-col">
+                <p class="menu-head">Triple Helix</p>
+                <a href="index.html#home">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#journey">2026 Journey</a>
+                <a href="index.html#roundtable-2025">Roundtable 2025</a>
+                <a href="index.html#report">Final Report</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+            <div class="menu-col">
+                <a class="menu-head menu-head-link" href="index.html#tracks">Tracks</a>
+                <a href="electronics.html">Electronics &amp; Smart Manufacturing</a>
+                <a href="computing.html">Computing</a>
+                <a href="telecommunications.html">Telecommunications</a>
+                <a href="power-energy.html" aria-current="page">Power &amp; Energy</a>
+                <a href="biomed.html">Biomedical Engineering</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main id="main">
+    <!-- Opener: the track's name, then the 2026 report as the one primary action. -->
+    <section id="track-details" class="chapter chapter-deep">
+        <span class="deep-glow" aria-hidden="true"></span>
+        <div class="wrap">
+            <a href="index.html#tracks" class="rail-link reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 19l-7-7 7-7"/></svg> All tracks</a>
+
+            <div class="chapter-head mt-10 reveal">
+                <p class="chapter-index">[ Track 04 / 05 ]</p>
+                <p class="eyebrow">Triple Helix Sri Lanka</p>
+                <h1 class="display-hero text-[clamp(1.75rem,8vw,5.5rem)] max-w-[18ch] break-words hyphens-auto">Power & Energy Track</h1>
+                <p class="lede text-ink">From Smart Grids to Skilled Teams</p>
+            </div>
+
+            <div class="mt-2 pt-8 border-t border-rule reveal">
+                <p class="measure text-ink"><span class="font-semibold">The Triple Helix Sri Lanka 2026 final report is out.</span> Read it and share your feedback.</p>
+                <div class="report-actions mt-6">
+                    <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+                        Read the Report <span class="btn-note">(2026, PDF, 1.9 MB)</span>
                     </a>
-                    <div class="absolute left-1/2 -translate-x-1/2 mt-0 w-64 rounded-md shadow-2xl z-20 hidden group-hover:block 
-                                bg-brand-medium border border-brand-light/50 backdrop-blur-sm overflow-hidden">
-                        <a href="electronics.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150 border-b border-brand-dark/50">
-                            Electronics and Smart Manufacturing
-                        </a>
-                        <a href="computing.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150 border-b border-brand-dark/50">
-                            Computing
-                        </a>
-                        <a href="#track-details" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150">
-                            Power and Energy
-                        </a>
-                        <a href="telecommunications.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150">
-                            Telecommunications
-                        </a>
-                        <a href="biomed.html" class="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-light hover:text-brand-accent-blue transition duration-150">
-                            Biomedical Engineering
-                        </a>
-                    </div>
+                    <a href="https://drive.google.com/drive/folders/1ejK6s82bJX9XwZi_JZZU6JoBK9e7AbCC?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-quiet">
+                        View on Google Drive
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                    </a>
+                    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-quiet">
+                        Share Your Feedback
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </a>
                 </div>
-                <a href="index.html#agenda" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Program</a>
-                <a href="index.html#contact" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Contact</a>
-                
-                <a href="https://drive.google.com/file/d/1tBEUuG_5ZCPmpTQt3VJMpWWV-VPZub0K/view?usp=drive_link" target="_blank"
-                   class="inline-block px-4 py-2 text-sm font-semibold rounded-md shadow-lg 
-                          bg-brand-accent-blue text-white 
-                          hover:bg-brand-accent-teal transition duration-300 transform hover:scale-105 ml-4">
-                    Download Report
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 reveal">
+                <p class="step-label">Previous edition</p>
+                <a href="https://drive.google.com/file/d/1tBEUuG_5ZCPmpTQt3VJMpWWV-VPZub0K/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-quiet">
+                    Download Report <span class="btn-note">the 2025 report, on Google Drive</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
                 </a>
             </div>
-            <div class="md:hidden">
-                <button id="mobile-menu-button" class="text-white focus:outline-none">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-                </button>
+        </div>
+    </section>
+
+    <!-- 01 Overview and 02 Key Discussion Points: one light chapter. -->
+    <section id="overview" class="chapter chapter-light">
+        <div class="wrap">
+            <div class="head-pair items-start reveal">
+                <div class="chapter-head chapter-head-tight">
+                    <p class="chapter-index">[ 01 ]</p>
+                    <p class="eyebrow">The track</p>
+                    <h2 class="display-chapter">Overview</h2>
+                </div>
+                <div class="head-pair-body">
+                    <p class="lede text-ink">This track focuses on accelerating Sri Lanka’s shift to smart, low-carbon power systems and electrified transport. It emphasizes digitalization (cloud, data centers), renewable integration, grid modernization, and policy alignment (e.g., solar targets) alongside stronger industry–academia links. With upgraded labs, centers of excellence, better tender processes, and clear investment models, the sector can convert research into prototypes, prototypes into products, and talent into impact, supported by IEEE learning, standards, and funding pathways.</p>
+                </div>
+            </div>
+
+            <div id="discussion" class="chapter-head mt-16 md:mt-24 reveal">
+                <p class="chapter-index">[ 02 ]</p>
+                <p class="eyebrow">From the roundtable</p>
+                <h2 class="display-chapter">Key Discussion Points</h2>
+            </div>
+            <ol class="border-t border-rule reveal">
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">01</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Smart Technology Integration</h3>
+                    <p class="text-ink-muted measure">Digitalize energy and transport with cloud platforms, national data centers, and research on renewable integration and technical challenges.</p>
+                </li>
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">02</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Renewables & Transport Electrification</h3>
+                    <p class="text-ink-muted measure">Push full railway electrification, scale EV adoption with solar integration, and build public awareness for clean-energy acceptance.</p>
+                </li>
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">03</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Emissions & Grid Modernization</h3>
+                    <p class="text-ink-muted measure">Modernize the grid via new financial models and private investment; fix tender bottlenecks and fragmented budgets that stall projects.</p>
+                </li>
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">04</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Academia–Industry Collaboration</h3>
+                    <p class="text-ink-muted measure">Establish structured research centers, university business cells, and formal platforms—learning from Singapore/China models.</p>
+                </li>
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">05</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Government & Policy Support</h3>
+                    <p class="text-ink-muted measure">Align policy with national sustainability goals (e.g., 70% solar by 2030), streamline tenders for commercialization, and co-fund institutes.</p>
+                </li>
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">06</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Multi-/Interdisciplinary Work</h3>
+                    <p class="text-ink-muted measure">Connect engineering and tech faculties to build cross-disciplinary skill sets for future industry needs.</p>
+                </li>
+                <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                    <span class="col-num md:pt-1.5">07</span>
+                    <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Renewable Integration Challenges</h3>
+                    <p class="text-ink-muted measure">Tackle real technical barriers in grid/renewables and channel these into researcher problem statements.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 03 Action Items -->
+    <section id="action-items" class="chapter chapter-deep">
+        <span class="deep-glow" aria-hidden="true"></span>
+        <div class="wrap">
+            <div class="chapter-head reveal">
+                <p class="chapter-index">[ 03 ]</p>
+                <p class="eyebrow">Recommendations</p>
+                <h2 class="display-chapter">Action Items</h2>
+            </div>
+            <div class="grid gap-x-12 gap-y-10 md:grid-cols-2 reveal">
+                <div class="pt-6 border-t border-rule">
+                    <p class="col-num">01</p>
+                    <h3 class="mt-4 font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">Primary Actions</h3>
+                    <ul class="tick-list mt-5">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Skill Development & Knowledge Transfer:</b> Launch short courses in solar, power systems, and grid digitalization; use case studies and foster a research mindset.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Centers of Excellence:</b> Fund engineering design centers and research institutes; deepen ties with renewable firms and global partners.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>IT & Data Infrastructure:</b> Invest in local cloud/IT stacks; build national data centers and secure networks to support R&D and system operations.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>R&D Enablement:</b> Improve data collection/digitalization; promote emerging researchers; adopt IEEE standards to speed commercialization.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Investment & Commercial Models:</b> Attract private capital to close funding gaps; design viable business models for renewable projects and prototypes.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Policy & Procurement:</b> Streamline tenders for faster prototyping and deployment; align incentives with national clean-energy targets.</span></li>
+                    </ul>
+                </div>
+                <div class="pt-6 border-t border-rule">
+                    <p class="col-num">02</p>
+                    <h3 class="mt-4 font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">IEEE Resources to Activate Delivery</h3>
+                    <ul class="tick-list mt-5">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Skills:</b> IEEE Learning Network, Blended Learning Program, IEEE Xplore (training, certifications, case studies).</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Excellence:</b> IEEE Smart Village, IEEE Standards Development, IEEE Collaboratec (best practices, networking).</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>IT/Data:</b> IEEE Cloud Computing Community, Big Data Initiative (secure cloud and analytics guidance).</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>R&D & Standards:</b> IEEE Research Grants/Awards, Technical Societies (PES), IEEE-SA (commercialization-ready standards).</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Renewables & Awareness:</b> IEEE PES Renewable Systems Integration Group, Smart Grid Resource Center (grid integration, public perception).</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Collaboration:</b> IEEE conferences/events and Academic Partnership Program (bridging research and industry).</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 Contributing organisations: every chip from the old page, unchanged. -->
+    <section id="organisations" class="chapter chapter-light">
+        <div class="wrap">
+            <div class="chapter-head reveal">
+                <p class="chapter-index">[ 04 ]</p>
+                <p class="eyebrow">Contributors</p>
+                <h2 class="display-chapter">Who Took Part in 2024</h2>
+            </div>
+            <div class="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+                <div class="reveal">
+                    <h3 class="pt-6 border-t border-rule font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">2024 Contributing Organizations</h3>
+                    <ul class="chip-row">
+                        <li class="chip">IESL (Institution of Engineers Sri Lanka – Power & Energy Section)</li>
+                        <li class="chip">SLEMA (Sri Lanka Energy Managers Association)</li>
+                        <li class="chip">LECO (Lanka Electricity Company)</li>
+                        <li class="chip">CEB (Ceylon Electricity Board)</li>
+                        <li class="chip">ADB (Asian Development Bank)</li>
+                        <li class="chip">LTL Holdings (Lanka Transformers Ltd)</li>
+                        <li class="chip">WindForce PLC</li>
+                        <li class="chip">Hydro Power Free Lanka PLC</li>
+                        <li class="chip">Sena Mills Refineries Energy (SMRE)</li>
+                        <li class="chip">VEGA Innovations</li>
+                        <li class="chip">Volt Charge</li>
+                        <li class="chip">Hayleys Solar</li>
+                        <li class="chip">Alta Vision</li>
+                        <li class="chip">SLEP (Sri Lanka Energy Project)</li>
+                    </ul>
+                </div>
+                <div class="reveal">
+                    <h3 class="pt-6 border-t border-rule font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">2024 Contributing Universities and Academic Institutions</h3>
+                    <ul class="chip-row">
+                        <li class="chip">CINEC Campus</li>
+                        <li class="chip">General Sir John Kotelawala Defence University</li>
+                        <li class="chip">South Eastern University of Sri Lanka</li>
+                        <li class="chip">Sri Lanka Institute of Information Technology</li>
+                        <li class="chip">University of Moratuwa</li>
+                        <li class="chip">University of Peradeniya</li>
+                        <li class="chip">University of Ruhuna</li>
+                        <li class="chip">University of Sri Jayewardenepura</li>
+                        <li class="chip">University of Vavuniya</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="footer-lead">
+            <p class="footer-tagline">Advancing Technology for Humanity</p>
+            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-quiet">
+                Read the 2026 Final Report
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer">
+            <div class="footer-col">
+                <p class="footer-head">Index</p>
+                <ol class="footer-list">
+                    <li><span class="footer-num">01</span><a href="index.html#home">Home</a></li>
+                    <li><span class="footer-num">02</span><a href="index.html#report">Final Report</a></li>
+                    <li><span class="footer-num">03</span><a href="index.html#about">About</a></li>
+                    <li><span class="footer-num">04</span><a href="index.html#journey">2026 Journey</a></li>
+                    <li><span class="footer-num">05</span><a href="index.html#tracks">Tracks</a></li>
+                    <li><span class="footer-num">06</span><a href="index.html#roundtable-2025">Roundtable 2025</a></li>
+                    <li><span class="footer-num">07</span><a href="index.html#contact">Contact</a></li>
+                    <li><span class="footer-num">08</span><a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer">Feedback</a></li>
+                </ol>
+            </div>
+            <div class="footer-col">
+                <p class="footer-head">Tracks</p>
+                <ul class="footer-list footer-list-plain">
+                    <li><a href="electronics.html">Electronics and Smart Manufacturing</a></li>
+                    <li><a href="computing.html">Computing</a></li>
+                    <li><a href="telecommunications.html">Telecommunications</a></li>
+                    <li><a href="power-energy.html">Power and Energy</a></li>
+                    <li><a href="biomed.html">Biomedical Engineering</a></li>
+                </ul>
             </div>
         </nav>
-        
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 border-t border-brand-light/50 backdrop-blur-md shadow-lg">
-            <div class="flex flex-col space-y-2 px-6 py-4">
-                <a href="index.html" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Home</a>
-                
-                <details class="group">
-                    <summary class="flex justify-between items-center cursor-pointer text-gray-300 hover:text-brand-accent-blue transition duration-300">
-                        <span>Tracks</span>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 group-open:rotate-180 transition-transform"></i>
-                    </summary>
-                    <div class="mt-2 pl-4 space-y-2 text-sm">
-                        <a href="electronics.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Electronics & Smart Manufacturing</a>
-                        <a href="computing.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Computing</a>
-                        <a href="#power-energy.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Power & Energy</a>
-                        <a href="telecommunications.html" class="block text-gray-400 hover:text-brand-accent-blue transition">Telecommunications</a>
-                    </div>
-                </details>
+    </div>
 
-                <a href="#agenda" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Program</a>
-                <a href="#contact" class="text-gray-300 hover:text-brand-accent-blue transition duration-300">Contact</a>
-            </div>
-        </div>
-    </header>
-
-    <main class="py-16" id="track-details">
-        <div class="container mx-auto max-w-7xl px-6">
-            <!-- Report & feedback banner -->
-            <div class="mb-12 p-4 md:p-5 rounded-lg border border-brand-accent-blue/50 bg-brand-accent-blue/10 flex flex-col md:flex-row items-center justify-between gap-4">
-                <p class="text-gray-200 flex items-center gap-3 text-center md:text-left">
-                    <i data-lucide="file-text" class="w-6 h-6 text-brand-accent-teal flex-shrink-0 hidden sm:block"></i>
-                    <span><span class="font-semibold text-white">The Triple Helix Sri Lanka 2026 final report is out.</span> Read it and share your feedback.</span>
-                </p>
-                <div class="flex flex-col sm:flex-row gap-3 flex-shrink-0">
-                    <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-brand-accent-blue text-white text-sm font-semibold hover:bg-brand-accent-teal transition duration-300">
-                        <i data-lucide="book-open" class="w-4 h-4"></i> Read the Report
-                    </a>
-                    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-brand-accent-blue text-brand-accent-blue text-sm font-semibold hover:bg-brand-accent-blue hover:text-white transition duration-300">
-                        <i data-lucide="message-square-text" class="w-4 h-4"></i> Share Your Feedback
-                    </a>
-                </div>
-            </div>
-            
-            <div class="text-center mb-12">
-                <i data-lucide="wind" class="w-12 h-12 text-brand-accent-teal mx-auto mb-4"></i>
-                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-2 break-words">
-                    Power & Energy Track
-                </h1>
-                <h2 class="text-2xl font-semibold text-gray-300">
-                    From Smart Grids to Skilled Teams
-                </h2>
-            </div>
-            
-            <div class="bg-brand-medium p-8 rounded-lg shadow-2xl border border-brand-light mb-12">
-                <h3 class="text-3xl font-bold text-brand-accent-blue mb-4">Overview</h3>
-                <p class="text-lg text-gray-300 leading-relaxed">
-                    This track focuses on accelerating Sri Lanka’s shift to smart, low-carbon power systems and electrified transport. It emphasizes digitalization (cloud, data centers), renewable integration, grid modernization, and policy alignment (e.g., solar targets) alongside stronger industry–academia links. With upgraded labs, centers of excellence, better tender processes, and clear investment models, the sector can convert research into prototypes, prototypes into products, and talent into impact, supported by IEEE learning, standards, and funding pathways.
-                </p>
-            </div>
-
-            <div class="space-y-12">
-                
-                <div class="bg-brand-medium p-8 rounded-lg shadow-2xl border border-brand-light">
-                    <h3 class="text-3xl font-bold text-white mb-6 border-b border-brand-accent-teal pb-2">Key Discussion Points</h3>
-                    
-                    <div class="space-y-6">
-                        
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">Smart Technology Integration</h4>
-                            <p class="text-gray-300 text-sm">Digitalize energy and transport with cloud platforms, national data centers, and research on renewable integration and technical challenges.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">Renewables & Transport Electrification</h4>
-                            <p class="text-gray-300 text-sm">Push full railway electrification, scale EV adoption with solar integration, and build public awareness for clean-energy acceptance.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">Emissions & Grid Modernization</h4>
-                            <p class="text-gray-300 text-sm">Modernize the grid via new financial models and private investment; fix tender bottlenecks and fragmented budgets that stall projects.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">Academia–Industry Collaboration</h4>
-                            <p class="text-gray-300 text-sm">Establish structured research centers, university business cells, and formal platforms—learning from Singapore/China models.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">Government & Policy Support</h4>
-                            <p class="text-gray-300 text-sm">Align policy with national sustainability goals (e.g., 70% solar by 2030), streamline tenders for commercialization, and co-fund institutes.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">Multi-/Interdisciplinary Work</h4>
-                            <p class="text-gray-300 text-sm">Connect engineering and tech faculties to build cross-disciplinary skill sets for future industry needs.</p>
-                        </div>
-                        <div>
-                            <h4 class="text-xl font-semibold text-brand-accent-teal mb-1">Renewable Integration Challenges</h4>
-                            <p class="text-gray-300 text-sm">Tackle real technical barriers in grid/renewables and channel these into researcher problem statements.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="text-3xl font-bold text-white mb-6 border-b border-brand-accent-teal pb-2">Action Items</h3>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-brand-dark/50 p-6 rounded-lg border border-brand-light">
-                        
-                        <div class="space-y-4">
-                            <h4 class="text-xl font-bold text-brand-accent-blue mb-3 border-b border-brand-light pb-2">Primary Actions</h4>
-                            <ul class="space-y-3 text-gray-300">
-                                <li class="bg-brand-medium p-3 rounded-lg border-l-4 border-brand-accent-teal shadow-md">
-                                    <span class="font-bold text-brand-accent-teal">Skill Development & Knowledge Transfer:</span> Launch short courses in solar, power systems, and grid digitalization; use case studies and foster a research mindset.
-                                </li>
-                                <li class="bg-brand-medium p-3 rounded-lg border-l-4 border-brand-accent-teal shadow-md">
-                                    <span class="font-bold text-brand-accent-teal">Centers of Excellence:</span> Fund engineering design centers and research institutes; deepen ties with renewable firms and global partners.
-                                </li>
-                                <li class="bg-brand-medium p-3 rounded-lg border-l-4 border-brand-accent-teal shadow-md">
-                                    <span class="font-bold text-brand-accent-teal">IT & Data Infrastructure:</span> Invest in local cloud/IT stacks; build national data centers and secure networks to support R&D and system operations.
-                                </li>
-                                <li class="bg-brand-medium p-3 rounded-lg border-l-4 border-brand-accent-teal shadow-md">
-                                    <span class="font-bold text-brand-accent-teal">R&D Enablement:</span> Improve data collection/digitalization; promote emerging researchers; adopt IEEE standards to speed commercialization.
-                                </li>
-                                <li class="bg-brand-medium p-3 rounded-lg border-l-4 border-brand-accent-teal shadow-md">
-                                    <span class="font-bold text-brand-accent-teal">Investment & Commercial Models:</span> Attract private capital to close funding gaps; design viable business models for renewable projects and prototypes.
-                                </li>
-                                <li class="bg-brand-medium p-3 rounded-lg border-l-4 border-brand-accent-teal shadow-md">
-                                    <span class="font-bold text-brand-accent-teal">Policy & Procurement:</span> Streamline tenders for faster prototyping and deployment; align incentives with national clean-energy targets.
-                                
-                                </li>
-                            </ul>
-                        </div>
-                        
-                        <div class="space-y-4">
-                            <h4 class="text-xl font-bold text-brand-accent-blue mb-3 border-b border-brand-light pb-2">IEEE Resources to Activate Delivery</h4>
-                            <ul class="space-y-2 text-gray-300 list-disc list-inside text-sm pl-2">
-                                <li>
-                                    <span class="font-semibold text-white">Skills:</span> IEEE Learning Network, Blended Learning Program, IEEE Xplore (training, certifications, case studies).
-                                </li>
-                                <li>
-                                    <span class="font-semibold text-white">Excellence:</span> IEEE Smart Village, IEEE Standards Development, IEEE Collaboratec (best practices, networking).
-                                </li>
-                                <li>
-                                    <span class="font-semibold text-white">IT/Data:</span> IEEE Cloud Computing Community, Big Data Initiative (secure cloud and analytics guidance).
-                                </li>
-                                <li>
-                                    <span class="font-semibold text-white">R&D & Standards:</span> IEEE Research Grants/Awards, Technical Societies (PES), IEEE-SA (commercialization-ready standards).
-                                </li>
-                                <li>
-                                    <span class="font-semibold text-white">Renewables & Awareness:</span> IEEE PES Renewable Systems Integration Group, Smart Grid Resource Center (grid integration, public perception).
-                                </li>
-                                <li>
-                                    <span class="font-semibold text-white">Collaboration:</span> IEEE conferences/events and Academic Partnership Program (bridging research and industry).
-                                </li>
-                            </ul>
-                        </div>
-
-                        
-                    </div>
-                </div>
-                    
-                <div class="lg:col-span-3">
-                    <h3 class="text-3xl font-bold text-white mb-4 border-b border-brand-light pb-2">2024 Contributing Organizations</h3>
-                    <div class="flex flex-wrap gap-2 text-sm">
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">IESL (Institution of Engineers Sri Lanka – Power & Energy Section)</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">SLEMA (Sri Lanka Energy Managers Association)</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">LECO (Lanka Electricity Company)</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">CEB (Ceylon Electricity Board)</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">ADB (Asian Development Bank)</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">LTL Holdings (Lanka Transformers Ltd)</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">WindForce PLC</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Hydro Power Free Lanka PLC</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Sena Mills Refineries Energy (SMRE)</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">VEGA Innovations</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Volt Charge</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Hayleys Solar</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Alta Vision</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">SLEP (Sri Lanka Energy Project)</span>
-                    </div>
-                    
-                    <br>
-                    <h3 class="text-3xl font-bold text-white mb-4 border-b border-brand-light pb-2">2024 Contributing Universities and Academic Institutions</h3>
-                    <div class="flex flex-wrap gap-2 text-sm">
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">CINEC Campus</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">General Sir John Kotelawala Defence University</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">South Eastern University of Sri Lanka</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">Sri Lanka Institute of Information Technology</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Moratuwa</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Peradeniya</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Ruhuna</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Sri Jayewardenepura</span>
-                        <span class="bg-brand-light px-3 py-1 rounded text-gray-200">University of Vavuniya</span>
-                    </div>
-                    
-                </div>
-
-            </div>
-            </div>
-    </main>
-    
-    <footer class="bg-brand-dark py-8 border-t border-brand-light/50">
-        <div class="container mx-auto max-w-7xl px-6 text-center text-gray-400">
+    <div class="footer-base">
+        <div class="footer-base-inner">
             <p>&copy; 2026 IEEE Sri Lanka Section. All rights reserved.</p>
-            <p class="text-sm mt-2">
-                Advancing Technology for Humanity
-            </p>
-            <p class="text-sm mt-2">
-                Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer" class="text-brand-accent-blue hover:text-brand-accent-teal underline">IEEE Sri Lanka Section</a>
-            </p>
+            <p>Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer">IEEE Sri Lanka Section</a></p>
+            <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Night theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
         </div>
-    </footer>
-    <script>
-        lucide.createIcons();
-    </script>
+    </div>
+</footer>
+
 </body>
 </html>
