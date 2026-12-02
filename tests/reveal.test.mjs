@@ -124,7 +124,7 @@ function el(extra = {}) {
 }
 
 let n = 0;
-async function load({ reveals = [], io = true, reduced = false, themeBtn = null, theme = 'light', pre = null, ids = {}, ioThrows = false, carousels = [], images = [] } = {}) {
+async function load({ reveals = [], io = true, reduced = false, themeBtn = null, theme = 'light', pre = null, ids = {}, ioThrows = false, carousels = [], images = [], createElement = null } = {}) {
   const html = pre ? pre.html : el();
   html.dataset.theme = theme;
   const observed = [];
@@ -135,6 +135,7 @@ async function load({ reveals = [], io = true, reduced = false, themeBtn = null,
     body: el({ style: {} }),
     addEventListener() {},
     getElementById: (id) => ids[id] || null,
+    ...(createElement ? { createElement } : {}),
     querySelector: () => null,
     querySelectorAll: (sel) => {
       if (sel === '.reveal') return reveals;
@@ -416,25 +417,63 @@ test('in the load window the hero-page bar carries white ink only on a dark mate
     return required.every((c) => loadWindow.has(c)) && !forbidden.some((c) => loadWindow.has(c));
   }));
   assert.ok(whiteInk.length, 'the load window has its own bar state');
-  for (const r of whiteInk) assert.match(r.body, /background-color\s*:\s*#04101c/i, 'white ink needs the dark material under it');
+  for (const r of whiteInk) assert.match(r.body, /background-color\s*:\s*#00051b/i, 'white ink needs the dark material under it (the cover ground)');
 });
 
-// ---- Lightbox: no empty src, ever ----
-// An empty src can make a browser request the page itself, so the viewer's
-// <img> ships with no src attribute and gives it back up on close.
+// ---- Lightbox: no source-less image in markup, no empty src, ever ----
+// The block ships with its close button and caption and no <img>: site.js
+// creates the viewer image on first open (or reuses one a page still
+// carries), and removes its src again on close.
 
-test('the lightbox image ships with no src attribute, in the page and in the snippet', async () => {
+test('the lightbox block ships with no <img>, in the page and in the snippet', async () => {
   for (const file of ['index.html', 'docs/chrome-snippets.html']) {
-    const src = await readFile(file, 'utf8');
+    const src = (await readFile(file, 'utf8')).replace(/<!--[\s\S]*?-->/g, '');
     const box = /<div id="lightbox"[\s\S]*?<\/div>/.exec(src)?.[0];
     assert.ok(box, `${file} has the lightbox`);
-    const img = /<img\b[^>]*>/.exec(box)?.[0];
-    assert.ok(img, `${file} lightbox has its <img>`);
-    assert.doesNotMatch(img, /\ssrc\s*=/, `${file}: no src attribute, not even an empty one`);
+    assert.doesNotMatch(box, /<img\b/, `${file}: the viewer image is created by site.js, not shipped`);
+    assert.match(box, /data-lightbox-caption/, `${file}: the caption stays`);
+    assert.match(box, /aria-label="Close photo viewer"/, `${file}: the close button stays`);
   }
 });
 
-test('the lightbox opens on the clicked photo and removes src again on close', async () => {
+test('the lightbox creates its image on first open, before the caption, and only once', async () => {
+  const caption = el();
+  const lightbox = el();
+  lightbox.classList.add('hidden');
+  const inserted = [];
+  lightbox.querySelector = (sel) => (sel === '[data-lightbox-caption]' ? caption : null);
+  lightbox.insertBefore = (node, ref) => { inserted.push({ node, ref }); };
+  const created = [];
+  const createElement = (tag) => {
+    const img = el({ tagName: tag.toUpperCase() });
+    img.removeAttribute = (k) => { if (k === 'src') Reflect.deleteProperty(img, 'src'); };
+    created.push(img);
+    return img;
+  };
+  const photo = el({ src: 'res/images/2025/rt25-03.jpg', alt: 'Address at the IAG Roundtable 2025' });
+  await load({ ids: { lightbox }, images: [photo], createElement });
+  assert.equal(created.length, 0, 'nothing is created before a photo is opened');
+
+  photo.fire('click');
+  assert.equal(created.length, 1, 'the first open creates the viewer image');
+  assert.equal(inserted.length, 1);
+  assert.equal(inserted[0].ref, caption, 'it goes in just before the caption');
+  const img = created[0];
+  assert.equal(img.src, 'res/images/2025/rt25-03.jpg');
+  assert.equal(img.alt, 'Address at the IAG Roundtable 2025');
+  assert.equal(caption.textContent, 'Address at the IAG Roundtable 2025');
+
+  lightbox.fire('click', { target: lightbox });
+  assert.ok(lightbox.classes.has('hidden'), 'a backdrop click closes it');
+  assert.ok(!('src' in img), 'closing removes src');
+
+  photo.fire('click');
+  assert.equal(created.length, 1, 'a second open reuses the same image');
+  lightbox.fire('click', { target: img });
+  assert.ok(!lightbox.classes.has('hidden'), 'a click on the photo itself does not close it');
+});
+
+test('the lightbox reuses an <img> a page still carries, and removes src again on close', async () => {
   const lbImg = el();
   lbImg.removeAttribute = (k) => { if (k === 'src') delete lbImg.src; };
   const caption = el();
@@ -477,4 +516,46 @@ test('the handover snippet inlines both boot strings verbatim, in one block', as
 test('site.js carries no Lucide dependency', async () => {
   const js = await readFile('js/site.js', 'utf8');
   assert.doesNotMatch(js, /lucide/i);
+});
+
+test('every bar rule keyed to the homepage hero also covers a track page dark band', async () => {
+  const css = await readFile('css/app.css', 'utf8');
+  const sels = rules(css).flatMap((r) => r.selectors);
+  const hero = sels.filter((s) => s.includes(':has(.chapter-hero)'));
+  assert.ok(hero.length >= 7, 'the hero bar rules exist');
+  for (const s of hero) {
+    const twin = s.replace(':has(.chapter-hero)', ':has(#track-details)');
+    assert.ok(sels.includes(twin), `missing track-page twin for ${s}`);
+  }
+  const js = await readFile('js/site.js', 'utf8');
+  assert.match(js, /querySelector\('\.chapter-hero, #track-details'\)/, 'site.js floats the bar over either band');
+});
+
+test('the hero is the new report cover: the Venn, the four track chips and the cover rail line', async () => {
+  const html = await readFile('index.html', 'utf8');
+  const hero = /<section id="home"[\s\S]*?<\/section>/.exec(html)?.[0];
+  assert.ok(hero, 'the hero exists');
+  assert.doesNotMatch(hero, /hero-photo|hero-helix|<img\b/, 'no photograph and no helix in the hero');
+  for (const label of ['INDUSTRY', 'ACADEMIA', 'GOVERNMENT']) assert.match(hero, new RegExp(`>${label}</text>`));
+  assert.equal((hero.match(/class="venn-ring /g) || []).length, 3, 'three circles');
+  const chips = [...hero.matchAll(/<a class="hero-chip" href="([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(chips, [
+    ['biomed.html', 'Biomedical Engineering'],
+    ['computing.html', 'Computing'],
+    ['power-energy.html', 'Power &amp; Energy'],
+    ['electronics.html', 'Electronics'],
+  ]);
+  assert.match(hero, /<span>December 2026<\/span><span>Industry-Academia-Government Roundtable<\/span>/);
+  assert.match(hero, /One table\./, 'the headline is kept');
+  assert.doesNotMatch(html, /1\.9 MB/, 'the new report is 3.8 MB');
+  assert.match(html, /\(PDF, 3\.8 MB\)/);
+});
+
+test('the Venn draws in only behind js-on, and appears at once under reduced motion and in print', async () => {
+  const css = await readFile('css/app.css', 'utf8');
+  assert.ok(rules(css).some((r) => r.selectors.includes('.js-on .venn-ring') && /animation/.test(r.body)));
+  for (const media of [/prefers-reduced-motion:\s*reduce/, /(^|[\s,(])print([\s,)]|$)/]) {
+    const ok = mediaBlocks(css, media).some((b) => rules(b).some((r) => r.selectors.includes('.js-on .venn-ring') && /animation\s*:\s*none/.test(r.body)));
+    assert.ok(ok, `venn rings at rest under ${media}`);
+  }
 });

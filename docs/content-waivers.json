@@ -516,5 +516,12 @@
     "value": "https://drive.google.com/file/d/12fyi-fo4KUkJlz95SfD2QnZy9r3hxZVw/view?usp=sharing",
     "count": 1,
     "reason": "PR #7 on main switched the 2026 report mirror to this Drive file. After that, the user supplied the Outcome Report Drive folder, which holds the 2026 final report, and asked for it to be used instead. The folder link replaces this one."
+  },
+  {
+    "page": "index.html",
+    "kind": "text",
+    "value": "(PDF, 1.9 MB)",
+    "count": 1,
+    "reason": "The report PDF was replaced on main by PR #8 with the new 46-page edition, which is 3,754,154 bytes, so the size note on the chapter 02 download button now reads \"(PDF, 3.8 MB)\". Same button, same link, same PDF path; only the stated size is corrected to match the file that is served."
   }
 ]

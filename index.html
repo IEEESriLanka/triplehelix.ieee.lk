@@ -110,10 +110,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
 
-    <!-- The hero photo is the largest paint on the page, so it is fetched
-         with the stylesheet rather than after it. -->
-    <link rel="preload" as="image" href="res/images/2025/rt25-02.jpg" fetchpriority="high">
-
     <!-- css/style.css still carries the tab, card-glow and zoom-cursor rules
          that chapters 05-08 depend on. Task 6 rebuilds those chapters and
          removes this link with them. -->
@@ -193,20 +189,9 @@
     <!-- 01  HERO                                               -->
     <!-- ===================================================== -->
     <section id="home" class="chapter-hero">
-        <img class="hero-photo" src="res/images/2025/rt25-02.jpg" alt="" width="1600" height="1067" fetchpriority="high" decoding="async">
-        <span class="hero-veil" aria-hidden="true"></span>
-        <span class="hero-glow" aria-hidden="true"></span>
-
-        <!-- THE SIGNATURE. Three strands that braid and converge: the subject
-             drawn, not decorated. Used here as ambient depth and once more in
-             chapter 03, where the three strands meet. Nowhere else. -->
-        <div class="hero-helix" aria-hidden="true">
-            <svg class="helix" viewBox="0 0 320 900" fill="none" preserveAspectRatio="xMidYMid meet" focusable="false">
-                <path class="helix-strand helix-strand-1" pathLength="1" d="M160 0C161.7 6.8 164.8 27.3 170 40.9C175.2 54.5 184.2 68.2 191.4 81.8C198.6 95.5 207.7 109.1 213.4 122.7C219.1 136.4 224.3 150 225.4 163.6C226.5 177.3 224.9 190.9 219.8 204.5C214.7 218.2 205.5 231.8 194.7 245.5C183.8 259.1 168.7 272.7 154.5 286.4C140.2 300 123 313.6 109 327.3C95.1 340.9 80.5 354.5 70.6 368.2C60.8 381.8 52.9 395.5 50.1 409.1C47.2 422.7 48.4 436.4 53.5 450C58.5 463.6 68.7 477.3 80.4 490.9C92 504.5 108.4 518.2 123.6 531.8C138.9 545.5 157 559.1 171.8 572.7C186.6 586.4 201.8 600 212.5 613.6C223.3 627.3 231.8 640.9 236.2 654.5C240.6 668.2 241.1 681.8 238.9 695.5C236.7 709.1 230 722.7 223 736.4C216 750 205.5 763.6 196.8 777.3C188.2 790.9 178 804.5 171.2 818.2C164.4 831.8 158 845.5 156.1 859.1C154.3 872.7 159.4 893.2 160 900"/>
-                <path class="helix-strand helix-strand-2" pathLength="1" d="M160 0C162.1 6.8 171.7 27.3 172.6 40.9C173.5 54.5 170.3 68.2 165.3 81.8C160.3 95.5 151.5 109.1 142.7 122.7C133.9 136.4 122 150 112.4 163.6C102.8 177.3 92 190.9 85.2 204.5C78.4 218.2 72.7 231.8 71.7 245.5C70.6 259.1 72.8 272.7 78.7 286.4C84.7 300 95.2 313.6 107.3 327.3C119.5 340.9 136.1 354.5 151.8 368.2C167.4 381.8 186 395.5 201.3 409.1C216.5 422.7 232.3 436.4 243.2 450C254.2 463.6 263 477.3 266.9 490.9C270.7 504.5 270.4 518.2 266.5 531.8C262.6 545.5 253.6 559.1 243.3 572.7C232.9 586.4 218.1 600 204.5 613.6C190.9 627.3 174.7 640.9 161.7 654.5C148.7 668.2 135.5 681.8 126.4 695.5C117.4 709.1 110.5 722.7 107.2 736.4C104 750 104.4 763.6 106.8 777.3C109.2 790.9 115.5 804.5 121.5 818.2C127.4 831.8 136.2 845.5 142.6 859.1C149 872.7 157.1 893.2 160 900"/>
-                <path class="helix-strand helix-strand-3" pathLength="1" d="M160 0C156.2 6.8 143.5 27.3 137.4 40.9C131.3 54.5 125.6 68.2 123.3 81.8C121.1 95.5 120.8 109.1 123.9 122.7C127.1 136.4 133.7 150 142.2 163.6C150.7 177.3 163.1 190.9 175 204.5C186.9 218.2 201.7 231.8 213.7 245.5C225.7 259.1 238.5 272.7 246.8 286.4C255.1 300 261.8 313.6 263.6 327.3C265.4 340.9 263.4 354.5 257.6 368.2C251.8 381.8 241 395.5 228.7 409.1C216.3 422.7 199.3 436.4 183.3 450C167.3 463.6 148.4 477.3 132.8 490.9C117.2 504.5 101.2 518.2 89.9 531.8C78.6 545.5 69.4 559.1 64.9 572.7C60.4 586.4 60.1 600 62.9 613.6C65.8 627.3 73.4 640.9 82.1 654.5C90.7 668.2 103.4 681.8 114.7 695.5C126 709.1 139.5 722.7 149.7 736.4C160 750 170.1 763.6 176.3 777.3C182.6 790.9 186.5 804.5 187.4 818.2C188.2 831.8 185.8 845.5 181.3 859.1C176.7 872.7 163.5 893.2 160 900"/>
-            </svg>
-        </div>
+        <!-- The report cover's world, drawn rather than photographed: the
+             cover's near-black ground, its royal glow (on .hero-venn, so the
+             light travels with the diagram) and its three-circle Venn. -->
 
         <!-- Hero ceiling: the programme stamp, sitting under the floating bar. -->
         <div class="wrap hero-top">
@@ -222,6 +207,35 @@
 
         <!-- Hero middle: one proposition, one paragraph, one action. -->
         <div class="wrap hero-main">
+            <!-- THE SIGNATURE, from the report cover: three sectors, one
+                 shared space. Inline SVG in the cover's own coordinates, so
+                 it is crisp at every size. Decoration only; the headline
+                 says it in words. -->
+            <div class="hero-venn" aria-hidden="true">
+                <svg class="venn" viewBox="200 280 1060 570" fill="none" focusable="false">
+                    <defs>
+                        <filter id="venn-glow" x="-60%" y="-60%" width="220%" height="220%">
+                            <feGaussianBlur stdDeviation="9" result="b"/>
+                            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                    </defs>
+                    <path class="venn-core-soft" d="M700 535.2A155 155 0 0 0 625 665.7A155 155 0 0 0 775 665.7A155 155 0 0 0 700 535.2z"/>
+                    <path class="venn-ring venn-ring-i" pathLength="1" d="M545 530a155 155 0 1 0 310 0a155 155 0 1 0-310 0"/>
+                    <path class="venn-ring venn-ring-a" pathLength="1" d="M465 668a155 155 0 1 0 310 0a155 155 0 1 0-310 0"/>
+                    <path class="venn-ring venn-ring-g" pathLength="1" d="M625 668a155 155 0 1 0 310 0a155 155 0 1 0-310 0"/>
+                    <g class="venn-core">
+                        <path class="venn-chord" d="M700 535.2 625 665.7h150z"/>
+                        <path class="venn-core-fill" filter="url(#venn-glow)" d="M700 535.2Q671.9 605.9 625 665.7Q700 654.8 775 665.7Q728.1 605.9 700 535.2z"/>
+                        <circle cx="700" cy="535.2" r="6"/>
+                        <circle cx="625" cy="665.7" r="6"/>
+                        <circle cx="775" cy="665.7" r="6"/>
+                    </g>
+                    <text class="venn-label venn-label-i" x="700" y="339" text-anchor="middle">INDUSTRY</text>
+                    <text class="venn-label venn-label-a" x="440" y="736" text-anchor="end">ACADEMIA</text>
+                    <text class="venn-label venn-label-g" x="958" y="736" text-anchor="start">GOVERNMENT</text>
+                </svg>
+            </div>
+
             <div class="hero-body">
                 <h1 class="display-hero hero-title">Industry, academia<span class="display-line">and government.</span><span class="display-line hero-title-accent">One table.</span></h1>
                 <p class="hero-lede">A national initiative of the IEEE Sri Lanka Section. The <b>Industry-Academia-Government Roundtable</b> brings professionals, researchers and policymakers to one table, through structured discussions that turn ideas into policy-ready recommendations.</p>
@@ -237,6 +251,14 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
                     </a>
                 </div>
+
+                <!-- The cover's four track chips, in the cover's order. -->
+                <ul class="hero-chips" aria-label="Tracks in the report">
+                    <li><a class="hero-chip" href="biomed.html">Biomedical Engineering</a></li>
+                    <li><a class="hero-chip" href="computing.html">Computing</a></li>
+                    <li><a class="hero-chip" href="power-energy.html">Power &amp; Energy</a></li>
+                    <li><a class="hero-chip" href="electronics.html">Electronics</a></li>
+                </ul>
             </div>
         </div>
 
@@ -246,6 +268,7 @@
                 <a href="#report" class="hero-scroll" aria-label="Scroll to the 2026 outcome report">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
                 </a>
+                <p class="hero-rail-note"><span>December 2026</span><span>Industry-Academia-Government Roundtable</span></p>
                 <a href="#journey" class="rail-link">Explore the 2026 Journey
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
                 </a>
@@ -273,9 +296,9 @@
             <div class="cover-spread reveal">
                 <div class="cover-frame">
                     <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="cover-link">
-                        <img src="res/images/report-cover.jpg" alt="Cover of the Final Report: IEEE Triple Helix Sri Lanka 2026" width="1400" height="1980" loading="lazy" decoding="async">
+                        <img src="res/images/report-cover.jpg" alt="Cover of the Final Report: IEEE Triple Helix Sri Lanka 2026" width="1400" height="1982" loading="lazy" decoding="async">
                     </a>
-                    <p class="cover-meta"><span>PDF</span> <span>1.9 MB</span> <span>Four tracks</span></p>
+                    <p class="cover-meta"><span>PDF</span> <span>3.8 MB</span> <span>Four tracks</span></p>
                 </div>
 
                 <div>
@@ -295,7 +318,7 @@
                     <div class="report-actions">
                         <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-primary">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
-                            Read the Report <span class="btn-note">(PDF, 1.9 MB)</span>
+                            Read the Report <span class="btn-note">(PDF, 3.8 MB)</span>
                         </a>
                         <a href="https://drive.google.com/drive/folders/1ejK6s82bJX9XwZi_JZZU6JoBK9e7AbCC?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-quiet">
                             View on Google Drive
@@ -1052,9 +1075,11 @@
     <button type="button" class="absolute top-4 right-4 p-2 text-white/80 hover:text-white" aria-label="Close photo viewer">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
-    <!-- No src until opened: an empty src can make a browser request the
-         page itself. js/site.js sets it on open and removes it on close. -->
-    <img alt="" class="max-w-full max-h-[85vh] object-contain rounded-lg">
+    <!-- No <img> here on purpose: a source-less image should not ship in
+         markup. js/site.js creates the viewer image the first time a photo
+         is opened (or reuses one if a page still carries it), sets its src
+         on open and removes it on close. With JavaScript off the lightbox
+         never opens, so nothing is lost. -->
     <p data-lightbox-caption class="text-white/70 text-sm mt-4 text-center"></p>
 </div>
 
