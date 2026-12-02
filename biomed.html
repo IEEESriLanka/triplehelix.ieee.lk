@@ -1,8 +1,38 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en" data-theme="light" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ONE script block: THEME_BOOT sets data-theme, REVEAL_BOOT sets js-on
+         before paint then removes it after 2.5s unless js/site.js clears
+         window.__revealTimer. Keep it first so nothing paints before it. -->
+<script>
+(function () {
+  var t = null;
+  try {
+    var s = window.localStorage.getItem('theme');
+    if (s === 'light' || s === 'night') t = s;
+  } catch (e) {}
+  if (!t) {
+    try {
+      t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'light';
+    } catch (e) {
+      t = 'light';
+    }
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js-on');
+  window.__revealTimer = setTimeout(function () {
+    window.__revealGaveUp = true;
+    root.classList.remove('js-on');
+  }, 2500);
+})();
+</script>
     <!-- SEO & social -->
     <title>Biomedical Engineering Track | Triple Helix Sri Lanka 2026</title>
     <meta name="description" content="Biomedical Engineering track of Triple Helix Sri Lanka 2026, the newest dedicated track of the IEEE Sri Lanka Section Industry–Academia–Government Roundtable.">
@@ -32,140 +62,472 @@
     <meta name="twitter:image" content="https://triplehelix.ieee.lk/res/images/og-triple-helix-2026.jpg">
     <!-- /SEO & social -->
 
-    <!-- Tailwind CDN loading -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tailwind custom theme configuration -->
-    <script src="js/tailwinf.config.js"></script>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-
-    <link rel="stylesheet" href="css/style.css">
-
-    <script src="js/script.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+    <script type="module" src="js/site.js"></script>
 </head>
-<body class="bg-paper text-ink-muted antialiased">
+<body>
 
-    <header class="bg-paper/90 backdrop-blur-md sticky top-0 z-50 shadow-lg border-b border-rule/50">
-        <nav class="container mx-auto max-w-7xl px-6 py-4 flex justify-between items-center">
-            <a href="index.html" class="text-xl font-bold text-ink tracking-tight">
-                Triple Helix <span class="text-accent">Sri Lanka</span>
-            </a>
-            
-            <div class="hidden md:flex space-x-6 items-center">
-                <a href="index.html" class="text-ink-muted hover:text-accent transition duration-300">Home</a>
-                
-                <div class="relative group">
-                    <a href="index.html#tracks" class="text-ink-muted hover:text-accent transition duration-300 inline-flex items-center space-x-1">
-                        <span>Tracks</span>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-ink-muted group-hover:text-accent"></i>
-                    </a>
+<a href="#main" class="skip-link">Skip to content</a>
 
-                    <div class="absolute left-1/2 -translate-x-1/2 mt-0 w-64 rounded-md shadow-2xl z-20 hidden group-hover:block 
-                                bg-raised border border-rule/50 backdrop-blur-sm overflow-hidden">
-                        
-                        <a href="electronics.html" class="block px-4 py-3 text-sm text-ink-muted hover:bg-raised hover:text-accent transition duration-150 border-b border-rule/50">
-                            Electronics and Smart Manufacturing
-                        </a>
-                        <a href="computing.html" class="block px-4 py-3 text-sm text-ink-muted hover:bg-raised hover:text-accent transition duration-150 border-b border-rule/50">
-                            Computing
-                        </a>
-                        <a href="power-energy.html" class="block px-4 py-3 text-sm text-ink-muted hover:bg-raised hover:text-accent transition duration-150">
-                            Power and Energy
-                        </a>
-                        <a href="telecommunications.html" class="block px-4 py-3 text-sm text-ink-muted hover:bg-raised hover:text-accent transition duration-150">
-                            Telecommunications
-                        </a>
-                        <a href="#track-details" class="block px-4 py-3 text-sm text-ink-muted hover:bg-raised hover:text-accent transition duration-150">
-                            Biomedical Engineering
-                        </a>
-                    </div>
-                </div>
-                <a href="index.html#agenda" class="text-ink-muted hover:text-accent transition duration-300">Program</a>
-                <a href="index.html#contact" class="text-ink-muted hover:text-accent transition duration-300">Contact</a>
+<!-- Three things only: the lockup, the theme toggle, the menu button. The bar
+     floats transparent over the hero and materialises once the page scrolls
+     (js/site.js adds .header-dynamic and toggles .is-top). With no script the
+     bar is the materialised version from the start, so it is never an
+     unreadable transparent strip over light content. -->
+<header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" class="brand" aria-label="Triple Helix Sri Lanka, home">
+            <img class="logo-mark" src="res/images/logo/ieee-sl-logo-horizontal.png" width="3703" height="556" alt="IEEE Sri Lanka Section">
+            <span class="brand-rule" aria-hidden="true"></span>
+            <span class="brand-text">
+                <span class="brand-word">Triple Helix</span>
+                <span class="brand-sub">Sri Lanka</span>
+            </span>
+        </a>
+
+        <div class="nav-actions">
+            <!-- Hidden until js-ready (needs script). aria-pressed is true while night is showing. -->
+            <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Night theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+
+            <button type="button" id="mobile-menu-button" class="icon-btn menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu">
+                <span class="menu-btn-bars" aria-hidden="true"><span></span><span></span></span>
+                <span class="menu-btn-label" aria-hidden="true">Menu</span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<!-- Menu sheet: shown to everyone without JS (plain block flow); with JS it
+     collapses and opens as an overlay from the menu button, at every width. -->
+<div id="mobile-menu" class="mobile-menu">
+    <div class="mobile-menu-inner">
+        <div class="menu-actions">
+            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-pill btn-pill-solid">Read the Final Report</a>
+            <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-pill">Give Feedback on the Report</a>
+        </div>
+
+        <div class="menu-cols">
+            <div class="menu-col">
+                <p class="menu-head">Triple Helix</p>
+                <a href="index.html#home">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#journey">2026 Journey</a>
+                <a href="index.html#roundtable-2025">Roundtable 2025</a>
+                <a href="index.html#report">Final Report</a>
+                <a href="index.html#contact">Contact</a>
             </div>
-            
-            <div class="md:hidden">
-                <button id="mobile-menu-button" class="text-ink focus:outline-none">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-                </button>
+            <div class="menu-col">
+                <a class="menu-head menu-head-link" href="index.html#tracks">Tracks</a>
+                <a href="electronics.html">Electronics &amp; Smart Manufacturing</a>
+                <a href="computing.html">Computing</a>
+                <a href="telecommunications.html">Telecommunications</a>
+                <a href="power-energy.html">Power &amp; Energy</a>
+                <a href="biomed.html" aria-current="page">Biomedical Engineering</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main id="main">
+    <!-- Opener: the track's name, then the 2026 report as the one primary action. -->
+    <section id="track-details" class="chapter chapter-deep">
+        <span class="deep-glow" aria-hidden="true"></span>
+        <div class="wrap">
+            <a href="index.html#tracks" class="rail-link reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 19l-7-7 7-7"/></svg> All tracks</a>
+
+            <div class="chapter-head mt-10 reveal">
+                <p class="chapter-index">[ Track 05 / 05 ]</p>
+                <p class="eyebrow">Triple Helix Sri Lanka</p>
+                <h1 class="display-hero text-[clamp(1.75rem,8vw,5.5rem)] max-w-[18ch] break-words hyphens-auto">Biomedical Engineering Track</h1>
+                <p class="lede text-ink">27 September 2026, University of Moratuwa</p>
+            </div>
+
+            <div class="mt-2 pt-8 border-t border-rule reveal">
+                <p class="measure text-ink"><span class="font-semibold">The Triple Helix Sri Lanka 2026 final report is out.</span> Read it and share your feedback.</p>
+                <div class="report-actions mt-6">
+                    <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+                        Read the Report <span class="btn-note">(2026, PDF, 1.9 MB)</span>
+                    </a>
+                    <a href="https://drive.google.com/drive/folders/1ejK6s82bJX9XwZi_JZZU6JoBK9e7AbCC?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-quiet">
+                        View on Google Drive
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                    </a>
+                    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="btn-quiet">
+                        Share Your Feedback
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 01 Executive summary. Source: final report p. 10 (docs/biomed-sources.md). -->
+    <section id="overview" class="chapter chapter-light">
+        <div class="wrap">
+            <dl class="grid gap-x-10 gap-y-8 border-y border-rule py-8 sm:grid-cols-2 lg:grid-cols-[auto_auto_minmax(0,1.6fr)] reveal">
+                <div>
+                    <dt class="step-label">Participants</dt>
+                    <dd class="mt-3 font-display font-medium text-[2.5rem] leading-none tracking-[-0.03em] text-ink">30</dd>
+                    <dd class="mt-2 text-sm text-ink-muted">from industry, academia and government</dd>
+                </div>
+                <div>
+                    <dt class="step-label">Held</dt>
+                    <dd class="mt-3 font-display font-medium text-[1.5rem] leading-tight tracking-[-0.02em] text-ink">27 September 2026</dd>
+                    <dd class="mt-2 text-sm text-ink-muted">University of Moratuwa</dd>
+                </div>
+                <div class="sm:col-span-2 lg:col-span-1">
+                    <dt class="step-label">Organized by</dt>
+                    <dd class="mt-3 text-ink measure">IEEE Engineering in Medicine and Biology Society Student Branch Chapter of the University of Moratuwa, in collaboration with the IEEE Sri Lanka Section</dd>
+                </div>
+            </dl>
+
+            <div class="head-pair items-start mt-14 md:mt-20 reveal">
+                <div class="chapter-head chapter-head-tight">
+                    <p class="chapter-index">[ 01 ]</p>
+                    <p class="eyebrow">The track</p>
+                    <h2 class="display-chapter">Executive Summary</h2>
+                </div>
+                <div class="head-pair-body measure">
+                    <p class="lede text-ink">The Biomedical Engineering Track Roundtable of IEEE Triple Helix Sri Lanka 2026 brought together 30 participants from industry, academia and government on 27 September 2026 at the University of Moratuwa. Organized by the IEEE Engineering in Medicine and Biology Society Student Branch Chapter of the University of Moratuwa in collaboration with the IEEE Sri Lanka Section, the roundtable examined what prevents locally developed biomedical technologies from progressing from research and prototyping to clinical use and commercialization.</p>
+                    <p class="text-ink-muted">Participants identified limited research and startup funding, weak collaboration between clinicians and engineers, and limited access to clinical data and testing facilities as major barriers. Unclear ethics approval procedures and delays were raised as particular challenges for student projects and healthcare AI research. Participants also highlighted the need for clearer regulatory pathways for locally developed medical devices and defined public-sector roles for biomedical engineers to help retain skilled graduates.</p>
+                    <p class="text-ink-muted">The roundtable agreed on four priorities for the coming year: strengthen collaboration through a regular forum involving industry, universities and hospitals, develop a platform to streamline ethics approvals, clarify career pathways for biomedical engineers, and establish startup incubation support in collaboration with TRACE Expert City. Proposed next steps include mapping existing ethics approval procedures, engaging the Ministry of Health and the National Medicines Regulatory Authority, and preparing a collaboration proposal with TRACE.</p>
+                    <p class="text-ink-muted">Recommendations for the final Industry–Academia–Government Roundtable include establishing a national biomedical engineering council or coordinating platform, setting clear timelines for ethics reviews, creating a national framework for controlled access to clinical data, defining public-sector positions for biomedical engineers, and expanding access to shared testing facilities and incubation support. Together, these measures aim to help local teams validate their devices and bring them into clinical use.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02 Discussion points and key challenges. Source: pp. 10-13. -->
+    <section id="discussion" class="chapter chapter-light border-t border-rule">
+        <div class="wrap">
+            <div class="chapter-head reveal">
+                <p class="chapter-index">[ 02 ]</p>
+                <p class="eyebrow">From the roundtable</p>
+                <h2 class="display-chapter">Discussion Points &amp; Key Challenges</h2>
+            </div>
+            <div class="mt-12 first:mt-0 reveal">
+                <p class="step-label mb-4">Academia and research</p>
+                <ol class="border-t border-rule">
+                    <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                        <span class="col-num md:pt-1.5">01</span>
+                        <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Insufficient funding for research and development</h3>
+                        <p class="text-ink-muted measure">Participants reported that research funding fell to zero in some cases during the COVID-19 pandemic. Although funding has gradually recovered, it remains a constraint. Limited funding makes it difficult to obtain the resources needed for research and development and to publish in high-impact journals, regardless of the quality of the work. Although the technical expertise is available locally, lengthy government approval processes often prevent researchers from taking prototypes beyond the laboratory stage.</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                        <span class="col-num md:pt-1.5">02</span>
+                        <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Access to clinical data and ethics approval</h3>
+                        <p class="text-ink-muted measure">Limited access to clinical data slows research, particularly in healthcare AI, where large datasets are required but are difficult to obtain. Although several recognized institutions have ethics committees, the approval process can take several months. These delays lead some undergraduate students and researchers to avoid patient- or device-related studies that require ethics approval.</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                        <span class="col-num md:pt-1.5">03</span>
+                        <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Collaboration between clinicians and engineers</h3>
+                        <p class="text-ink-muted measure">Some clinicians are willing to contribute to biomedical engineering research, but their clinical workloads limit the time they can devote to it. As a result, projects often face delays while waiting for clinical input or hospital trials. Participants also noted that some medical practitioners and medical undergraduates are hesitant to work with engineers and technicians. They proposed a long-term partnership among hospitals, industry and universities to bring biomedical engineers, physiotherapists and doctors together, improve the quality of the work and reduce delays.</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                        <span class="col-num md:pt-1.5">04</span>
+                        <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Graduate technical competencies</h3>
+                        <p class="text-ink-muted measure">Participants raised concerns about the technical competencies of biomedical engineering graduates. They identified a need to update the existing curriculum so that students develop the knowledge and practical skills currently required by industry.</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                        <span class="col-num md:pt-1.5">05</span>
+                        <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Talent retention</h3>
+                        <p class="text-ink-muted measure">Limited job opportunities and low demand for biomedical engineers make it difficult to retain skilled professionals. Participants noted that graduates and PhD holders who go abroad often do not return.</p>
+                    </li>
+                </ol>
+            </div>
+            <div class="mt-12 first:mt-0 reveal">
+                <p class="step-label mb-4">Industry and entrepreneurship</p>
+                <ol class="border-t border-rule">
+                    <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                        <span class="col-num md:pt-1.5">06</span>
+                        <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Startup funding and product validation</h3>
+                        <p class="text-ink-muted measure">Startups face difficulties securing funding and accessing the testing equipment required to validate their products.</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                        <span class="col-num md:pt-1.5">07</span>
+                        <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Commercialization barriers</h3>
+                        <p class="text-ink-muted measure">Participants noted that bringing locally developed medical devices to market remains challenging, including for Class I devices.</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                        <span class="col-num md:pt-1.5">08</span>
+                        <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Clinical testing and acceptance of local devices</h3>
+                        <p class="text-ink-muted measure">Hospitals’ reliance on expensive imported equipment and clinicians’ preference for these products can make it difficult for locally developed devices to undergo clinical testing and gain acceptance.</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                        <span class="col-num md:pt-1.5">09</span>
+                        <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Employment and career progression</h3>
+                        <p class="text-ink-muted measure">Graduates face limited relevant job opportunities, few prospects for career advancement and low industry salaries. Participants stressed that graduate employment prospects should be considered when planning and offering biomedical engineering degree programs.</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                        <span class="col-num md:pt-1.5">10</span>
+                        <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Startup development and medical student involvement</h3>
+                        <p class="text-ink-muted measure">Participants called for more startups in the biomedical engineering sector and greater involvement of medical students in biomedical engineering work.</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                        <span class="col-num md:pt-1.5">11</span>
+                        <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Startup support through TRACE</h3>
+                        <p class="text-ink-muted measure">TRACE outlined its existing support for startups, including exposure programs at IIT, market access and access to donor funding, including through the Indian High Commission. TRACE noted that biomedical engineering startups could also benefit from this support.</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                        <span class="col-num md:pt-1.5">12</span>
+                        <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Stakeholder connections and export potential</h3>
+                        <p class="text-ink-muted measure">Participants proposed a shared platform where startups, investors, researchers and students could connect. This would help startups find talent and research ideas and give investors opportunities to support promising ventures. Participants also noted the export potential of locally developed devices.</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                        <span class="col-num md:pt-1.5">13</span>
+                        <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Industry growth potential</h3>
+                        <p class="text-ink-muted measure">Representing MAS Holdings, Mr. Irfan Ahamed highlighted the growth of his division and shared the company’s view that biomedical engineering could become Sri Lanka’s next major industry. He emphasized the importance of stakeholders working towards a common goal.</p>
+                    </li>
+                </ol>
+            </div>
+            <div class="mt-12 first:mt-0 reveal">
+                <p class="step-label mb-4">Government and policy</p>
+                <ol class="border-t border-rule">
+                    <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                        <span class="col-num md:pt-1.5">14</span>
+                        <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Public-sector career pathways</h3>
+                        <p class="text-ink-muted measure">Participants highlighted the limited number of government positions for biomedical engineers and the absence of a defined cadre and salary scale. They noted that the National Medicines Regulatory Authority (NMRA) had recently recruited only one biomedical engineer. Limited staffing affects regulatory capacity and can discourage students from entering the field.</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                        <span class="col-num md:pt-1.5">15</span>
+                        <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">National clinical data access and research coordination</h3>
+                        <p class="text-ink-muted measure">Participants reported that clinical data and early-stage device work are often sent abroad, while local researchers lack a national platform for accessing clinical data. They proposed establishing a council under the government to oversee data management and coordinate research funding.</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-3 py-7 border-b border-rule md:grid-cols-[3rem_minmax(0,0.85fr)_minmax(0,1.3fr)]">
+                        <span class="col-num md:pt-1.5">16</span>
+                        <h3 class="font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink md:text-[1.5rem]">Regulatory support</h3>
+                        <p class="text-ink-muted measure">Participants highlighted the need for stronger government support, including clearer approval pathways for locally developed medical devices and biomedical engineering research.</p>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03 One year goals and the centralized data source. Source: p. 13. -->
+    <section id="action-items" class="chapter chapter-deep">
+        <span class="deep-glow" aria-hidden="true"></span>
+        <div class="wrap">
+            <div class="head-pair reveal">
+                <div class="chapter-head chapter-head-tight">
+                    <p class="chapter-index">[ 03 ]</p>
+                    <p class="eyebrow">Proposed alignments</p>
+                    <h2 class="display-chapter">One Year Goals</h2>
+                </div>
+                <div class="head-pair-body">
+                    <p class="lede">The participants agreed on the following goals to be achieved within one year.</p>
+                </div>
+            </div>
+            <div class="grid gap-x-12 gap-y-10 md:grid-cols-2 reveal">
+                <div class="pt-6 border-t border-rule">
+                    <p class="col-num">01</p>
+                    <h3 class="mt-4 font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">Increase collaboration between stakeholders</h3>
+                    <p class="mt-3 text-ink-muted measure">Build stronger links between industry, academia, hospitals and government which can also help address funding issues. A practical target would be a joint industry, academia and hospital forum that meets regularly.</p>
+                </div>
+                <div class="pt-6 border-t border-rule">
+                    <p class="col-num">02</p>
+                    <h3 class="mt-4 font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">Establish a platform to simplify ethical approval</h3>
+                    <p class="mt-3 text-ink-muted measure">The aim is a centralized and faster approval process, especially for student research, where researchers can also share their experience. Participants noted that there are currently no set procedures, that proper documentation is needed and that review committees should include members who understand the technical work. It was also noted that ethical clearance support has business potential and that approval is difficult in other regions such as Europe as well, so the local process is not unusually slow.</p>
+                </div>
+                <div class="pt-6 border-t border-rule">
+                    <p class="col-num">03</p>
+                    <h3 class="mt-4 font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">Provide career clarity for students</h3>
+                    <p class="mt-3 text-ink-muted measure">Help students understand what their career path in biomedical engineering will look like, including defined positions and a cadre for biomedical engineers in the public sector.</p>
+                </div>
+                <div class="pt-6 border-t border-rule">
+                    <p class="col-num">04</p>
+                    <h3 class="mt-4 font-display font-medium text-[1.375rem] leading-[1.15] tracking-[-0.02em] text-ink">Develop incubator support</h3>
+                    <p class="mt-3 text-ink-muted measure">Support biomedical engineering startups through collaboration with TRACE Expert City, drawing on models such as the IIT Madras incubator.</p>
+                </div>
+            </div>
+
+            <div class="mt-14 grid gap-4 border-l-2 border-accent pl-6 md:mt-16 md:max-w-[52rem] reveal">
+                <p class="eyebrow">Centralized data source</p>
+                <p class="text-ink text-lg leading-relaxed">A centralized national data source, similar to the model used in Estonia was proposed so that local researchers can access clinical data under proper controls.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 Main goals and the TRACE Expert City collaboration. Source: p. 14. -->
+    <section id="main-goals" class="chapter chapter-light">
+        <div class="wrap">
+            <div class="grid gap-x-16 gap-y-14 lg:grid-cols-2">
+                <div class="reveal">
+                    <div class="chapter-head">
+                        <p class="chapter-index">[ 04 ]</p>
+                        <p class="eyebrow">Overarching goals</p>
+                        <h2 class="display-chapter text-[clamp(2rem,3.6vw,3rem)]">Main Goals</h2>
+                    </div>
+                    <p class="text-ink-muted">The overarching goals agreed upon were:</p>
+                    <ol class="mt-6 border-t border-rule">
+                        <li class="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-4 py-6 border-b border-rule">
+                            <span class="col-num pt-1">01</span>
+                            <p class="text-ink">Improving collaboration between industry, academia and government and between the medical and technical fields.</p>
+                        </li>
+                        <li class="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-4 py-6 border-b border-rule">
+                            <span class="col-num pt-1">02</span>
+                            <p class="text-ink">Creating a governing entity that provides a common platform, potentially by forming a council under the government. The council would cover research, data management, funding, the involvement of medical practitioners and improving quality. Leadership of this entity remains an open question to be resolved.</p>
+                        </li>
+                    </ol>
+                </div>
+                <div class="reveal">
+                    <div class="chapter-head">
+                        <p class="chapter-index">[ 05 ]</p>
+                        <p class="eyebrow">Startups and innovation</p>
+                        <h2 class="display-chapter text-[clamp(2rem,3.6vw,3rem)]">Collaboration with TRACE Expert City</h2>
+                    </div>
+                    <p class="text-ink-muted">It was agreed to collaborate with TRACE Expert City to support biomedical engineering startups and innovation:</p>
+                    <ul class="tick-list mt-6">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Set up an incubation pathway for biomedical engineering startups and student teams through TRACE, drawing on models such as the IIT Madras incubator.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Connect startups with mentors, industry partners and clinicians through TRACE.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Link startups with investors, donor agencies and existing startup support programs.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Use TRACE as a common platform where startups, investors, researchers and students can meet.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Explore access to working space and shared facilities at TRACE for early stage ventures.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The IEEE EMBS Student Branch Chapter, together with the IEEE Sri Lanka Section, will meet TRACE to agree on the scope and prepare a joint proposal.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06 Follow-up actions. Source: p. 15. The "(Subject to Confirmation)"
+         qualifier is the report's own and must stay: these are proposals. -->
+    <section id="follow-up" class="chapter chapter-deep">
+        <span class="deep-glow" aria-hidden="true"></span>
+        <div class="wrap">
+            <div class="chapter-head reveal">
+                <p class="chapter-index">[ 06 ]</p>
+                <p class="eyebrow">Subject to confirmation</p>
+                <h2 class="display-chapter text-[clamp(2rem,4vw,3.25rem)] max-w-[24ch]">Proposed Follow-Up Actions &amp; Responsibilities (Subject to Confirmation)</h2>
+            </div>
+            <div class="reveal">
+                <div class="hidden md:grid md:grid-cols-[3rem_minmax(0,1.6fr)_minmax(0,1fr)] gap-x-10 pb-3 step-label" aria-hidden="true">
+                    <span>No.</span><span>Action</span><span>Responsible</span>
+                </div>
+                <ol class="border-t border-rule">
+                    <li class="grid gap-x-10 gap-y-2 py-6 border-b border-rule md:grid-cols-[3rem_minmax(0,1.6fr)_minmax(0,1fr)]">
+                        <span class="col-num md:pt-1">01</span>
+                        <p class="text-ink">Meet TRACE Expert City to discuss incubation support for biomedical engineering startups and prepare a collaboration proposal.</p>
+                        <p class="text-ink-muted text-[0.9375rem]"><span class="md:sr-only">Responsible: </span>IEEE EMBS SBC, University of Moratuwa, with IEEE Sri Lanka Section</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-2 py-6 border-b border-rule md:grid-cols-[3rem_minmax(0,1.6fr)_minmax(0,1fr)]">
+                        <span class="col-num md:pt-1">02</span>
+                        <p class="text-ink">Initiate connections among industry, academia, hospitals and government stakeholders, starting with the participants of this roundtable.</p>
+                        <p class="text-ink-muted text-[0.9375rem]"><span class="md:sr-only">Responsible: </span>IEEE EMBS SBC, University of Moratuwa</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-2 py-6 border-b border-rule md:grid-cols-[3rem_minmax(0,1.6fr)_minmax(0,1fr)]">
+                        <span class="col-num md:pt-1">03</span>
+                        <p class="text-ink">Engage the government through the Ministry of Health and the NMRA, on ethical clearance, data access and positions for biomedical engineers.</p>
+                        <p class="text-ink-muted text-[0.9375rem]"><span class="md:sr-only">Responsible: </span>IEEE Sri Lanka Section (Triple Helix team)</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-2 py-6 border-b border-rule md:grid-cols-[3rem_minmax(0,1.6fr)_minmax(0,1fr)]">
+                        <span class="col-num md:pt-1">04</span>
+                        <p class="text-ink">Create a WhatsApp group for participants to continue the discussion.</p>
+                        <p class="text-ink-muted text-[0.9375rem]"><span class="md:sr-only">Responsible: </span>IEEE EMBS SBC, University of Moratuwa</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-2 py-6 border-b border-rule md:grid-cols-[3rem_minmax(0,1.6fr)_minmax(0,1fr)]">
+                        <span class="col-num md:pt-1">05</span>
+                        <p class="text-ink">Prepare a concept note for the proposed biomedical engineering council, covering its scope, membership and leadership options.</p>
+                        <p class="text-ink-muted text-[0.9375rem]"><span class="md:sr-only">Responsible: </span>IEEE Sri Lanka Section (Triple Helix team)</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-2 py-6 border-b border-rule md:grid-cols-[3rem_minmax(0,1.6fr)_minmax(0,1fr)]">
+                        <span class="col-num md:pt-1">06</span>
+                        <p class="text-ink">Map the current ethical clearance processes across universities and hospitals as input to the proposed approval platform.</p>
+                        <p class="text-ink-muted text-[0.9375rem]"><span class="md:sr-only">Responsible: </span>Academic participants</p>
+                    </li>
+                    <li class="grid gap-x-10 gap-y-2 py-6 border-b border-rule md:grid-cols-[3rem_minmax(0,1.6fr)_minmax(0,1fr)]">
+                        <span class="col-num md:pt-1">07</span>
+                        <p class="text-ink">Hold a follow up meeting to agree on objectives and responsibilities for the one year goals.</p>
+                        <p class="text-ink-muted text-[0.9375rem]"><span class="md:sr-only">Responsible: </span>IEEE Sri Lanka Section (Triple Helix team)</p>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- 07 Photographs from the roundtable (portrait, 784x1080). -->
+    <section id="photos" class="chapter chapter-light">
+        <div class="wrap">
+            <div class="chapter-head reveal">
+                <p class="chapter-index">[ 07 ]</p>
+                <p class="eyebrow">Biomedical Track</p>
+                <h2 class="display-chapter">Roundtable Highlights</h2>
+            </div>
+            <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 reveal">
+                <img src="res/images/2026/biomedical/biomedical-01.jpg" alt="Biomedical Engineering track roundtable discussion" width="784" height="1080" loading="lazy" decoding="async" data-lightbox class="w-full aspect-[3/4] object-cover rounded-sm border border-rule bg-raised cursor-zoom-in">
+                <img src="res/images/2026/biomedical/biomedical-02.jpg" alt="Biomedical Engineering track roundtable discussion" width="784" height="1080" loading="lazy" decoding="async" data-lightbox class="w-full aspect-[3/4] object-cover rounded-sm border border-rule bg-raised cursor-zoom-in">
+                <img src="res/images/2026/biomedical/biomedical-03.jpg" alt="Biomedical Engineering track roundtable participants" width="784" height="1080" loading="lazy" decoding="async" data-lightbox class="w-full aspect-[3/4] object-cover rounded-sm border border-rule bg-raised cursor-zoom-in">
+                <img src="res/images/2026/biomedical/biomedical-04.jpg" alt="Biomedical Engineering track roundtable discussion" width="784" height="1080" loading="lazy" decoding="async" data-lightbox class="w-full aspect-[3/4] object-cover rounded-sm border border-rule bg-raised cursor-zoom-in">
+                <img src="res/images/2026/biomedical/biomedical-05.jpg" alt="Biomedical Engineering track roundtable participant" width="784" height="1080" loading="lazy" decoding="async" data-lightbox class="w-full aspect-[3/4] object-cover rounded-sm border border-rule bg-raised cursor-zoom-in">
+                <img src="res/images/2026/biomedical/biomedical-06.jpg" alt="Biomedical Engineering track roundtable session" width="784" height="1080" loading="lazy" decoding="async" data-lightbox class="w-full aspect-[3/4] object-cover rounded-sm border border-rule bg-raised cursor-zoom-in">
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="footer-lead">
+            <p class="footer-tagline">Advancing Technology for Humanity</p>
+            <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="btn-quiet">
+                Read the 2026 Final Report
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer">
+            <div class="footer-col">
+                <p class="footer-head">Index</p>
+                <ol class="footer-list">
+                    <li><span class="footer-num">01</span><a href="index.html#home">Home</a></li>
+                    <li><span class="footer-num">02</span><a href="index.html#report">Final Report</a></li>
+                    <li><span class="footer-num">03</span><a href="index.html#about">About</a></li>
+                    <li><span class="footer-num">04</span><a href="index.html#journey">2026 Journey</a></li>
+                    <li><span class="footer-num">05</span><a href="index.html#tracks">Tracks</a></li>
+                    <li><span class="footer-num">06</span><a href="index.html#roundtable-2025">Roundtable 2025</a></li>
+                    <li><span class="footer-num">07</span><a href="index.html#contact">Contact</a></li>
+                    <li><span class="footer-num">08</span><a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer">Feedback</a></li>
+                </ol>
+            </div>
+            <div class="footer-col">
+                <p class="footer-head">Tracks</p>
+                <ul class="footer-list footer-list-plain">
+                    <li><a href="electronics.html">Electronics and Smart Manufacturing</a></li>
+                    <li><a href="computing.html">Computing</a></li>
+                    <li><a href="telecommunications.html">Telecommunications</a></li>
+                    <li><a href="power-energy.html">Power and Energy</a></li>
+                    <li><a href="biomed.html">Biomedical Engineering</a></li>
+                </ul>
             </div>
         </nav>
-        
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-paper/95 border-t border-rule/50 backdrop-blur-md shadow-lg">
-            <div class="flex flex-col space-y-2 px-6 py-4">
-                <a href="#home" class="text-ink-muted hover:text-accent transition duration-300">Home</a>
-                
-                <details class="group">
-                    <summary class="flex justify-between items-center cursor-pointer text-ink-muted hover:text-accent transition duration-300">
-                        <span>Tracks</span>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-ink-muted group-open:rotate-180 transition-transform"></i>
-                    </summary>
-                    <div class="mt-2 pl-4 space-y-2 text-sm">
-                        <a href="electronics.html" class="block text-ink-muted hover:text-accent transition">Electronics & Smart Manufacturing</a>
-                        <a href="computing.html" class="block text-ink-muted hover:text-accent transition">Computing</a>
-                        <a href="#power-energy.html" class="block text-ink-muted hover:text-accent transition">Power & Energy</a>
-                        <a href="telecommunications.html" class="block text-ink-muted hover:text-accent transition">Telecommunications</a>
-                    </div>
-                </details>
+    </div>
 
-                <a href="#agenda" class="text-ink-muted hover:text-accent transition duration-300">Program</a>
-                <a href="#contact" class="text-ink-muted hover:text-accent transition duration-300">Contact</a>
-            </div>
-        </div>
-    </header>
-
-    <main class="py-16" id="track-details">
-        <div class="container mx-auto max-w-7xl px-6">
-            <!-- Report & feedback banner -->
-            <div class="mb-12 p-4 md:p-5 rounded-lg border border-accent/50 bg-accent/10 flex flex-col md:flex-row items-center justify-between gap-4">
-                <p class="text-ink flex items-center gap-3 text-center md:text-left">
-                    <i data-lucide="file-text" class="w-6 h-6 text-accent flex-shrink-0 hidden sm:block"></i>
-                    <span><span class="font-semibold text-ink">The Triple Helix Sri Lanka 2026 final report is out.</span> Read it and share your feedback.</span>
-                </p>
-                <div class="flex flex-col sm:flex-row gap-3 flex-shrink-0">
-                    <a href="report/triple-helix-sri-lanka-2026-final-report.pdf" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-accent text-ink text-sm font-semibold hover:bg-accent transition duration-300">
-                        <i data-lucide="book-open" class="w-4 h-4"></i> Read the Report
-                    </a>
-                    <a href="https://forms.gle/jpQuNLW1Fi1syV4p6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-accent text-accent text-sm font-semibold hover:bg-accent hover:text-ink transition duration-300">
-                        <i data-lucide="message-square-text" class="w-4 h-4"></i> Share Your Feedback
-                    </a>
-                </div>
-            </div>
-            
-            <div class="text-center mb-12">
-                <i data-lucide="circuit-board" class="w-12 h-12 text-accent mx-auto mb-4"></i>
-                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-ink mb-2 break-words">
-                    Biomedical Engineering Track
-                </h1>
-            </div>
-            
-            <div class="bg-raised p-8 rounded-lg shadow-2xl border border-rule mb-12">
-                <p class="text-lg text-ink-muted leading-relaxed">
-                    The Biomedical Engineering is the latest specialized track added to the roundtable. Although this sector was not discussed as a separate track last year, it was a significant part of the discussion in Electronics Engineering sector. This year, we are excited to see what the Biomedical Engineering as a dedicated track will explore with its growing importance and impact in the field of engineering and technology. 
-                </p>
-            </div>
-        </div>
-    </main>
-
-    <footer class="bg-paper py-8 border-t border-rule/50">
-        <div class="container mx-auto max-w-7xl px-6 text-center text-ink-muted">
+    <div class="footer-base">
+        <div class="footer-base-inner">
             <p>&copy; 2026 IEEE Sri Lanka Section. All rights reserved.</p>
-            <p class="text-sm mt-2">
-                Advancing Technology for Humanity
-            </p>
-            <p class="text-sm mt-2">
-                Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-accent underline">IEEE Sri Lanka Section</a>
-            </p>
+            <p>Visit: <a href="https://ieee.lk" target="_blank" rel="noopener noreferrer">IEEE Sri Lanka Section</a></p>
+            <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Night theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
         </div>
-    </footer>
+    </div>
+</footer>
 
-    <script>
-        lucide.createIcons();
-    </script>
+<!-- Photo lightbox (opened by clicking any img[data-lightbox]) -->
+<div id="lightbox" class="hidden fixed inset-0 z-[60] bg-black/90 items-center justify-center p-4 flex-col" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" class="absolute top-4 right-4 p-2 text-white/80 hover:text-white" aria-label="Close photo viewer">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <p data-lightbox-caption class="text-white/70 text-sm mt-4 text-center"></p>
+</div>
 
 </body>
 </html>

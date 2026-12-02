@@ -411,5 +411,96 @@
     "value": "#contact",
     "count": 1,
     "reason": "The old mobile menu linked #contact, a fragment that does not exist on a track page. The shared menu and footer link index.html#contact, where the contact section is."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "text",
+    "value": "Program",
+    "count": 2,
+    "reason": "The old header and mobile menu each had a \"Program\" link (to index.html#agenda and #agenda). The agenda section is commented out of index.html, so both pointed at nothing, and the programme has finished. The shared chrome carries no Program link; every live destination is still in the menu sheet and the footer index."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "hrefs",
+    "value": "index.html#agenda",
+    "count": 1,
+    "reason": "The old header and mobile menu each had a \"Program\" link (to index.html#agenda and #agenda). The agenda section is commented out of index.html, so both pointed at nothing, and the programme has finished. The shared chrome carries no Program link; every live destination is still in the menu sheet and the footer index."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "hrefs",
+    "value": "#agenda",
+    "count": 1,
+    "reason": "The old header and mobile menu each had a \"Program\" link (to index.html#agenda and #agenda). The agenda section is commented out of index.html, so both pointed at nothing, and the programme has finished. The shared chrome carries no Program link; every live destination is still in the menu sheet and the footer index."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "hrefs",
+    "value": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+    "count": 1,
+    "reason": "Font request replaced by the shared chrome: Outfit 500/600 is added for display and Inter drops weights 700 and 800, which the design system never uses. Inter 400/500/600 and the same Google Fonts origin are unchanged. Same waiver as index.html."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "links",
+    "value": "stylesheet|https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+    "count": 1,
+    "reason": "Font request replaced by the shared chrome: Outfit 500/600 is added for display and Inter drops weights 700 and 800, which the design system never uses. Inter 400/500/600 and the same Google Fonts origin are unchanged. Same waiver as index.html."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "hrefs",
+    "value": "css/style.css",
+    "count": 1,
+    "reason": "The page no longer loads css/style.css. Its rules served the old Tailwind CDN template (card glows, tab styling) and nothing on the rebuilt page uses them; the page is styled by the committed css/app.css instead. index.html still loads css/style.css, so the file itself stays."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "links",
+    "value": "stylesheet|css/style.css",
+    "count": 1,
+    "reason": "The page no longer loads css/style.css. Its rules served the old Tailwind CDN template (card glows, tab styling) and nothing on the rebuilt page uses them; the page is styled by the committed css/app.css instead. index.html still loads css/style.css, so the file itself stays."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "hrefs",
+    "value": "index.html",
+    "count": 1,
+    "reason": "The old desktop nav's \"Home\" linked to index.html; the shared menu's Home links to index.html#home, the top of the same page. The brand lockup still links to index.html."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "hrefs",
+    "value": "#track-details",
+    "count": 1,
+    "reason": "The old Tracks dropdown linked the current track to #track-details on itself. The shared menu links each track by its page and marks this one with aria-current=\"page\"; the id track-details is kept on the page opener, so any external #track-details link still lands."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "hrefs",
+    "value": "#power-energy.html",
+    "count": 1,
+    "reason": "A broken link in the old mobile menu: a fragment, not the page. The shared menu and footer link power-energy.html itself."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "hrefs",
+    "value": "#contact",
+    "count": 1,
+    "reason": "The old mobile menu linked #contact, a fragment that does not exist on a track page. The shared menu and footer link index.html#contact, where the contact section is."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "hrefs",
+    "value": "#home",
+    "count": 1,
+    "reason": "The old mobile menu linked #home, a fragment that does not exist on biomed.html. The shared menu and footer link index.html#home, the home page hero."
+  },
+  {
+    "page": "biomed.html",
+    "kind": "text",
+    "value": "The Biomedical Engineering is the latest specialized track added to the roundtable. Although this sector was not discussed as a separate track last year, it was a significant part of the discussion in Electronics Engineering sector. This year, we are excited to see what the Biomedical Engineering as a dedicated track will explore with its growing importance and impact in the field of engineering and technology.",
+    "count": 1,
+    "reason": "The future-tense stub written before the roundtable ran. The Biomedical Engineering roundtable took place on 27 September 2026 and the page is now filled from the Biomedical Engineering Track section of the final report (pp. 10 to 15), every statement traced in docs/biomed-sources.md. The stub's only lasting fact, that this is the newest dedicated track, stays in the page's meta description, which is unchanged."
   }
 ]

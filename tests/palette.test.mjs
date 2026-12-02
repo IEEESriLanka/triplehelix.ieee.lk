@@ -8,9 +8,6 @@ import { readFile } from 'node:fs/promises';
 import { migrateClassList, migrateHtml } from '../scripts/migrate-palette.mjs';
 
 const PAGES = ['computing', 'electronics', 'power-energy', 'telecommunications', 'biomed'];
-// biomed.html is rebuilt from the final report in its own commit; until then
-// only the palette pass has touched it.
-const BUILT = PAGES.filter((p) => p !== 'biomed');
 const read = (page) => readFile(`${page}.html`, 'utf8');
 
 test('no page keeps hard-coded palette classes', async () => {
@@ -22,7 +19,7 @@ test('no page keeps hard-coded palette classes', async () => {
 });
 
 test('no page loads a browser-side framework or icon runtime', async () => {
-  for (const page of BUILT) {
+  for (const page of PAGES) {
     const html = await read(page);
     assert.doesNotMatch(html, /cdn\.tailwindcss\.com|unpkg\.com\/lucide|tailwinf\.config/, `${page}.html`);
     assert.doesNotMatch(html, /data-lucide|lucide\.createIcons/, `${page}.html`);
@@ -30,7 +27,7 @@ test('no page loads a browser-side framework or icon runtime', async () => {
 });
 
 test('no page writes a literal colour or an 800 weight in its markup', async () => {
-  for (const page of BUILT) {
+  for (const page of PAGES) {
     const html = await read(page);
     // theme-color is an SEO artefact kept byte-identical; it is the one hex allowed.
     const body = html.replace(/<meta name="theme-color"[^>]*>/, '').replace(/\shref="[^"]*"/g, '');
@@ -41,7 +38,7 @@ test('no page writes a literal colour or an 800 weight in its markup', async () 
 });
 
 test('every track page carries the shared chrome and theme boot', async () => {
-  for (const page of BUILT) {
+  for (const page of PAGES) {
     const html = await read(page);
     assert.match(html, /<html lang="en" data-theme="light"/, `${page}.html`);
     assert.match(html, /<link rel="stylesheet" href="css\/app\.css">/, `${page}.html`);
@@ -86,4 +83,12 @@ test('migrate-palette maps old classes onto tokens, keeping variants and opacity
   const { out, count } = migrateHtml('<p class="text-white text-gray-300">text-gray-300 in prose</p>');
   assert.equal(out, '<p class="text-ink text-ink-muted">text-gray-300 in prose</p>');
   assert.equal(count, 2);
+});
+
+test('biomed.html is filled from the report and keeps its qualifier', async () => {
+  const html = await read('biomed');
+  assert.ok(html.includes('Proposed Follow-Up Actions &amp; Responsibilities (Subject to Confirmation)'), 'the report\'s qualifier stays');
+  assert.doesNotMatch(html, /we are excited to see what the Biomedical Engineering/, 'the future-tense stub is gone');
+  assert.equal((html.match(/<img src="res\/images\/2026\/biomedical\/biomedical-0[1-6]\.jpg"[^>]*data-lightbox/g) ?? []).length, 6);
+  assert.match(html, /<div id="lightbox"/);
 });
