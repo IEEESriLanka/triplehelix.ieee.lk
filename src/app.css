@@ -1,0 +1,3359 @@
+/* No automatic source detection: only the pages and their scripts feed the
+   build, so prose or scratch files can never change the artefact. */
+@import "tailwindcss" source(none);
+@source "../*.html";
+@source "../js";
+
+/* Night is a data-theme on <html>; the boot script (a later task) sets it. */
+@custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));
+
+/* static: emit every token even when no utility uses it yet, so the night
+   overrides below always have a matching light default. */
+@theme static {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #FAFAF9;
+  --color-raised: #FFFFFF;
+  --color-ink: #0A0A0A;
+  --color-ink-muted: #55606E;
+  --color-rule: #E2E5E9;
+  --color-accent: #00629B;
+  /* Near-black royal navy, the report cover's own ground (#00051B) lifted
+     just enough that a full chapter reads as the cover rather than as a
+     black void. White measures 18.4:1 on it. */
+  --color-deep: #06103A;
+}
+
+/* Night is the cover's world: the page ground is the cover's #00051B, the
+   raised panels a royal navy above it, and the accent the cover's
+   "SRI LANKA" sky blue #6FC7FF (10.9:1 on the page, 9.2:1 on a panel). */
+[data-theme="night"] {
+  color-scheme: dark;
+  --color-paper: #00051B;
+  --color-raised: #0A1844;
+  --color-ink: #F4F6F8;
+  --color-ink-muted: #A9B9DA;
+  --color-rule: #1C2C5C;
+  --color-accent: #6FC7FF;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+}
+
+/* Display type: Outfit at 500 (600 via font-semibold), never for running text. */
+@layer components {
+  .display-hero,
+  .display-chapter,
+  .display-sub {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  /* The headline is a three-line proposition now, not a two-word name, so
+     the scale is set by the longest line rather than by the tallest the
+     viewport allows. "Industry, academia" measures about 8.2em at this
+     tracking, so the 30px floor keeps it on one line inside the 272px
+     measure a 320px viewport leaves. */
+  .display-hero {
+    font-size: clamp(1.875rem, 9.4vw, 6.75rem);
+    line-height: 0.96;
+  }
+
+  /* 9.4vw passes 90px at a 960px viewport; tighten from there. */
+  @media (min-width: 960px) {
+    .display-hero {
+      letter-spacing: -0.038em;
+    }
+  }
+
+  .display-chapter {
+    font-size: clamp(2.5rem, 5.4vw, 4.25rem);
+    line-height: 1.0;
+  }
+
+  .display-sub {
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.1;
+  }
+
+  /* Tracking is size-specific, never one value for every size. The display
+     scale above is tight because it is large; the mid-sized display items
+     (.report-title, .col-name, .pin-title at -0.026em, .pin-name and
+     .split h3 at -0.02em, .brand-word at -0.015em) loosen as they shrink,
+     and body copy sits at zero. */
+
+  /* Running text measure, about 68 characters. */
+  .measure {
+    max-width: 68ch;
+  }
+}
+
+/* Horizontal lockup. The mark is solid IEEE Blue with transparent cutouts, so
+   in night this filter yields the reversed-white version from the one file. */
+@layer components {
+  .logo-mark {
+    display: block;
+    flex: none;
+    height: var(--logo-h, 2rem);
+    width: auto;
+  }
+
+  /* The approved reversed-white treatment: in night, and in BOTH themes
+     while the bar floats over the dark hero. It returns to IEEE Blue the
+     moment the light-theme bar materialises. */
+  [data-theme=night] .logo-mark,
+  .header-dynamic:not(.menu-open) .site-header.is-top .logo-mark,
+  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header .logo-mark,
+  :root.js-on:not(.header-dynamic):has(#track-details) .site-header .logo-mark {
+    filter: brightness(0) invert(100%);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reveal contract. Hidden state is opt-in from script and self-expiring.
+   REVEAL_BOOT (js/theme.js, inlined in every <head>) adds js-on to <html>
+   before first paint and removes it again after 2.5s unless js/site.js has
+   initialised and cleared the timer. So a blocked, failed or slow script
+   leaves every .reveal element fully visible. Never style bare .reveal as
+   hidden. Print and reduced motion also force the visible state.
+   ------------------------------------------------------------------ */
+.js-on .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-on .reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-on .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Printing or saving as PDF without scrolling must never drop sections. */
+@media print {
+  .js-on .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Shared chrome: header, lockup, nav, theme toggle, mobile menu, footer.
+   Written as components (not utility soup) so every page gets the same
+   chrome from the same markup. See docs/chrome-snippets.html.
+   ------------------------------------------------------------------ */
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--color-accent);
+    color: #fff;
+    font-weight: 600;
+    transition: top 150ms ease;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* ----------------------------------------------------------------
+     The bar carries three things: the lockup, the theme toggle, the
+     menu button. Its DEFAULT state is the material: translucent with a
+     blur and a soft gradient scroll edge, never a 1px rule. js/site.js
+     adds .header-dynamic to <html> only on a page that opens with the
+     dark hero, then marks the bar .is-top while the hero is still under
+     it, which strips the material so the photograph runs through. With
+     no script the material is simply always on, so the bar is never an
+     unreadable transparent strip over light content.
+     ---------------------------------------------------------------- */
+  /* The bar's height is a token rather than an outcome of padding, because
+     the hero pulls itself up by exactly this much to run under the bar. */
+  :root {
+    --header-h: 4.125rem;
+  }
+
+  @media (min-width: 900px) {
+    :root {
+      --header-h: 4.5rem;
+    }
+  }
+
+  /* Light material is thick: white at 92% with a gentle saturation lift, so
+     it reads as clean frosted white whatever passes beneath it (the navy of
+     chapter 03, the dark edge of the hero). At 72% it took on that colour
+     and went dusty blue or muddy grey. Night keeps its thinner, more
+     saturated material, where dark over dark is forgiving. */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    /* Chrome ink is a local token so the bar can go white over the hero
+       in BOTH themes and return to the page's ink once it materialises. */
+    --chrome-ink: var(--color-ink);
+    --chrome-muted: var(--color-ink-muted);
+    --chrome-rule: var(--color-rule);
+    background-color: color-mix(in srgb, var(--color-raised) 92%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.15);
+    backdrop-filter: blur(20px) saturate(1.15);
+    transition: background-color 280ms ease, -webkit-backdrop-filter 280ms ease, backdrop-filter 280ms ease;
+  }
+
+  [data-theme="night"] .site-header {
+    background-color: color-mix(in srgb, var(--color-paper) 72%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.7);
+    backdrop-filter: blur(20px) saturate(1.7);
+  }
+
+  /* On a page that opens with a dark band (the homepage hero, or a track
+     page's #track-details) the bar takes no room of its own: the band
+     runs up underneath it, so a transparent bar really does have the dark
+     ground behind it. Without :has() support this rule drops
+     out, the hero sits below the bar, and js/site.js sees that and never
+     makes the bar transparent. */
+  :root:has(.chapter-hero) .site-header,
+  :root:has(#track-details) .site-header {
+    margin-bottom: calc(-1 * var(--header-h));
+  }
+
+  /* Without either script flag the menu is a block in flow straight after
+     the bar, so on a hero page it would slide up under the bar too. Pad it
+     clear. (With js-on or js-ready it is a fixed overlay, out of flow.) */
+  :root:not(.js-on):not(.js-ready):has(.chapter-hero) .mobile-menu,
+  :root:not(.js-on):not(.js-ready):has(#track-details) .mobile-menu {
+    padding-top: var(--header-h);
+  }
+
+  /* Scroll edge, not a divider: the material fades out over 24px so
+     content passing under it dissolves instead of hitting a line. */
+  .site-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 1.5rem;
+    pointer-events: none;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--color-raised) 80%, transparent), transparent);
+    transition: opacity 280ms ease;
+  }
+
+  [data-theme="night"] .site-header::after {
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--color-paper) 58%, transparent), transparent);
+  }
+
+  /* Over the hero, and only while the menu is shut: no material, white ink.
+     The state follows what is actually behind the bar, so an open menu
+     sheet (light in the light theme) takes it out of this state. */
+  .header-dynamic:not(.menu-open) .site-header.is-top {
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    --chrome-ink: #FFFFFF;
+    --chrome-muted: rgba(255, 255, 255, 0.74);
+    --chrome-rule: rgba(255, 255, 255, 0.3);
+  }
+
+  .header-dynamic:not(.menu-open) .site-header.is-top::after {
+    opacity: 0;
+  }
+
+  /* The load window on a hero page: js-on is set and the menu is already
+     collapsed, so the hero is under the bar from the first frame, but
+     site.js has not yet said whether the page opened at the top or at an
+     anchor. A dark material with white ink is right either way: over the
+     photograph it is nearly indistinguishable from the transparent bar that
+     replaces it, and over paper white on it still measures about 7:1. The
+     light material here would flash a white strip across the photograph on
+     every load. */
+  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header,
+  :root.js-on:not(.header-dynamic):has(#track-details) .site-header {
+    background-color: rgba(0, 5, 27, 0.7);
+    --chrome-ink: #FFFFFF;
+    --chrome-muted: rgba(255, 255, 255, 0.74);
+    --chrome-rule: rgba(255, 255, 255, 0.3);
+  }
+
+  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header::after,
+  :root.js-on:not(.header-dynamic):has(#track-details) .site-header::after {
+    opacity: 0;
+  }
+
+  /* Menu open: the sheet under the bar IS the material, so the bar drops
+     its own rather than stacking a second translucent layer on the first,
+     and keeps the page's ink (IEEE Blue logo, dark controls in light). */
+  .menu-open .site-header,
+  [data-theme="night"].menu-open .site-header {
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .menu-open .site-header::after {
+    opacity: 0;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 80rem;
+    height: var(--header-h);
+    margin-inline: auto;
+    padding: 0 1.5rem;
+  }
+
+  /* Lockup: IEEE mark, hairline, then the programme wordmark. Everything
+     is sized from --logo-h so the divider and the wordmark's cap height
+     stay tied to the logo at every breakpoint, and the mark itself never
+     shrinks. */
+  .brand {
+    --logo-h: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    color: var(--chrome-ink);
+    text-decoration: none;
+  }
+
+  .brand-rule {
+    flex: none;
+    align-self: center;
+    width: 1px;
+    height: calc(var(--logo-h) * 0.84);
+    background: var(--chrome-rule);
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: var(--logo-h);
+  }
+
+  .brand-word {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: calc(var(--logo-h) * 0.6);
+    line-height: 0.82;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: calc(var(--logo-h) * 0.3);
+    line-height: 1;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--chrome-muted);
+    white-space: nowrap;
+  }
+
+  /* Deliberate degradation, budgeted so no two elements ever meet. The
+     mark is never what shrinks; the wordmark degrades around it.
+     Widths are the sum of logo + divider + wordmark + the two controls +
+     gutters, checked from 320px up:
+       <400   logo 22px (147 wide), mark alone                  -> 299
+       400-479 logo 24px (160 wide), mark alone                 -> 312
+       480-559 wordmark returns at 14.4px                       -> 453
+       560-639 logo 30px (200 wide), wordmark 18px              -> 527
+       640-719 the MENU label returns                           -> 588
+       720+    SRI LANKA returns under the wordmark             -> 588
+       900+    logo 34px (226 wide), wordmark 20.4px            -> 634 */
+  @media (max-width: 719.98px) {
+    .brand-sub {
+      display: none;
+    }
+
+    .brand-text {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 479.98px) {
+    .brand-rule,
+    .brand-text {
+      display: none;
+    }
+  }
+
+  /* The gutters stay at 1.5rem here, the same as .wrap, so the logo shares
+     its left edge with the hero's stamp and headline at every width. */
+  @media (max-width: 399.98px) {
+    .brand {
+      --logo-h: 1.375rem;
+    }
+  }
+
+  @media (min-width: 560px) {
+    .brand {
+      --logo-h: 1.875rem;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .brand {
+      --logo-h: 2.125rem;
+    }
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: none;
+  }
+
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+    color: var(--color-accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .btn-pill:hover,
+  .btn-pill:focus-visible {
+    background: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  .btn-pill-solid {
+    background: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  .btn-pill-solid:hover,
+  .btn-pill-solid:focus-visible {
+    background: var(--color-deep);
+    border-color: var(--color-deep);
+    color: #fff;
+  }
+
+  [data-theme="night"] .btn-pill-solid:hover,
+  [data-theme="night"] .btn-pill-solid:focus-visible {
+    background: color-mix(in srgb, var(--color-accent) 80%, #fff);
+    border-color: transparent;
+    color: var(--color-paper);
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--chrome-rule, var(--color-rule));
+    border-radius: 999px;
+    background: transparent;
+    color: var(--chrome-ink, var(--color-ink));
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--color-accent);
+  }
+
+  /* Feedback lands on pointer-down, not on release. */
+  .icon-btn:active {
+    transform: scale(0.94);
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  .icon-btn svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  /* The menu button is a labelled control down to 480px, an icon below it. */
+  .menu-btn {
+    width: auto;
+    gap: 0.5625rem;
+    padding-inline: 0.9375rem;
+  }
+
+  .menu-btn-bars {
+    display: grid;
+    gap: 4px;
+    width: 1rem;
+    flex: none;
+  }
+
+  .menu-btn-bars span {
+    display: block;
+    height: 1.5px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .menu-btn[aria-expanded="true"] .menu-btn-bars span:first-child {
+    transform: translateY(2.75px) rotate(45deg);
+  }
+
+  .menu-btn[aria-expanded="true"] .menu-btn-bars span:last-child {
+    transform: translateY(-2.75px) rotate(-45deg);
+  }
+
+  .menu-btn-label {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 639.98px) {
+    .menu-btn {
+      width: 2.5rem;
+      padding-inline: 0;
+    }
+
+    .menu-btn-label {
+      display: none;
+    }
+  }
+
+  /* Both controls need script. The theme toggle appears once site.js has
+     wired everything (js-ready). The menu button appears with js-on, the
+     same flag that collapses the menu, so a collapsed menu always has its
+     button beside it from the first frame. A tap in the moment before
+     site.js wires it does nothing; that is the accepted cost. */
+  .theme-toggle,
+  .menu-btn {
+    display: none;
+  }
+
+  .js-ready .theme-toggle {
+    display: inline-flex;
+  }
+
+  .js-on .menu-btn,
+  .js-ready .menu-btn {
+    display: inline-flex;
+  }
+
+  .theme-toggle .icon-moon {
+    display: none;
+  }
+
+  [data-theme="night"] .theme-toggle .icon-sun {
+    display: none;
+  }
+
+  [data-theme="night"] .theme-toggle .icon-moon {
+    display: block;
+  }
+
+  /* Menu sheet. Without script it is a plain block under the bar, so no
+     link is ever lost. With script it becomes a full-height overlay that
+     sits UNDER the bar (z-40 against the header's z-50), so the button
+     that opened it is still the button that closes it. The surface is
+     thicker than the bar's because it is the larger surface: material
+     weight carries the hierarchy, and the two never stack.
+
+     The gate is js-on OR js-ready, never js-ready alone. js-ready waits for
+     the deferred module to download, import theme.js and run, so gating on
+     it alone showed every phone a 735px block of menu links above the hero
+     until then, and then jumped the page. js-on is set by REVEAL_BOOT in
+     <head> before first paint and removed again after 2.5s if site.js never
+     stands its timer down, so:
+       normal load        js-on from the first frame: collapsed, no flash
+       site.js fails      js-on comes off at 2.5s: menu open, button gone
+       no script at all   neither flag: menu open, links reachable
+       site.js after 2.5s js-ready without js-on: collapsed once wired */
+  .mobile-menu {
+    border-top: 1px solid var(--color-rule);
+    background: var(--color-paper);
+  }
+
+  .js-on .mobile-menu,
+  .js-ready .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-top: 0;
+    /* Light: near-opaque white, so the sheet is white rather than whatever
+       grey the page behind it averages to. Night keeps the thinner one. */
+    background: color-mix(in srgb, var(--color-raised) 96%, transparent);
+    -webkit-backdrop-filter: blur(32px) saturate(1.15);
+    backdrop-filter: blur(32px) saturate(1.15);
+  }
+
+  [data-theme="night"].js-on .mobile-menu,
+  [data-theme="night"].js-ready .mobile-menu {
+    background: color-mix(in srgb, var(--color-paper) 86%, transparent);
+    -webkit-backdrop-filter: blur(32px) saturate(1.5);
+    backdrop-filter: blur(32px) saturate(1.5);
+  }
+
+  .js-on .mobile-menu:not(.is-open),
+  .js-ready .mobile-menu:not(.is-open) {
+    display: none;
+  }
+
+  /* Materialise rather than fade: blur and scale resolve together, so the
+     sheet arrives as a surface instead of a ghost. */
+  .js-on .mobile-menu.is-open,
+  .js-ready .mobile-menu.is-open {
+    animation: sheet-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  html.menu-open body {
+    overflow: hidden;
+  }
+
+  .mobile-menu-inner {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 1.25rem 1.5rem 2rem;
+  }
+
+  .js-on .mobile-menu-inner,
+  .js-ready .mobile-menu-inner {
+    min-height: 100%;
+    padding-top: 6.25rem;
+    padding-bottom: 3.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .js-on .mobile-menu-inner,
+    .js-ready .mobile-menu-inner {
+      padding-top: 7.5rem;
+    }
+  }
+
+  .menu-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .menu-cols {
+    display: grid;
+    gap: 2.25rem;
+    margin-top: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  @media (min-width: 720px) {
+    .menu-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(2.5rem, 6vw, 5rem);
+    }
+  }
+
+  .menu-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .menu-head {
+    margin-bottom: 0.625rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-rule);
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .menu-head-link {
+    text-decoration: none;
+  }
+
+  .menu-head-link:hover {
+    color: var(--color-accent);
+  }
+
+  .menu-col a:not(.menu-head) {
+    padding-block: 0.3125rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.1875rem, 2.6vw, 1.5rem);
+    letter-spacing: -0.018em;
+    line-height: 1.25;
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color 150ms ease, transform 150ms ease;
+  }
+
+  .menu-col a:not(.menu-head):hover,
+  .menu-col a:not(.menu-head):focus-visible {
+    color: var(--color-accent);
+  }
+
+  .menu-col a:not(.menu-head):active {
+    transform: translateX(3px);
+  }
+
+  .menu-col a[aria-current="page"] {
+    color: var(--color-accent);
+  }
+
+  /* ---------- Footer: the structured index the bar gave up ---------- */
+  .site-footer {
+    border-top: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    color: var(--color-ink-muted);
+  }
+
+  .site-footer-inner {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: clamp(2.75rem, 5vw, 4.25rem) 1.5rem clamp(2rem, 3vw, 2.75rem);
+  }
+
+  @media (min-width: 860px) {
+    .site-footer-inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      column-gap: clamp(3rem, 6vw, 5rem);
+      align-items: start;
+    }
+  }
+
+  .footer-lead {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+  }
+
+  .footer-tagline {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  .footer-nav {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 560px) {
+    .footer-nav {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(1.5rem, 4vw, 3rem);
+    }
+  }
+
+  .footer-head {
+    margin-bottom: 0.875rem;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid var(--color-rule);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .footer-list {
+    display: grid;
+    gap: 0.3125rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-list li {
+    display: grid;
+    grid-template-columns: 1.625rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .footer-list-plain li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-num {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-muted);
+  }
+
+  .footer-list a {
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .footer-list a:hover,
+  .footer-list a:focus-visible {
+    color: var(--color-accent);
+  }
+
+  .footer-base {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .footer-base-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem 1.5rem;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 1.125rem 1.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .footer-base-inner a {
+    color: var(--color-accent);
+    text-underline-offset: 3px;
+  }
+
+  .footer-base-inner a:hover {
+    color: var(--color-ink);
+  }
+
+  .footer-base-inner .theme-toggle {
+    margin-left: auto;
+  }
+
+  /* ---------- Floating feedback button ----------
+     An elevated layer, not a chip in the page: its own material, a lift
+     shadow, and a footprint small enough to sit in the right gutter on a
+     wide screen. Display is left to the hidden/flex utilities site.js
+     toggles. */
+  .fab {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 40;
+    align-items: center;
+  }
+
+  @media (min-width: 640px) {
+    .fab {
+      right: 1.25rem;
+      bottom: 1.25rem;
+    }
+  }
+
+  .fab-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 30%, var(--color-rule));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-raised) 90%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.12),
+      0 12px 28px -10px rgba(0, 0, 0, 0.45);
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .fab-link svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .fab-link:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.14),
+      0 16px 34px -10px rgba(0, 0, 0, 0.55);
+  }
+
+  .fab-link:active {
+    transform: scale(0.94);
+  }
+
+  /* The label lives beside the circle, out of the footprint at rest. It is
+     near-opaque rather than blurred: the circle is already a backdrop
+     root, so a nested backdrop-filter would have nothing to sample. */
+  .fab-label {
+    position: absolute;
+    right: calc(100% + 0.625rem);
+    top: 50%;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-raised) 97%, transparent);
+    box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.4);
+    color: var(--color-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(6px, -50%);
+    transition: opacity 160ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .fab-link:hover .fab-label,
+  .fab-link:focus-visible .fab-label {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(0, -50%);
+  }
+
+  /* Dismiss sits on the circle's corner, where the round button has no
+     hit area of its own, with a hit target larger than the 22px it draws. */
+  .fab-close {
+    position: absolute;
+    top: -0.375rem;
+    left: -0.375rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: var(--color-raised);
+    box-shadow: 0 2px 6px -1px rgba(0, 0, 0, 0.28);
+    color: var(--color-ink-muted);
+    cursor: pointer;
+  }
+
+  .fab-close::after {
+    content: "";
+    position: absolute;
+    inset: -0.4375rem;
+    border-radius: 999px;
+  }
+
+  .fab-close svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  .fab-close:hover {
+    color: var(--color-ink);
+  }
+
+  [data-theme="night"] .fab-link {
+    border-color: color-mix(in srgb, var(--color-accent) 42%, transparent);
+    background: color-mix(in srgb, var(--color-raised) 84%, transparent);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 14px 32px -12px rgba(0, 0, 0, 0.8);
+  }
+
+  [data-theme="night"] .fab-label,
+  [data-theme="night"] .fab-close {
+    box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.8);
+  }
+
+  /* One visible focus treatment for every chrome control. */
+  .brand:focus-visible,
+  .btn-pill:focus-visible,
+  .icon-btn:focus-visible,
+  .menu-col a:focus-visible,
+  .footer-list a:focus-visible,
+  .site-footer a:focus-visible,
+  .fab-link:focus-visible,
+  .fab-close:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(-10px);
+    filter: blur(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+/* Pressing still registers without motion: colour carries it, not travel. */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:active,
+  .btn-quiet:active,
+  .rail-link:active {
+    transform: none;
+  }
+
+  .btn-primary:active {
+    background: var(--color-deep);
+    border-color: var(--color-deep);
+  }
+
+  .btn-quiet:active,
+  .rail-link:active {
+    color: var(--color-accent);
+  }
+}
+
+/* Motion off is not feedback off: the sheet still arrives, it just arrives
+   by opacity alone, with no scale, blur or travel. */
+@media (prefers-reduced-motion: reduce) {
+  .skip-link,
+  .btn-pill,
+  .icon-btn,
+  .menu-btn-bars span,
+  .menu-col a:not(.menu-head),
+  .site-header,
+  .site-header::after {
+    transition: none;
+  }
+
+  .icon-btn:active,
+  .menu-col a:not(.menu-head):active,
+  .fab-link:hover,
+  .fab-link:active {
+    transform: none;
+  }
+
+  /* The label still appears, by opacity only. */
+  .fab-link {
+    transition: none;
+  }
+
+  .fab-label,
+  .fab-link:hover .fab-label,
+  .fab-link:focus-visible .fab-label {
+    transform: translate(0, -50%);
+    transition: opacity 160ms ease;
+  }
+
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* Reduced transparency: solid surfaces, no blur, in both themes. These
+   blocks are unlayered, so they outrank every layered state rule; each
+   bar state therefore gets its own solid colour here, matched to its ink. */
+@media (prefers-reduced-transparency: reduce) {
+  .site-header,
+  .js-on .mobile-menu,
+  .js-ready .mobile-menu,
+  [data-theme="night"] .site-header,
+  [data-theme="night"].js-on .mobile-menu,
+  [data-theme="night"].js-ready .mobile-menu {
+    background-color: var(--color-paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* White ink over the hero (and in the load window): a solid dark bar,
+     never paper. */
+  .header-dynamic:not(.menu-open) .site-header.is-top,
+  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header,
+  :root.js-on:not(.header-dynamic):has(#track-details) .site-header {
+    background-color: #00051B;
+  }
+
+  .site-header::after {
+    display: none;
+  }
+
+  .fab-link,
+  .fab-label {
+    background: var(--color-raised);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Higher contrast asked for: solid surfaces, firmer rules, full ink. */
+@media (prefers-contrast: more) {
+  .site-header,
+  [data-theme="night"] .site-header {
+    background-color: var(--color-paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom: 1px solid var(--color-ink-muted);
+  }
+
+  /* White ink over the hero (and in the load window) needs a dark bar
+     under it here too. */
+  .header-dynamic:not(.menu-open) .site-header.is-top,
+  :root.js-on:not(.header-dynamic):has(.chapter-hero) .site-header,
+  :root.js-on:not(.header-dynamic):has(#track-details) .site-header {
+    background-color: #00051B;
+    border-bottom-color: rgba(255, 255, 255, 0.55);
+  }
+
+  .js-on .mobile-menu,
+  .js-ready .mobile-menu,
+  [data-theme="night"].js-on .mobile-menu,
+  [data-theme="night"].js-ready .mobile-menu {
+    background-color: var(--color-paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .site-header::after {
+    display: none;
+  }
+
+  .brand-sub,
+  .menu-head,
+  .footer-head,
+  .footer-num {
+    color: var(--color-ink);
+  }
+
+  .fab-link,
+  .fab-close {
+    border-color: var(--color-ink);
+  }
+}
+
+/* ==================================================================
+   EDITORIAL CHAPTER SYSTEM (index.html chapters 01-04)
+
+   Chapters alternate a light ground and a deep navy ground. The light
+   ground is paper in the light theme and the raised panel colour in
+   night, so the alternation survives both themes instead of flipping
+   to white. The deep ground is the same navy in both themes and
+   re-points the colour tokens locally, so every semantic utility
+   inside it (text-ink, text-ink-muted, border-rule, text-accent)
+   resolves against the navy rather than against the page ground.
+   ================================================================== */
+@layer components {
+  /* Rhythm. The old 9.5rem band left a viewport of empty ground between
+     parts; a chapter should read as one composition, so the band is cut
+     to 5.5rem and the openers are paired with their body copy instead of
+     stacked above it. */
+  .chapter {
+    position: relative;
+    /* Horizontal clip for the decorative layers that bleed on purpose (the
+       report cover's bed of light reaches 16% past its frame). clip, never
+       hidden: #journey's rail is position: sticky, and a scroll container
+       on an ancestor would stop it sticking. clip creates none. */
+    overflow-x: clip;
+    padding-block: clamp(3.25rem, 5.6vw, 5.5rem);
+    /* The header is sticky, so an anchor jump must clear it. */
+    scroll-margin-top: 5rem;
+  }
+
+  .chapter-light {
+    background-color: var(--color-paper);
+  }
+
+  [data-theme="night"] .chapter-light {
+    background-color: var(--color-raised);
+  }
+
+  .chapter-deep {
+    background-color: var(--color-deep);
+    /* Local token overrides: everything inside reads against the cover's
+       near-black navy. Measured on #06103A: ink 18.4:1, muted 10.6:1,
+       accent 9.9:1. */
+    --color-paper: #06103A;
+    --color-raised: #10225A;
+    --color-ink: #FFFFFF;
+    --color-ink-muted: #B3C6E6;
+    --color-rule: #1E3370;
+    --color-accent: #6FC7FF;
+    --color-deep: #00051B;
+    color: #FFFFFF;
+  }
+
+  /* A track page opens with this deep band, and the bar floats over it
+     the way it floats over the homepage hero, so its content starts below
+     the bar rather than under it. Only the top changes: the band keeps
+     the chapter rhythm, not the hero's full height. */
+  #track-details {
+    padding-top: calc(var(--header-h) + clamp(2.25rem, 4.6vw, 4.5rem));
+  }
+
+  .wrap {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  /* A chapter's glow layer is absolutely positioned, so the content has to
+     be positioned too or the glow would paint over the type. */
+  .chapter > .wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Radial light so the navy is a lit ground, not a flat field: the
+     cover's royal #134182, one source top-left and a softer one
+     bottom-right. At its brightest it lifts the ground to about #0E2D65,
+     where the muted ink still holds 7.7:1 and the accent 7.1:1. */
+  .deep-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(42rem 30rem at 12% -10%, rgba(19, 65, 130, 0.62), transparent 70%),
+      radial-gradient(38rem 26rem at 96% 108%, rgba(19, 65, 130, 0.42), transparent 72%);
+  }
+
+  /* Chapter opener: index, eyebrow, display line, lede. */
+  .chapter-head {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 3.4vw, 3.25rem);
+  }
+
+  .chapter-head-tight {
+    margin-bottom: 0;
+  }
+
+  /* The opener and its body copy side by side: the single biggest cut in
+     chapter height, and it reads as one composition instead of two. */
+  .head-pair {
+    position: relative;
+    display: grid;
+    gap: 1.75rem;
+    margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+  }
+
+  @media (min-width: 900px) {
+    .head-pair {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      column-gap: clamp(3rem, 6vw, 5rem);
+      align-items: end;
+    }
+  }
+
+  .head-pair-body {
+    display: grid;
+    gap: 1rem;
+  }
+
+  /* ---------- The three strands meeting ---------- */
+  .meet {
+    position: relative;
+    margin-top: clamp(0.5rem, 1.5vw, 1.25rem);
+  }
+
+  .meet-band {
+    position: relative;
+    height: clamp(7rem, 11vw, 9rem);
+  }
+
+  .meet-band .helix {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .meet-quote {
+    margin: 0;
+    padding-top: 0.75rem;
+    text-align: center;
+  }
+
+  .meet-quote blockquote {
+    margin: 0 auto;
+    max-width: 46ch;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.0625rem, 2vw, 1.5rem);
+    line-height: 1.3;
+    letter-spacing: -0.018em;
+    color: var(--color-ink);
+  }
+
+  /* A short rule dropping out of the convergence point into the quote. */
+  .meet-quote::before {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 1.75rem;
+    margin: 0 auto 1.25rem;
+    background: linear-gradient(to bottom, var(--color-accent), transparent);
+  }
+
+  /* ---------- The three-strand motif ---------- */
+  .helix-strand {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .helix-strand-1 { opacity: 0.9; }
+  .helix-strand-2 { opacity: 0.6; }
+  .helix-strand-3 { opacity: 0.38; }
+
+  /* Drawn once, on load. js-on is set before first paint, so the strands
+     never flash in complete and then redraw; without script they are
+     simply already there. */
+  .js-on .helix-strand {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: helix-draw 2200ms cubic-bezier(0.33, 0.1, 0.2, 1) forwards;
+  }
+
+  .js-on .helix-strand-2 { animation-delay: 140ms; }
+  .js-on .helix-strand-3 { animation-delay: 280ms; }
+
+  /* [ 02 ] in the body face, sitting above the opener. */
+  .chapter-index {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-muted);
+  }
+
+  /* Tiny letterspaced label, preceded by a 6px square bullet. */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .eyebrow::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+  }
+
+  /* Second line of a two-tone display headline. */
+  .display-line {
+    display: block;
+  }
+
+  .lede {
+    max-width: 64ch;
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    color: var(--color-ink-muted);
+  }
+
+  .hairline {
+    height: 1px;
+    border: 0;
+    margin: 0;
+    background: var(--color-rule);
+  }
+
+  /* ---------- Actions ---------- */
+
+  /* The one primary action on the page: the report. It is the report
+     cover's solid royal "FINAL REPORT" pill, #0C49A0 with the cover's
+     near-white label #E7F4FE (7.6:1), the same on the homepage and on
+     every track page. */
+  .btn-primary {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.125rem 0.75rem;
+    padding: 1rem 1.75rem;
+    border: 1px solid #0C49A0;
+    /* A full pill at one line; on a phone, where the size note wraps to a
+       second line, the same radius keeps it a rounded pill, not a blob. */
+    border-radius: 1.75rem;
+    background: #0C49A0;
+    color: #E7F4FE;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 10px 26px -14px rgba(12, 73, 160, 0.8);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 120ms ease;
+  }
+
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    background: #1257B8;
+    border-color: #1257B8;
+    color: #FFFFFF;
+  }
+
+  /* On the near-black grounds a lighter royal edge keeps the pill's shape
+     legible (#2F6FD6 measures 4.3:1 against the night page). */
+  [data-theme="night"] .btn-primary,
+  .chapter-deep .btn-primary,
+  .chapter-hero .btn-primary {
+    border-color: #2F6FD6;
+  }
+
+  [data-theme="night"] .btn-primary:hover,
+  [data-theme="night"] .btn-primary:focus-visible,
+  .chapter-deep .btn-primary:hover,
+  .chapter-deep .btn-primary:focus-visible,
+  .chapter-hero .btn-primary:hover,
+  .chapter-hero .btn-primary:focus-visible {
+    border-color: #6FA3EC;
+  }
+
+  /* Instant feedback on pointer-down, not on release. */
+  .btn-primary:active {
+    transform: scale(0.985) translateY(1px);
+  }
+
+  .btn-quiet:active,
+  .rail-link:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+  }
+
+  .btn-note {
+    white-space: nowrap;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    opacity: 0.78;
+  }
+
+  /* Quiet secondary: a ruled link, never a second button. */
+  .btn-quiet {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.5rem;
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-rule);
+    transition: border-color 180ms ease, color 180ms ease;
+  }
+
+  .btn-quiet:hover,
+  .btn-quiet:focus-visible {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
+
+  .btn-quiet svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
+
+  /* Tiny uppercase rail link: hero furniture and cross-chapter jumps. */
+  .rail-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .rail-link:hover,
+  .rail-link:focus-visible {
+    color: var(--color-ink);
+  }
+
+  .rail-link svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex: none;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-ink-muted);
+  }
+
+  .tick-list {
+    display: grid;
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tick-list li {
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: start;
+    color: var(--color-ink-muted);
+  }
+
+  .tick-list svg {
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.4rem;
+    color: var(--color-accent);
+  }
+
+  /* One visible focus treatment for the editorial controls too. */
+  .btn-primary:focus-visible,
+  .btn-quiet:focus-visible,
+  .rail-link:focus-visible,
+  .hero-scroll:focus-visible,
+  .pin-step a:focus-visible,
+  .cover-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* ==================================================================
+   CHAPTER 01: HERO
+   ================================================================== */
+@layer components {
+  /* Three rows, not one stack: the programme stamp sits under the floating
+     bar, the proposition occupies the middle, the rail holds the floor.
+
+     The ground is the 2026 report cover's, measured from page 1: a
+     near-black royal navy (#00051B) everywhere outside the glow, with the
+     royal glow (#001445, #134182, a near-white #D4EDFF core) behind the
+     three-circle Venn. Dark in both themes. */
+  .chapter-hero {
+    position: relative;
+    scroll-margin-top: 5rem;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    /* hidden is only the fallback; see the @supports block below. */
+    overflow: hidden;
+    background: #00051B;
+    --color-paper: #00051B;
+    --color-ink: #FFFFFF;
+    --color-ink-muted: #C9D5F0;
+    --color-rule: rgba(255, 255, 255, 0.2);
+    --color-accent: #6FC7FF;
+    --color-deep: #001445;
+    color: #FFFFFF;
+  }
+
+  /* clip, not hidden: it clips the Venn's glow, which deliberately bleeds
+     past the edges, without making the hero a scroll container. */
+  @supports (overflow: clip) {
+    .chapter-hero {
+      overflow: clip;
+    }
+  }
+
+  /* The Venn: above the text on a phone, as on the cover; to the right of
+     it from 1024px (see .hero-main). */
+  .hero-venn {
+    position: relative;
+    width: min(100%, 25rem);
+    margin-inline: auto;
+    margin-bottom: clamp(1rem, 3vw, 2rem);
+  }
+
+  /* The cover's radial royal glow, centred on the circles, travelling with
+     the diagram wherever the layout puts it. At the distance where the
+     type can reach it the light is no brighter than #134182, on which
+     white measures 10:1, the muted ink 6.8:1 and the sky accent 5.4:1. */
+  .hero-venn::before {
+    content: "";
+    position: absolute;
+    left: 47.6%;
+    top: 60%;
+    width: 140%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgba(212, 237, 255, 0.5) 0%, #2466D2 13%, #1A55B0 25%, #134182 42%, #001445 64%, rgba(0, 20, 69, 0.55) 80%, rgba(0, 20, 69, 0) 100%);
+  }
+
+  .venn {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .venn-ring {
+    stroke-width: 5;
+  }
+
+  .venn-ring-i { stroke: #7EDFFF; }
+  .venn-ring-a { stroke: #FFFFFF; }
+  .venn-ring-g { stroke: #9CC4FF; }
+
+  /* The space all three share: the convex overlap tinted, the curved
+     triangle inside it glowing near-white, dashed chords and the three
+     meeting points, as on the cover. */
+  .venn-core-soft {
+    fill: rgba(212, 237, 255, 0.26);
+  }
+
+  .venn-core-fill {
+    fill: #D4EDFF;
+  }
+
+  .venn-chord {
+    stroke: #FFFFFF;
+    stroke-opacity: 0.6;
+    stroke-width: 2;
+    stroke-dasharray: 8 9;
+  }
+
+  .venn-core circle {
+    fill: #FFFFFF;
+  }
+
+  .venn-label {
+    font-family: var(--font-sans);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+  }
+
+  /* On a phone the diagram is about a third of its drawn size, so the
+     labels are set larger in its own units (about 10.5px on screen) and
+     tracked a little less to stay inside the diagram's frame. */
+  @media (max-width: 639.98px) {
+    .venn-label {
+      font-size: 34px;
+      letter-spacing: 0.16em;
+    }
+  }
+
+  .venn-label-i { fill: #7EDFFF; }
+  .venn-label-a { fill: #FFFFFF; }
+  .venn-label-g { fill: #9CC4FF; }
+
+  /* A gentle draw-in on load: the rings trace themselves, then the shared
+     space lights. Gated on js-on like the reveals, so without script, and
+     if the boot gives up, the diagram is simply there. */
+  .js-on .venn-ring {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: helix-draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  }
+
+  .js-on .venn-ring-a { animation-delay: 0.3s; }
+  .js-on .venn-ring-g { animation-delay: 0.45s; }
+
+  .js-on .venn-core,
+  .js-on .venn-core-soft {
+    opacity: 0;
+    animation: venn-light 0.9s ease 1.25s forwards;
+  }
+
+  /* The rows are grid items, and a grid item with auto inline margins
+     shrinks to its content and centres. That is what put the stamp in the
+     middle of the page and the headline at x=296 instead of on the content
+     edge. Full width, capped by .wrap's max-width, puts the stamp, the
+     headline, the rail and the lockup in the bar on one left edge. */
+  .chapter-hero > .wrap {
+    width: 100%;
+  }
+
+  /* The bar now floats over this row, so it clears the bar explicitly. */
+  /* Above the middle row, so the Venn's glow, which reaches up behind the
+     stamp on a phone, never paints over it. */
+  .hero-top {
+    position: relative;
+    z-index: 2;
+    padding-top: calc(var(--header-h) + clamp(1.25rem, 4vh, 2.75rem));
+  }
+
+  /* Programme stamp: the site's name, demoted to furniture now that the
+     headline carries a proposition instead. */
+  .hero-stamp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem 0.875rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .hero-stamp-a {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: #8FCCFA;
+  }
+
+  .hero-stamp-a::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+  }
+
+  .hero-stamp-b {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  .hero-stamp-b > span + span::before {
+    content: "·";
+    margin-right: 0.5rem;
+  }
+
+  .hero-main {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(1.5rem, 4vh, 3rem);
+  }
+
+  /* Wide enough that the longest headline line never wraps on one column:
+     at the 108px cap "Industry, academia" measures about 940px. */
+  .hero-body {
+    max-width: 62rem;
+  }
+
+  /* Desktop: the cover turned landscape. Text on the left on the shared
+     edge with the logo, the Venn large on the right inside its glow. The
+     headline steps down to fit its half ("Industry, academia" is about
+     8.2em, so 4.6vw, capped at 72px, keeps it inside the column) and, now
+     under 90px, takes the -0.03em display tracking. */
+  @media (min-width: 1024px) {
+    .hero-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      column-gap: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .hero-venn {
+      grid-column: 2;
+      grid-row: 1;
+      width: 100%;
+      max-width: 42rem;
+      margin: 0 0 0 auto;
+    }
+
+    .hero-body {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .hero-title {
+      font-size: clamp(3.25rem, 4.6vw, 4.5rem);
+      letter-spacing: -0.03em;
+    }
+  }
+
+  .hero-title {
+    color: #FFFFFF;
+    text-wrap: balance;
+  }
+
+  .hero-title-accent {
+    color: var(--color-accent);
+  }
+
+  .hero-lede {
+    margin-top: clamp(1.25rem, 2.4vw, 1.875rem);
+    max-width: 46ch;
+    font-size: 1.0625rem;
+    line-height: 1.62;
+    letter-spacing: 0;
+    color: #D3DDF2;
+  }
+
+  .hero-lede b {
+    font-weight: 600;
+    color: #FFFFFF;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin-top: clamp(1.5rem, 2.8vw, 2.25rem);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-lede {
+      font-size: 1.125rem;
+    }
+  }
+
+  /* The cover's four track chips: outlined navy pills under a hairline. */
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin: clamp(1.5rem, 2.6vw, 2.25rem) 0 0;
+    padding: clamp(1.25rem, 2.2vw, 1.75rem) 0 0;
+    list-style: none;
+    border-top: 1px solid rgba(111, 155, 230, 0.32);
+  }
+
+  .hero-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border: 1px solid #1F4C9A;
+    border-radius: 999px;
+    background: #0A2257;
+    color: #B3D6F3;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+  }
+
+  .hero-chip:hover,
+  .hero-chip:focus-visible {
+    border-color: #6FC7FF;
+    background: #0E2C6E;
+    color: #FFFFFF;
+  }
+
+  .hero-chip:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  /* Hero floor: a hairline rail carrying the two in-page jumps as 11px
+     typographic furniture, deliberately not a second pair of buttons. */
+  .hero-rail {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* A gradient hairline that starts and ends on the content measure, not a
+     rule drawn edge to edge across the frame. */
+  .hero-rail-inner::before {
+    content: "";
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.07) 72%, transparent);
+  }
+
+  /* The rail holds the scroll circle, the cover's own bottom line
+     ("DECEMBER 2026 · INDUSTRY-ACADEMIA-GOVERNMENT ROUNDTABLE") and the two
+     in-page jumps. Laid out as a grid on purpose at each width, so nothing
+     is ever left alone on a row by accident:
+       phone      the line on top, then the circle beside the two jumps
+                  stacked on a shared left edge;
+       tablet     the line on top, then the circle and both jumps;
+       desktop    one row: circle, line, and the jumps at the right. */
+  .hero-rail-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "note note"
+      "scroll j1"
+      "scroll j2";
+    align-items: center;
+    gap: 0.625rem 1rem;
+    padding-block: 1.125rem;
+  }
+
+  .hero-rail-inner > .hero-scroll { grid-area: scroll; margin-right: 0; }
+  .hero-rail-inner > .hero-rail-note { grid-area: note; }
+  .hero-rail-inner > :nth-child(3) { grid-area: j1; justify-self: start; }
+  .hero-rail-inner > :nth-child(4) { grid-area: j2; justify-self: start; }
+
+  @media (min-width: 640px) {
+    .hero-rail-inner {
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      grid-template-areas:
+        "note note note note"
+        "scroll . j1 j2";
+      column-gap: 2rem;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .hero-rail-inner {
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      grid-template-areas: "scroll note j1 j2";
+    }
+  }
+
+  .hero-rail-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8BBDE7;
+  }
+
+  .hero-scroll {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-right: auto;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    color: #FFFFFF;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .hero-scroll:hover,
+  .hero-scroll:focus-visible {
+    border-color: var(--color-accent);
+    background: rgba(111, 199, 255, 0.14);
+  }
+
+  .hero-scroll svg {
+    width: 1rem;
+    height: 1rem;
+    animation: hero-nudge 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes venn-light {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hero-nudge {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(2px); }
+}
+
+/* The strands draw themselves in once. pathLength="1" on every path means
+   one dash length covers any viewBox, so the two renderings share this. */
+@keyframes helix-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll svg {
+    animation: none;
+  }
+
+  .hero-scroll {
+    transition: none;
+  }
+
+  /* Asked for less motion: the strands are simply already drawn, and
+     the Venn simply appears. */
+  .js-on .helix-strand,
+  .js-on .venn-ring {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .js-on .venn-core,
+  .js-on .venn-core-soft {
+    opacity: 1;
+    animation: none;
+  }
+
+  .hero-chip {
+    transition: none;
+  }
+}
+
+/* Printing must not catch the strands or the Venn mid-draw. */
+@media print {
+  .js-on .helix-strand,
+  .js-on .venn-ring {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .js-on .venn-core,
+  .js-on .venn-core-soft {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* ==================================================================
+   CHAPTER 02: THE REPORT (cover spread)
+   ================================================================== */
+@layer components {
+  .cover-spread {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4.5rem);
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .cover-spread {
+      grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+      column-gap: clamp(3rem, 6vw, 5.5rem);
+    }
+  }
+
+  /* The glow sits on the frame, not the card, so it is painted before the
+     card's own background instead of behind the whole section. */
+  .cover-frame {
+    position: relative;
+  }
+
+  .cover-frame::before {
+    content: "";
+    position: absolute;
+    left: -16%;
+    right: -16%;
+    top: -12%;
+    height: 86%;
+    pointer-events: none;
+    /* Lighter on paper, where a strong blue bloom would read as dirt, and
+       stronger on the night ground, where it is the only light source.
+       Both are the cover's royal family rather than the accent, so the
+       bloom matches the cover it sits behind; night keeps its 34%. */
+    background: radial-gradient(58% 50% at 50% 50%, rgba(19, 65, 130, 0.17), transparent 72%);
+  }
+
+  [data-theme="night"] .cover-frame::before {
+    background: radial-gradient(58% 50% at 50% 50%, color-mix(in srgb, #2F6FD6 34%, transparent), transparent 72%);
+  }
+
+  .cover-link {
+    display: block;
+    position: relative;
+    max-width: 23rem;
+    padding: 0.75rem;
+    border: 1px solid var(--color-rule);
+    background: var(--color-raised);
+    text-decoration: none;
+    /* The report is the page's one errand, so its cover is the one card
+       with real depth: a soft bed of light under it, a lifted shadow. */
+    box-shadow:
+      0 1px 2px color-mix(in srgb, var(--color-deep) 10%, transparent),
+      0 18px 40px -16px color-mix(in srgb, var(--color-deep) 30%, transparent);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 320ms ease, box-shadow 320ms ease;
+  }
+
+  .cover-link:hover,
+  .cover-link:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--color-accent);
+    box-shadow:
+      0 1px 2px color-mix(in srgb, var(--color-deep) 12%, transparent),
+      0 26px 54px -18px color-mix(in srgb, var(--color-deep) 38%, transparent);
+  }
+
+  [data-theme="night"] .cover-link {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.05) inset,
+      0 22px 48px -18px rgba(0, 0, 0, 0.7);
+  }
+
+  .cover-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  [data-theme="night"] .cover-link {
+    background: #0E1D4D;
+  }
+
+  .cover-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .report-title {
+    margin-top: 1.75rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+    letter-spacing: -0.026em;
+    line-height: 1.1;
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .report-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin-top: 2.25rem;
+  }
+
+  /* Feedback is the step after the report, not a rival to it. */
+  .followon {
+    margin-top: clamp(2.25rem, 3.6vw, 3.25rem);
+    padding-top: clamp(1.75rem, 2.8vw, 2.5rem);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .followon-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 900px) {
+    .followon-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(3rem, 6vw, 5rem);
+    }
+  }
+
+  .step-label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .step-label b {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cover-link {
+      transition: none;
+    }
+
+    .cover-link:hover,
+    .cover-link:focus-visible {
+      transform: none;
+    }
+  }
+}
+
+/* ==================================================================
+   CHAPTER 03: WHAT THIS IS (three editorial columns)
+   ================================================================== */
+@layer components {
+  .col-grid {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .col-item {
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  @media (min-width: 820px) {
+    .col-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: clamp(2rem, 4vw, 3.5rem);
+      /* One continuous line under all three, so the strands below read as
+         leaving the columns rather than starting from nowhere. */
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .col-item {
+      padding-block: 2rem;
+      border-bottom: 0;
+    }
+  }
+
+  .col-num {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.14em;
+    color: var(--color-accent);
+  }
+
+  .col-name {
+    margin-top: 1rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    letter-spacing: -0.026em;
+    line-height: 1.05;
+  }
+
+  .col-body {
+    margin-top: 0.875rem;
+    color: var(--color-ink-muted);
+  }
+
+  .split {
+    display: grid;
+    gap: 2.25rem;
+    margin-top: clamp(2.25rem, 3.6vw, 3.25rem);
+  }
+
+  @media (min-width: 900px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(3rem, 6vw, 5rem);
+    }
+  }
+
+  .split h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .split p {
+    margin-top: 1rem;
+    max-width: 58ch;
+    color: var(--color-ink-muted);
+  }
+
+  .split .tick-list {
+    margin-top: 1.25rem;
+  }
+}
+
+/* ==================================================================
+   CHAPTER 04: HOW IT WAS MADE (scroll-pinned three-stage module)
+
+   Without script every panel is simply visible and the rail is a plain
+   index, so no stage is ever unreachable. js/site.js adds .pin-on to
+   the module only once its observer is wired, and only then does the
+   rail dim the stages the visitor is not reading.
+   ================================================================== */
+@layer components {
+  .pinned {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  @media (min-width: 1000px) {
+    .pinned {
+      grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+      column-gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+
+    .pin-rail {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
+
+  .pin-counter {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-rule);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.14em;
+    color: var(--color-ink-muted);
+  }
+
+  .pin-counter b {
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .pin-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pin-step a {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 0.875rem;
+    padding-block: 1.125rem;
+    border-bottom: 1px solid var(--color-rule);
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 320ms ease, color 180ms ease;
+  }
+
+  .pin-num {
+    padding-top: 0.3125rem;
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .pin-name {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.375rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .pin-go {
+    display: inline-flex;
+    margin-top: 0.625rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .pin-note {
+    display: block;
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+  }
+
+  /* Opt-in de-emphasis, only once the observer is running. Opacity is the
+     wrong lever here: an 11px .pin-num dimmed even to 0.6 measures about
+     2.75:1. So the token colour moves instead and every state stays at
+     full opacity, which keeps the non-current steps readable. */
+  .pin-on .pin-step a {
+    color: var(--color-ink-muted);
+  }
+
+  .pin-on .pin-step .pin-num,
+  .pin-on .pin-step .pin-go {
+    color: var(--color-ink-muted);
+  }
+
+  .pin-on .pin-step.is-current a,
+  .pin-on .pin-step a:hover,
+  .pin-on .pin-step a:focus-visible {
+    color: var(--color-ink);
+  }
+
+  .pin-on .pin-step.is-current .pin-num,
+  .pin-on .pin-step.is-current .pin-go,
+  .pin-on .pin-step a:hover .pin-num,
+  .pin-on .pin-step a:focus-visible .pin-num {
+    color: var(--color-accent);
+  }
+
+  .pin-on .pin-step.is-current {
+    box-shadow: inset 2px 0 0 var(--color-accent);
+  }
+
+  .pin-on .pin-step.is-current a {
+    padding-left: 0.875rem;
+  }
+
+  .pin-panels {
+    display: grid;
+    gap: clamp(2.5rem, 4.5vw, 3.75rem);
+  }
+
+  /* Each stage is one composition: media on one side, the reading on the
+     other, rather than a tall column of media stacked over text. This is
+     what halves the chapter's height. */
+  .pin-panel {
+    display: grid;
+    gap: 1.75rem;
+    scroll-margin-top: 6rem;
+  }
+
+  @media (min-width: 1180px) {
+    .pin-panel {
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+      column-gap: clamp(2rem, 3vw, 3rem);
+      align-items: start;
+    }
+  }
+
+  /* Capped even when the panel is a single column, so a 16:9 still and a
+     16:9 video plate stacked cannot run to 600px each and push the stage
+     a screen and a half tall. Below 1180px this is what keeps the chapter
+     from going back to its old height. */
+  .pin-media {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+    max-width: 34rem;
+  }
+
+  .pin-copy > :first-child,
+  .pin-aside > :first-child {
+    margin-top: 0;
+  }
+
+  .pin-figure {
+    display: block;
+    margin: 0;
+    border: 1px solid var(--color-rule);
+    background: var(--color-raised);
+  }
+
+  .pin-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .pin-title {
+    margin-top: 0.875rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    letter-spacing: -0.026em;
+    line-height: 1.05;
+  }
+
+  .pin-body {
+    margin-top: 1rem;
+    max-width: 62ch;
+    color: var(--color-ink-muted);
+  }
+
+  .video-block {
+    margin-top: 2rem;
+  }
+
+  /* Inside the media column the grid supplies the rhythm. */
+  .pin-media .video-block,
+  .pin-media .video-caption {
+    margin-top: 0;
+  }
+
+  .pin-panel .tick-list {
+    margin-top: 1.75rem;
+  }
+
+  /* Click-to-play video plate (js/site.js swaps the link for an iframe). */
+  .video-plate {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--color-rule);
+    background: #000;
+  }
+
+  .video-plate > a {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  .video-plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 320ms ease, filter 320ms ease;
+  }
+
+  .video-plate > a:hover img,
+  .video-plate > a:focus-visible img {
+    transform: scale(1.02);
+    filter: brightness(1.08);
+  }
+
+  .play-badge {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .play-badge span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #06103A;
+    transition: transform 320ms ease;
+  }
+
+  .video-plate > a:hover .play-badge span,
+  .video-plate > a:focus-visible .play-badge span {
+    transform: scale(1.06);
+  }
+
+  .play-badge svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: 0.1875rem;
+  }
+
+  .video-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.875rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-muted);
+  }
+
+  .video-caption a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .video-caption a:hover,
+  .video-caption a:focus-visible {
+    text-decoration: underline;
+  }
+
+  .stage-note {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-accent);
+  }
+
+  .stage-note-head {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .stage-note-head svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+  }
+
+  .stage-note-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 1.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pin-step a,
+    .video-plate img,
+    .play-badge span {
+      transition: none;
+    }
+
+    .video-plate > a:hover img,
+    .video-plate > a:focus-visible img {
+      transform: none;
+    }
+
+    .video-plate > a:hover .play-badge span,
+    .video-plate > a:focus-visible .play-badge span {
+      transform: none;
+    }
+  }
+}
+
+/* The .scroll-smooth utility on <html> is motion too. Unlayered, so this
+   beats the utility layer whatever its specificity. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* === Chapters 05-08 (Task 6) === */
+/* Tracks index and the 2026 gallery (05), Evidence figures and photo
+   mosaics (06), Committee and the Section snapshot band (07). Semantic
+   tokens only: chapter-deep re-points them locally, so the same rules
+   read correctly on the navy and on the light ground in both themes.
+   Layered as components so Tailwind utilities (the "hidden" that
+   js/site.js toggles on tab panels) still win. */
+@layer components {
+  /* ---------- 05: the numbered track index ---------- */
+  .track-index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .track-row {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) 1.5rem;
+    column-gap: 1rem;
+    align-items: baseline;
+    padding-block: 1.375rem;
+    border-top: 1px solid var(--color-rule);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .track-num {
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-muted);
+  }
+
+  .track-text {
+    display: grid;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+
+  .track-name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 2.9vw, 2.375rem);
+    line-height: 1.08;
+    letter-spacing: -0.026em;
+    transition: color 180ms ease;
+  }
+
+  .track-line {
+    max-width: 60ch;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--color-ink-muted);
+  }
+
+  .track-go {
+    align-self: center;
+    color: var(--color-ink-muted);
+    transition: color 180ms ease, transform 180ms ease;
+  }
+
+  .track-go svg {
+    display: block;
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  @media (min-width: 900px) {
+    .track-row {
+      grid-template-columns: 4rem minmax(0, 1fr) 2.5rem;
+      padding-block: 1.75rem;
+    }
+
+    .track-text {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      column-gap: clamp(2rem, 4vw, 4rem);
+      align-items: baseline;
+    }
+  }
+
+  .track-row:hover .track-name,
+  .track-row:focus-visible .track-name,
+  .track-row:hover .track-go,
+  .track-row:focus-visible .track-go {
+    color: var(--color-accent);
+  }
+
+  .track-row:hover .track-go,
+  .track-row:focus-visible .track-go {
+    transform: translateX(4px);
+  }
+
+  .track-row:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  /* ---------- 05: the four-tab 2026 gallery ---------- */
+  .gallery {
+    margin-top: clamp(3.5rem, 6vw, 5.5rem);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .gallery-head {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .gallery-head .eyebrow {
+    margin-bottom: 1.125rem;
+  }
+
+  @media (min-width: 900px) {
+    .gallery-head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(3rem, 6vw, 5rem);
+      align-items: end;
+    }
+  }
+
+  .gallery-lede {
+    max-width: 60ch;
+    color: var(--color-ink-muted);
+  }
+
+  .tab-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .tab-btn {
+    padding: 0.75rem 1.125rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--color-ink-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+    transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .tab-btn:hover {
+    color: var(--color-ink);
+    border-color: var(--color-ink-muted);
+  }
+
+  .tab-btn[aria-selected="true"] {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-deep);
+  }
+
+  .tab-btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  /* With no script every panel stays open, so they need air between
+     them; with script only one shows and the gap is not needed. */
+  .gallery-panel + .gallery-panel {
+    margin-top: 2.5rem;
+  }
+
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 1.125rem;
+  }
+
+  .panel-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  /* ---------- Photo mosaics (05 and 06) ----------
+     Row height is derived from the column width through the wrapper's
+     inline size, so every cell keeps its ratio and the lead frames span
+     whole cells exactly. Small source files only ever get single cells. */
+  .gallery-panel,
+  .evidence-2025,
+  .evidence-past {
+    container-type: inline-size;
+  }
+
+  .mosaic {
+    --cols: 2;
+    --gap: 0.5rem;
+    --ratio: 0.6667;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    grid-auto-rows: calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols) * var(--ratio));
+    grid-auto-flow: dense;
+    gap: var(--gap);
+  }
+
+  .mosaic img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    object-fit: cover;
+    border-radius: 2px;
+    background-color: var(--color-rule);
+    cursor: zoom-in;
+    transition: opacity 200ms ease;
+  }
+
+  .mosaic img:hover {
+    opacity: 0.88;
+  }
+
+  @media (min-width: 640px) {
+    .mosaic {
+      --cols: 3;
+      --gap: 0.625rem;
+    }
+  }
+
+  /* Six landscape frames: one lead, five singles. On a phone the last
+     frame leads too, so the grid closes square. */
+  .mosaic-6 > :first-child,
+  .mosaic-6 > :last-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  @media (min-width: 640px) {
+    .mosaic-6 > :last-child {
+      grid-column: auto;
+      grid-row: auto;
+    }
+  }
+
+  /* Power & Energy: files near 940px, so equal small cells only. */
+  .mosaic-even {
+    --ratio: 0.8;
+  }
+
+  .mosaic-even .m-tall {
+    object-position: center 35%;
+  }
+
+  /* Biomedical: six portrait frames as a strip of small cells. */
+  .mosaic-portrait {
+    --ratio: 1.35;
+  }
+
+  @media (min-width: 1024px) {
+    .mosaic-portrait {
+      --cols: 6;
+    }
+  }
+
+  /* Twelve frames: two leads on a wide screen, one below that. */
+  .mosaic-12 .m-a,
+  .mosaic-12 > :last-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  @media (min-width: 640px) {
+    .mosaic-12 > :last-child {
+      grid-column: auto;
+      grid-row: auto;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .mosaic-12 {
+      --cols: 6;
+    }
+
+    .mosaic-12 .m-a {
+      grid-column: 1 / span 2;
+      grid-row: 1 / span 2;
+    }
+
+    .mosaic-12 .m-b {
+      grid-column: 5 / span 2;
+      grid-row: 2 / span 2;
+    }
+  }
+
+  /* ---------- 06: figures on a hairline grid ---------- */
+  .figures {
+    display: grid;
+    margin-bottom: clamp(2rem, 3.5vw, 3rem);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .figure {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 1rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .figure-num {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.75rem, 7.2vw, 6.5rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+  }
+
+  .figure-label {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--color-ink-muted);
+  }
+
+  @media (min-width: 720px) {
+    .figures {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .figure {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 1rem;
+      padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2.4vw, 2rem) clamp(1.5rem, 2.6vw, 2.25rem);
+      border-bottom: 0;
+    }
+
+    .figure + .figure {
+      border-left: 1px solid var(--color-rule);
+    }
+
+    .figure:first-child {
+      padding-left: 0;
+    }
+  }
+
+  /* 7.2vw passes 90px at 1250px; tighten from there. */
+  @media (min-width: 1250px) {
+    .figure-num {
+      letter-spacing: -0.038em;
+    }
+  }
+
+  .evidence-past {
+    margin-top: clamp(3.5rem, 6vw, 5.5rem);
+    padding-top: clamp(2.5rem, 4vw, 3.5rem);
+    border-top: 1px solid var(--color-rule);
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* ---------- 07: committee ---------- */
+  .people-group + .people-group {
+    margin-top: clamp(2.5rem, 4vw, 3.5rem);
+  }
+
+  .group-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .group-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--color-rule);
+  }
+
+  .people {
+    display: grid;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 720px) {
+    .people {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .people {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .person {
+    display: grid;
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+    column-gap: 1.125rem;
+    align-items: start;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  @media (min-width: 1080px) {
+    .person {
+      grid-template-columns: 6rem minmax(0, 1fr);
+      column-gap: 1.25rem;
+    }
+  }
+
+  .person-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 2px;
+    background-color: var(--color-rule);
+  }
+
+  .person-text {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .person-name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+  }
+
+  .person-role {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-accent);
+  }
+
+  .person-org {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--color-ink-muted);
+  }
+
+  .person-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-self: start;
+    max-width: 100%;
+    margin-top: 0.75rem;
+    padding-block: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid var(--color-rule);
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+
+  .person-mail svg {
+    flex: none;
+    width: 0.9375rem;
+    height: 0.9375rem;
+    color: var(--color-accent);
+  }
+
+  .person-mail:hover,
+  .person-mail:focus-visible {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
+
+  .person-mail:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  /* The follow-on to the committee: a ruled row, not a boxed card. */
+  .contact-cta {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(3rem, 5vw, 4.5rem);
+    padding-block: clamp(1.75rem, 3vw, 2.5rem);
+    border-top: 1px solid var(--color-rule);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  @media (min-width: 900px) {
+    .contact-cta {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 3rem;
+    }
+
+    .contact-cta .report-actions {
+      margin-top: 0;
+    }
+  }
+
+  .contact-cta-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+    line-height: 1.15;
+    letter-spacing: -0.022em;
+    color: var(--color-ink);
+  }
+
+  .contact-cta-body {
+    margin-top: 0.5rem;
+    max-width: 56ch;
+    color: var(--color-ink-muted);
+  }
+
+  /* ---------- 07: the Section snapshot, a quieter band ---------- */
+  .snapshot-band {
+    background-color: var(--color-deep);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .snapshot {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  @media (min-width: 1024px) {
+    .snapshot {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      column-gap: clamp(3rem, 6vw, 5rem);
+    }
+  }
+
+  .snapshot-intro {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+  }
+
+  .snapshot-title {
+    margin-top: 0.25rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+    line-height: 1.1;
+    letter-spacing: -0.024em;
+    color: var(--color-ink);
+  }
+
+  .snapshot-lede {
+    color: var(--color-ink);
+  }
+
+  .snapshot-note {
+    font-size: 0.9375rem;
+    color: var(--color-ink-muted);
+  }
+
+  .snapshot-figures {
+    display: grid;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  @media (min-width: 640px) {
+    .snapshot-figures {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .snapshot-figure + .snapshot-figure {
+      padding-left: clamp(1.25rem, 3vw, 2rem);
+      border-left: 1px solid var(--color-rule);
+    }
+  }
+
+  .snapshot-figure {
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .snapshot-num {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.5rem, 4.6vw, 3.75rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--color-accent);
+  }
+
+  .snapshot-label {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .snapshot-desc {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+  }
+
+  .ecosystem {
+    margin-top: 2rem;
+  }
+
+  .ecosystem-title {
+    margin-bottom: 1.25rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .ecosystem-cols {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .ecosystem-cols {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    /* The second column continues the first list; its heading only
+       holds the row so the lists line up, as before. */
+    .ecosystem-cont {
+      visibility: hidden;
+    }
+  }
+
+  .ecosystem-head {
+    margin-bottom: 0.625rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-ink);
+  }
+
+  .ecosystem-list {
+    display: grid;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track-name,
+    .track-go,
+    .tab-btn,
+    .mosaic img,
+    .person-mail {
+      transition: none;
+    }
+
+    .track-row:hover .track-go,
+    .track-row:focus-visible .track-go {
+      transform: none;
+    }
+  }
+}
