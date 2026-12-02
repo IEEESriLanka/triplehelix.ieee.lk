@@ -7,9 +7,14 @@ import { readFileSync } from 'node:fs';
 import { extractInventory } from '../scripts/content-inventory.mjs';
 
 // The user's "Outcome Report" Drive folder, which holds the 2026 final report
-// PDF. It replaced the 2026 file link below at the user's request.
+// PDF. It replaced both 2026 file links below at the user's request: the
+// original one, and the interim one PR #7 put on main.
 const REPORT_2026_FOLDER = 'https://drive.google.com/drive/folders/1ejK6s82bJX9XwZi_JZZU6JoBK9e7AbCC?usp=sharing';
-const REPLACED_2026_FILE_ID = '1ZCr9_LjnJEN6ODx-PsG8o884ja-OKd1E';
+const REPLACED_2026_FILE_IDS = [
+  '1ZCr9_LjnJEN6ODx-PsG8o884ja-OKd1E', // the original 2026 file link
+  '12fyi-fo4KUkJlz95SfD2QnZy9r3hxZVw', // PR #7's interim file link on main
+];
+const PAGES = ['index.html', 'computing.html', 'electronics.html', 'power-energy.html', 'telecommunications.html', 'biomed.html'];
 // A different document: the 2025 report, behind the track pages' button.
 const REPORT_2025_ID = '1tBEUuG_5ZCPmpTQt3VJMpWWV-VPZub0K';
 
@@ -24,8 +29,12 @@ test('index.html links the 2026 report mirror to the Outcome Report Drive folder
   assert.match(a, /\sclass="btn-quiet"/);
 });
 
-test('the replaced 2026 Drive file link is gone from index.html', () => {
-  assert.ok(!live('index.html').includes(REPLACED_2026_FILE_ID), 'the old file ID must not come back');
+test('neither replaced 2026 Drive file link appears on any page', () => {
+  for (const page of PAGES) {
+    for (const id of REPLACED_2026_FILE_IDS) {
+      assert.ok(!live(page).includes(id), `${page} must not carry the replaced file ID ${id}`);
+    }
+  }
 });
 
 test('the 2025 report link stays where it was, and never on index.html', () => {

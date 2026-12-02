@@ -1,13 +1,6 @@
 [
   {
     "page": "index.html",
-    "kind": "hrefs",
-    "value": "https://drive.google.com/file/d/1ZCr9_LjnJEN6ODx-PsG8o884ja-OKd1E/view?usp=sharing",
-    "count": 1,
-    "reason": "Replaced at the user's request with the new \"Outcome Report\" Google Drive folder, https://drive.google.com/drive/folders/1ejK6s82bJX9XwZi_JZZU6JoBK9e7AbCC?usp=sharing, which holds the same 2026 final report PDF (IEEE-Triple-Helix-Sri-Lanka-2026-Final-Report.pdf). Same button, same label (\"View on Google Drive\"), same target and rel; only the destination changed. The 2025 report link (1tBEUuG_...) on the track pages is a different document and is untouched. tests/reportLinks.test.mjs pins the new link on the live page."
-  },
-  {
-    "page": "index.html",
     "kind": "text",
     "value": "Launching the final consolidated outcome report with policymakers.",
     "count": 1,
@@ -519,16 +512,9 @@
   },
   {
     "page": "index.html",
-    "kind": "text",
-    "value": "23",
+    "kind": "hrefs",
+    "value": "https://drive.google.com/file/d/12fyi-fo4KUkJlz95SfD2QnZy9r3hxZVw/view?usp=sharing",
     "count": 1,
-    "reason": "Section snapshot figure updated on main by PR #7: University Student Branches is now 24, not 23. The coordinator directed the new value; the baseline predates PR #7 and is being regenerated from main at merge, after which this waiver is unnecessary."
-  },
-  {
-    "page": "index.html",
-    "kind": "text",
-    "value": "486k+",
-    "count": 1,
-    "reason": "Section snapshot figure updated on main by PR #7: Global Members is now 500k+, not 486k+. The coordinator directed the new value; the baseline predates PR #7 and is being regenerated from main at merge, after which this waiver is unnecessary."
+    "reason": "PR #7 on main switched the 2026 report mirror to this Drive file. After that, the user supplied the Outcome Report Drive folder, which holds the 2026 final report, and asked for it to be used instead. The folder link replaces this one."
   }
 ]
