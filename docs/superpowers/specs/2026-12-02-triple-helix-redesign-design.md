@@ -99,8 +99,10 @@ Things that would make this a failure even if it technically shipped:
   "IEEE | Sri Lanka Section" horizontal lockup. It is copied into
   `res/images/logo/ieee-sl-logo-horizontal.png` as part of this work. The stacked
   lockups already in `res/` are not substitutes and are left alone.
-- **Two Google Drive files are in play, and they are different documents.**
-  `1ZCr9_Lj...` is the 2026 final report. `1tBEUuG_...`, behind the "Download Report"
+- **Two Google Drive links are in play, and they are different documents.**
+  `1ejK6s82...` is a Drive folder ("Outcome Report") holding the 2026 final report; it
+  replaced the earlier 2026 file link `1ZCr9_Lj...` at the user's request (2026-12-02).
+  `1tBEUuG_...`, behind the "Download Report"
   button on all five track pages, is the 2025 report. Both are kept, with the 2026 report
   as the primary action and the 2025 one relabelled so it is obvious which is which.
 - The IEEE Sri Lanka Section brand guidelines name Formata, Calibri and Open Sans for

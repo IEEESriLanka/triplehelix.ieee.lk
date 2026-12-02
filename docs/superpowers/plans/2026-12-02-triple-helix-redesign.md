@@ -20,7 +20,7 @@
 - Theme attribute is `data-theme` on `<html>`, values exactly `light` and `night`. The night variant selector is `@custom-variant night (&:where([data-theme="night"], [data-theme="night"] *))`.
 - Palette tokens, exact values: `--color-paper` `#FAFAF9`/`#080C14`, `--color-raised` `#FFFFFF`/`#0F1724`, `--color-ink` `#0A0A0A`/`#F4F6F8`, `--color-ink-muted` `#55606E`/`#9BA7B6`, `--color-rule` `#E2E5E9`/`#1C2736`, `--color-accent` `#00629B`/`#00A3E0`, `--color-deep` `#00385E` in both.
 - No new factual claims. Copy is reused, re-cut, or corrected in tense only where the spec records the national roundtable as having happened. `biomed.html` is the sole exception and every statement on it traces to the final report PDF.
-- `1ZCr9_LjnJEN6ODx-PsG8o884ja-OKd1E` is the **2026** report on Drive. `1tBEUuG_5ZCPmpTQt3VJMpWWV-VPZub0K` is the **2025** report. Never conflate them.
+- `1ejK6s82bJX9XwZi_JZZU6JoBK9e7AbCC` is a Drive **folder** ("Outcome Report") holding the **2026** final report PDF. Link it verbatim as `https://drive.google.com/drive/folders/1ejK6s82bJX9XwZi_JZZU6JoBK9e7AbCC?usp=sharing`. It replaced the earlier 2026 file link `1ZCr9_LjnJEN6ODx-PsG8o884ja-OKd1E` at the user's request, so never reintroduce that one (`tests/reportLinks.test.mjs` fails if it comes back). `1tBEUuG_5ZCPmpTQt3VJMpWWV-VPZub0K` is the **2025** report. Never conflate them.
 - Remove from all six pages: the `cdn.tailwindcss.com` script, `js/tailwinf.config.js`, and every `unpkg.com/lucide` script and `data-lucide` attribute.
 - Preserve on all six pages: canonical, Open Graph, Twitter card, JSON-LD, favicons, webmanifest links.
 - No em dashes in any prose written into the repo.

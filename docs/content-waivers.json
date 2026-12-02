@@ -1,6 +1,13 @@
 [
   {
     "page": "index.html",
+    "kind": "hrefs",
+    "value": "https://drive.google.com/file/d/1ZCr9_LjnJEN6ODx-PsG8o884ja-OKd1E/view?usp=sharing",
+    "count": 1,
+    "reason": "Replaced at the user's request with the new \"Outcome Report\" Google Drive folder, https://drive.google.com/drive/folders/1ejK6s82bJX9XwZi_JZZU6JoBK9e7AbCC?usp=sharing, which holds the same 2026 final report PDF (IEEE-Triple-Helix-Sri-Lanka-2026-Final-Report.pdf). Same button, same label (\"View on Google Drive\"), same target and rel; only the destination changed. The 2025 report link (1tBEUuG_...) on the track pages is a different document and is untouched. tests/reportLinks.test.mjs pins the new link on the live page."
+  },
+  {
+    "page": "index.html",
     "kind": "text",
     "value": "Launching the final consolidated outcome report with policymakers.",
     "count": 1,
