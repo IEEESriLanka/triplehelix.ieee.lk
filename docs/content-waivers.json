@@ -103,5 +103,33 @@
     "value": "res/images/2025/rt25-02.jpg",
     "count": 1,
     "reason": "The hero photo moved from a CSS background layer to a real <img>, so it can be preloaded with fetchpriority=high and sized; the same file, res/images/2025/rt25-02.jpg, is still what the hero shows."
+  },
+  {
+    "page": "index.html",
+    "kind": "attrs",
+    "value": "aria-label|Previous photos",
+    "count": 2,
+    "reason": "The 2025 and 2024 photo carousels are replaced by static photo mosaics, as the design spec directs for chapter 06 (the carousels also overflowed the viewport on phones). Every photo, src and alt from both carousels is still on the page and still opens in the lightbox; only the carousel arrow buttons, and so their labels, are gone because there is nothing left to page through."
+  },
+  {
+    "page": "index.html",
+    "kind": "attrs",
+    "value": "aria-label|Next photos",
+    "count": 2,
+    "reason": "The 2025 and 2024 photo carousels are replaced by static photo mosaics, as the design spec directs for chapter 06 (the carousels also overflowed the viewport on phones). Every photo, src and alt from both carousels is still on the page and still opens in the lightbox; only the carousel arrow buttons, and so their labels, are gone because there is nothing left to page through."
+  },
+  {
+    "page": "index.html",
+    "kind": "text",
+    "value": "23",
+    "count": 1,
+    "reason": "Section snapshot figure updated on main by PR #7: University Student Branches is now 24, not 23. The coordinator directed the new value; the baseline predates PR #7 and is being regenerated from main at merge, after which this waiver is unnecessary."
+  },
+  {
+    "page": "index.html",
+    "kind": "text",
+    "value": "486k+",
+    "count": 1,
+    "reason": "Section snapshot figure updated on main by PR #7: Global Members is now 500k+, not 486k+. The coordinator directed the new value; the baseline predates PR #7 and is being regenerated from main at merge, after which this waiver is unnecessary."
   }
 ]
