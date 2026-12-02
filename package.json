@@ -1,0 +1,13 @@
+{
+  "name": "triplehelix-ieee-lk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "content-check": "node scripts/content-check.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4",
+    "tailwindcss": "^4"
+  }
+}

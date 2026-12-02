@@ -1,0 +1,75 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const PAGES = [
+  'index.html',
+  'computing.html',
+  'electronics.html',
+  'power-energy.html',
+  'telecommunications.html',
+  'biomed.html',
+];
+
+const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'", '&nbsp;': ' ', '&#39;': "'" };
+
+function decode(s) {
+  return s.replace(/&(?:amp|lt|gt|quot|apos|nbsp|#39);/g, (m) => ENTITIES[m]);
+}
+
+const normalise = (s) => decode(s).replace(/\s+/g, ' ').trim();
+
+// A tag: '<' + name, then attributes whose quoted values may contain '>'.
+const TAG = /<[a-zA-Z!\/?][^>"']*(?:(?:"[^"]*"|'[^']*')[^>"']*)*>/g;
+const ATTR = /\s(href|src|alt)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi;
+
+export function extractInventory(html) {
+  const cleaned = html
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, '');
+
+  const out = { text: [], hrefs: [], srcs: [], alts: [] };
+  const bucket = { href: out.hrefs, src: out.srcs, alt: out.alts };
+
+  for (const tag of cleaned.match(TAG) ?? []) {
+    for (const m of tag.matchAll(ATTR)) {
+      const value = decode(m[2] ?? m[3] ?? m[4] ?? '').trim();
+      if (value) bucket[m[1].toLowerCase()].push(value);
+    }
+  }
+
+  for (const chunk of cleaned.replace(TAG, '\u0000').split('\u0000')) {
+    const t = normalise(chunk);
+    if (t) out.text.push(t);
+  }
+  return out;
+}
+
+export function inventoryPages(readPage) {
+  const pages = {};
+  for (const page of PAGES) pages[page] = extractInventory(readPage(page));
+  return pages;
+}
+
+function main(argv) {
+  const arg = (name) => {
+    const i = argv.indexOf(name);
+    return i === -1 ? undefined : argv[i + 1];
+  };
+  const ref = arg('--from-git');
+  const outPath = arg('--out');
+  const readPage = ref
+    ? (p) => execFileSync('git', ['show', `${ref}:${p}`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+    : (p) => readFileSync(p, 'utf8');
+  const json = JSON.stringify({ pages: inventoryPages(readPage) }, null, 2) + '\n';
+  if (outPath) {
+    mkdirSync(dirname(resolve(outPath)), { recursive: true });
+    writeFileSync(outPath, json);
+  } else {
+    process.stdout.write(json);
+  }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2));
