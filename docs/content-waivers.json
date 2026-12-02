@@ -1090,5 +1090,19 @@
     "value": "canonical|https://triplehelix.ieee.lk/biomed.html",
     "count": 1,
     "reason": "Clean URLs at the user request: the canonical is the extensionless address GitHub Pages serves."
+  },
+  {
+    "page": "index.html",
+    "kind": "text",
+    "value": "Give Feedback",
+    "count": 1,
+    "reason": "The icon-only feedback button, whose label showed only on hover so phone visitors never saw it, is replaced at the user request by a labelled bar on every page. Its feedback action now reads Share feedback, beside Read the report. Same feedback form link."
+  },
+  {
+    "page": "index.html",
+    "kind": "attrs",
+    "value": "aria-label|Hide feedback button",
+    "count": 1,
+    "reason": "The dismiss control belongs to the new report and feedback bar, which carries both actions, so it is named Hide this bar."
   }
 ]

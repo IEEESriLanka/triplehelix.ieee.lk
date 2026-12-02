@@ -115,6 +115,44 @@ function init() {
     }
 
     // =======================================================
+    // 3c. OUT OF THE WAY WHILE READING
+    // The bar slides up as the visitor scrolls down and comes straight back
+    // the moment they scroll up. It stays put near the top of the page,
+    // while the menu is open, and while keyboard focus is inside it, so it
+    // can never hide a control someone is using. Small movements accumulate
+    // until they pass a few pixels, so a slow scroll still counts and a
+    // trackpad's jitter does not make the bar flicker.
+    // =======================================================
+    if (header) {
+        const THRESHOLD = 6;
+        let lastY = Math.max(0, window.scrollY);
+        let ticking = false;
+        const pinned = (y) =>
+            y < header.offsetHeight * 2 ||
+            doc.documentElement.classList.contains('menu-open') ||
+            header.contains(doc.activeElement);
+        const updateHeadroom = () => {
+            ticking = false;
+            const y = Math.max(0, window.scrollY); // iOS overscroll goes negative
+            const dy = y - lastY;
+            if (pinned(y)) {
+                header.classList.remove('is-hidden');
+                lastY = y;
+            } else if (dy > THRESHOLD) {
+                header.classList.add('is-hidden');
+                lastY = y;
+            } else if (dy < -THRESHOLD) {
+                header.classList.remove('is-hidden');
+                lastY = y;
+            }
+        };
+        window.addEventListener('scroll', () => {
+            if (!ticking) { ticking = true; window.requestAnimationFrame(updateHeadroom); }
+        }, { passive: true });
+        header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+    }
+
+    // =======================================================
     // 4. CAROUSELS
     // Markup: [data-carousel] > [data-carousel-track] > slides,
     // with [data-carousel-prev] / [data-carousel-next] buttons.
@@ -241,13 +279,15 @@ function init() {
     });
 
     // =======================================================
-    // 8. FLOATING FEEDBACK BUTTON (#feedback-fab)
-    // Appears once the visitor scrolls past the hero; hidden while the
-    // report & feedback section is on screen; can be dismissed for the visit.
+    // 8. REPORT AND FEEDBACK BAR (#feedback-fab)
+    // Appears once the visitor is past the page's opening band (the homepage
+    // hero, or a track page's #track-details); hidden while the report
+    // chapter or the footer is on screen, since both carry the same links;
+    // can be dismissed for the visit.
     // =======================================================
     const fab = doc.getElementById('feedback-fab');
     if (fab) {
-        const hero = doc.getElementById('home');
+        const hero = doc.querySelector('.chapter-hero, #track-details');
         const reportSection = doc.getElementById('report');
         // The footer carries its own theme toggle in the same corner, and
         // its own Feedback and report links, so the button steps aside there.

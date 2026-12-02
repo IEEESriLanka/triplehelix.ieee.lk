@@ -495,16 +495,24 @@ test('the lightbox reuses an <img> a page still carries, and removes src again o
   assert.ok(!('src' in lbImg), 'closing removes src rather than setting it to an empty string');
 });
 
-test('the icon-only feedback button carries an explicit accessible name', async () => {
-  const html = await readFile('index.html', 'utf8');
-  const link = /<a\b[^>]*class="fab-link"[^>]*>/.exec(html)?.[0];
-  assert.ok(link, 'the feedback button link exists');
-  const name = /aria-label="([^"]+)"/.exec(link)?.[1];
-  assert.ok(name, 'it has an aria-label');
-  // Label in name: the words a voice-control user reads off the label must
-  // be inside the accessible name.
-  const visible = /<span class="fab-label">([^<]+)<\/span>/.exec(html)?.[1];
-  assert.ok(name.toLowerCase().includes(visible.toLowerCase()), `"${name}" must contain "${visible}"`);
+test('every page carries one labelled report and feedback bar', async () => {
+  for (const page of ['index', 'electronics', 'computing', 'power-energy', 'telecommunications', 'biomed']) {
+    const html = await readFile(`${page}.html`, 'utf8');
+    const bars = [...html.matchAll(/<aside id="feedback-fab"[^>]*>([\s\S]*?)<\/aside>/g)];
+    assert.equal(bars.length, 1, `${page}.html has exactly one bar`);
+    const [open] = bars[0][0].match(/<aside[^>]*>/);
+    assert.match(open, /aria-label="[^"]+"/, `${page}.html: the bar is a named landmark`);
+    assert.match(open, /\bhidden\b/, `${page}.html: the bar starts hidden, so it never shows without the script`);
+    const body = bars[0][1];
+    // Visible text is the accessible name, so the words on the button are the
+    // words a voice-control user says. No aria-label may override them.
+    const report = /<a href="report\/triple-helix-sri-lanka-2026-final-report\.pdf"[^>]*>([^<]+)<\/a>/.exec(body);
+    const feedback = /<a href="https:\/\/forms\.gle\/jpQuNLW1Fi1syV4p6"[^>]*>([^<]+)<\/a>/.exec(body);
+    assert.ok(report && /report/i.test(report[1]), `${page}.html: a visibly labelled report link`);
+    assert.ok(feedback && /feedback/i.test(feedback[1]), `${page}.html: a visibly labelled feedback link`);
+    assert.doesNotMatch(report[0] + feedback[0], /aria-label=/, `${page}.html: no aria-label overrides the visible text`);
+    assert.match(body, /<button[^>]*data-fab-close[^>]*aria-label="[^"]+"/, `${page}.html: the dismiss button is named`);
+  }
 });
 
 test('the handover snippet inlines both boot strings verbatim, in one block', async () => {
