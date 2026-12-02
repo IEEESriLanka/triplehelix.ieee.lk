@@ -124,7 +124,7 @@ function el(extra = {}) {
 }
 
 let n = 0;
-async function load({ reveals = [], io = true, reduced = false, themeBtn = null, theme = 'light', pre = null, ids = {}, ioThrows = false, carousels = [], images = [] } = {}) {
+async function load({ reveals = [], io = true, reduced = false, themeBtn = null, theme = 'light', pre = null, ids = {}, ioThrows = false, carousels = [], images = [], createElement = null } = {}) {
   const html = pre ? pre.html : el();
   html.dataset.theme = theme;
   const observed = [];
@@ -135,6 +135,7 @@ async function load({ reveals = [], io = true, reduced = false, themeBtn = null,
     body: el({ style: {} }),
     addEventListener() {},
     getElementById: (id) => ids[id] || null,
+    ...(createElement ? { createElement } : {}),
     querySelector: () => null,
     querySelectorAll: (sel) => {
       if (sel === '.reveal') return reveals;
@@ -419,22 +420,60 @@ test('in the load window the hero-page bar carries white ink only on a dark mate
   for (const r of whiteInk) assert.match(r.body, /background-color\s*:\s*#04101c/i, 'white ink needs the dark material under it');
 });
 
-// ---- Lightbox: no empty src, ever ----
-// An empty src can make a browser request the page itself, so the viewer's
-// <img> ships with no src attribute and gives it back up on close.
+// ---- Lightbox: no source-less image in markup, no empty src, ever ----
+// The block ships with its close button and caption and no <img>: site.js
+// creates the viewer image on first open (or reuses one a page still
+// carries), and removes its src again on close.
 
-test('the lightbox image ships with no src attribute, in the page and in the snippet', async () => {
+test('the lightbox block ships with no <img>, in the page and in the snippet', async () => {
   for (const file of ['index.html', 'docs/chrome-snippets.html']) {
-    const src = await readFile(file, 'utf8');
+    const src = (await readFile(file, 'utf8')).replace(/<!--[\s\S]*?-->/g, '');
     const box = /<div id="lightbox"[\s\S]*?<\/div>/.exec(src)?.[0];
     assert.ok(box, `${file} has the lightbox`);
-    const img = /<img\b[^>]*>/.exec(box)?.[0];
-    assert.ok(img, `${file} lightbox has its <img>`);
-    assert.doesNotMatch(img, /\ssrc\s*=/, `${file}: no src attribute, not even an empty one`);
+    assert.doesNotMatch(box, /<img\b/, `${file}: the viewer image is created by site.js, not shipped`);
+    assert.match(box, /data-lightbox-caption/, `${file}: the caption stays`);
+    assert.match(box, /aria-label="Close photo viewer"/, `${file}: the close button stays`);
   }
 });
 
-test('the lightbox opens on the clicked photo and removes src again on close', async () => {
+test('the lightbox creates its image on first open, before the caption, and only once', async () => {
+  const caption = el();
+  const lightbox = el();
+  lightbox.classList.add('hidden');
+  const inserted = [];
+  lightbox.querySelector = (sel) => (sel === '[data-lightbox-caption]' ? caption : null);
+  lightbox.insertBefore = (node, ref) => { inserted.push({ node, ref }); };
+  const created = [];
+  const createElement = (tag) => {
+    const img = el({ tagName: tag.toUpperCase() });
+    img.removeAttribute = (k) => { if (k === 'src') Reflect.deleteProperty(img, 'src'); };
+    created.push(img);
+    return img;
+  };
+  const photo = el({ src: 'res/images/2025/rt25-03.jpg', alt: 'Address at the IAG Roundtable 2025' });
+  await load({ ids: { lightbox }, images: [photo], createElement });
+  assert.equal(created.length, 0, 'nothing is created before a photo is opened');
+
+  photo.fire('click');
+  assert.equal(created.length, 1, 'the first open creates the viewer image');
+  assert.equal(inserted.length, 1);
+  assert.equal(inserted[0].ref, caption, 'it goes in just before the caption');
+  const img = created[0];
+  assert.equal(img.src, 'res/images/2025/rt25-03.jpg');
+  assert.equal(img.alt, 'Address at the IAG Roundtable 2025');
+  assert.equal(caption.textContent, 'Address at the IAG Roundtable 2025');
+
+  lightbox.fire('click', { target: lightbox });
+  assert.ok(lightbox.classes.has('hidden'), 'a backdrop click closes it');
+  assert.ok(!('src' in img), 'closing removes src');
+
+  photo.fire('click');
+  assert.equal(created.length, 1, 'a second open reuses the same image');
+  lightbox.fire('click', { target: img });
+  assert.ok(!lightbox.classes.has('hidden'), 'a click on the photo itself does not close it');
+});
+
+test('the lightbox reuses an <img> a page still carries, and removes src again on close', async () => {
   const lbImg = el();
   lbImg.removeAttribute = (k) => { if (k === 'src') delete lbImg.src; };
   const caption = el();
