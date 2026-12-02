@@ -102,6 +102,13 @@
     "kind": "styleurls",
     "value": "res/images/2025/rt25-02.jpg",
     "count": 1,
-    "reason": "The hero photo moved from a CSS background layer to a real <img>, so it can be preloaded with fetchpriority=high and sized; the same file, res/images/2025/rt25-02.jpg, is still what the hero shows."
+    "reason": "The hero no longer uses a photograph. At the user's request (2026-12-02) it takes the theme of the new 2026 report cover: the cover's near-black ground, its royal glow and its three-circle Venn, drawn in CSS and inline SVG, so the old CSS background layer that showed this file is gone. The photo itself is not lost: res/images/2025/rt25-02.jpg is still on the page as a gallery image in the IAG Roundtable 2025 section (#roundtable-2025), with its alt text, and still opens in the lightbox."
+  },
+  {
+    "page": "index.html",
+    "kind": "text",
+    "value": "(PDF, 1.9 MB)",
+    "count": 1,
+    "reason": "The report PDF was replaced on main by PR #8 with the new 46-page edition, which is 3,754,154 bytes, so the size note on the chapter 02 download button now reads \"(PDF, 3.8 MB)\". Same button, same link, same PDF path; only the stated size is corrected to match the file that is served."
   }
 ]
