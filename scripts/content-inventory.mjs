@@ -22,17 +22,25 @@ const normalise = (s) => decode(s).replace(/\s+/g, ' ').trim();
 
 // A tag: '<' + name, then attributes whose quoted values may contain '>'.
 const TAG = /<[a-zA-Z!\/?][^>"']*(?:(?:"[^"]*"|'[^']*')[^>"']*)*>/g;
-export const KINDS = ['text', 'hrefs', 'srcs', 'alts', 'title', 'metas', 'links'];
+export const KINDS = ['text', 'hrefs', 'srcs', 'alts', 'title', 'metas', 'links', 'jsonld'];
 const ANY_ATTR = /\s([a-zA-Z:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/g;
 const ATTR = /\s(href|src|alt)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi;
 
+const canonical = (v) =>
+  Array.isArray(v)
+    ? v.map(canonical)
+    : v && typeof v === 'object'
+      ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canonical(v[k])]))
+      : v;
+
 export function extractInventory(html) {
-  const cleaned = html
-    .replace(/<!--[\s\S]*?-->/g, '')
+  const uncommented = html.replace(/<!--[\s\S]*?-->/g, '');
+  const cleaned = uncommented
     .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '')
     .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, '');
 
-  const out = { text: [], hrefs: [], srcs: [], alts: [], title: [], metas: [], links: [] };
+  const jsonldBlocks = [...uncommented.matchAll(/<script\b[^>]*\btype\s*=\s*["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script\s*>/gi)];
+  const out = { text: [], hrefs: [], srcs: [], alts: [], title: [], metas: [], links: [], jsonld: [] };
   const bucket = { href: out.hrefs, src: out.srcs, alt: out.alts };
 
   const attrsOf = (tag) => {
@@ -64,6 +72,14 @@ export function extractInventory(html) {
   for (const m of cleaned.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/gi)) {
     const t = normalise(m[1]);
     if (t) out.title.push(t);
+  }
+  for (const m of jsonldBlocks) {
+    try {
+      out.jsonld.push(JSON.stringify(canonical(JSON.parse(m[1]))));
+    } catch {
+      const raw = normalise(m[1]);
+      if (raw) out.jsonld.push(raw);
+    }
   }
   return out;
 }

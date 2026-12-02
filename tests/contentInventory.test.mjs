@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { extractInventory } from '../scripts/content-inventory.mjs';
+import { comparePage } from '../scripts/content-compare.mjs';
 
 test('collects visible text, normalising whitespace', () => {
   const inv = extractInventory('<p>Triple   Helix\n  Sri Lanka</p>');
@@ -53,4 +54,38 @@ test('ignores commented-out head tags', () => {
   const inv = extractInventory('<!-- <meta name="x" content="y"><link rel="canonical" href="/"> -->');
   assert.deepEqual(inv.metas, []);
   assert.deepEqual(inv.links, []);
+});
+
+const ld = (body) => `<script type="application/ld+json">${body}</script>`;
+
+test('jsonld: reordered and reformatted equivalent block is equal', () => {
+  const a = extractInventory(ld('{"@context":"x","@graph":[{"@type":"A","url":"u"}]}'));
+  const b = extractInventory(ld('{\n  "@graph": [ { "url": "u", "@type": "A" } ],\n  "@context": "x"\n}'));
+  assert.equal(a.jsonld.length, 1);
+  assert.deepEqual(a.jsonld, b.jsonld);
+});
+
+test('jsonld: block content is not leaked into text, other scripts are ignored', () => {
+  const inv = extractInventory(ld('{"a":1}') + '<script>var x=1</script><p>Keep</p>');
+  assert.deepEqual(inv.text, ['Keep']);
+  assert.equal(inv.jsonld.length, 1);
+});
+
+test('jsonld: a changed value inside the graph is reported lost', () => {
+  const base = extractInventory(ld('{"@graph":[{"@type":"WebSite","url":"https://a/"}]}'));
+  const cur = extractInventory(ld('{"@graph":[{"@type":"WebSite","url":"https://b/"}]}'));
+  assert.equal(comparePage('p', base, cur, []).lost.filter((l) => l.kind === 'jsonld').length, 1);
+});
+
+test('jsonld: a removed @graph node is reported lost', () => {
+  const base = extractInventory(ld('{"@graph":[{"@type":"A"},{"@type":"B"}]}'));
+  const cur = extractInventory(ld('{"@graph":[{"@type":"A"}]}'));
+  assert.equal(comparePage('p', base, cur, []).lost.filter((l) => l.kind === 'jsonld').length, 1);
+});
+
+test('jsonld: a malformed block is captured as normalised raw text, without throwing', () => {
+  let inv;
+  assert.doesNotThrow(() => { inv = extractInventory(ld('{ "a": 1,\n  oops }')); });
+  assert.deepEqual(inv.jsonld, ['{ "a": 1, oops }']);
+  assert.equal(comparePage('p', inv, extractInventory(''), []).lost.length, 1);
 });
